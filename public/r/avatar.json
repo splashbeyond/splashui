@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "title": "Avatar",
+  "description": "Identify a person.",
+  "dependencies": [
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/avatar/avatar.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport { Avatar as AvatarPrimitive } from \"radix-ui\";\nimport styles from \"./avatar.module.css\";\n\nexport type AvatarProps = Omit<ComponentProps<typeof AvatarPrimitive.Root>, \"asChild\" | \"children\"> & {\n  /** Used for the initials and as the image's text. */\n  name: string;\n  src?: string;\n  size?: \"sm\" | \"md\" | \"lg\";\n  /** Hide it from screen readers when the name is written beside it. */\n  decorative?: boolean;\n};\n\nfunction initials(name: string) {\n  const words = name.trim().split(/\\s+/).filter(Boolean);\n  const picked = words.length > 1 ? [words[0], words.at(-1)] : words;\n  return picked.map((word) => Array.from(word ?? \"\")[0]?.toLocaleUpperCase()).join(\"\");\n}\n\nexport function Avatar({ name, src, size = \"md\", decorative = false, className, ...props }: AvatarProps) {\n  return (\n    <AvatarPrimitive.Root\n      {...props}\n      className={[styles.avatar, className].filter(Boolean).join(\" \")}\n      data-size={size}\n      role={decorative ? undefined : \"img\"}\n      aria-label={decorative ? undefined : name}\n      aria-hidden={decorative || undefined}\n    >\n      {src && <AvatarPrimitive.Image className={styles.image} src={src} alt=\"\" />}\n      {/* Drawn by CSS, so the initials never count as the label of a button around them. */}\n      <AvatarPrimitive.Fallback\n        className={styles.initials}\n        delayMs={src ? 300 : undefined}\n        data-initials={initials(name)}\n      />\n    </AvatarPrimitive.Root>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/avatar/avatar.tsx"
+    },
+    {
+      "path": "registry/components/avatar/avatar.module.css",
+      "content": ".avatar {\n  display: inline-grid;\n  flex: none;\n  place-items: center;\n  width: 32px;\n  height: 32px;\n  overflow: hidden;\n  border-radius: var(--splash-radius-full);\n  background: color-mix(in srgb, var(--splash-foreground) 10%, var(--splash-background));\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-sm);\n  font-weight: var(--splash-weight-medium);\n  line-height: 1;\n  user-select: none;\n}\n\n.avatar[data-size=\"sm\"] {\n  width: 24px;\n  height: 24px;\n  font-size: 0.6875rem;\n}\n\n.avatar[data-size=\"lg\"] {\n  width: 48px;\n  height: 48px;\n  font-size: var(--splash-text-base);\n}\n\n.initials::before {\n  content: attr(data-initials);\n}\n\n.image {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n@media (forced-colors: active) {\n  .avatar {\n    outline: 1px solid CanvasText;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/avatar/avatar.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "avatar",
+      "title": "Avatar",
+      "status": "preview",
+      "set": "core",
+      "job": "Identify a person.",
+      "notFor": [
+        {
+          "case": "Showing several people together",
+          "use": "avatar-group"
+        },
+        {
+          "case": "Showing whether someone is available",
+          "use": "status-dot"
+        }
+      ],
+      "accent": "Nothing.",
+      "motion": null,
+      "states": [
+        "default",
+        "loading",
+        "no image"
+      ],
+      "keyboard": {}
+    }
+  },
+  "type": "registry:ui"
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-button",
+  "title": "Action button",
+  "description": "Run a task and report the result.",
+  "dependencies": [
+    "lucide-react@^1.96.0"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/action-swap",
+    "@splashui/button",
+    "@splashui/spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/components/action-button/action-button.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState, type ReactNode } from \"react\";\nimport { Check } from \"lucide-react\";\nimport { Announcement, LabelStack } from \"../action-swap/action-swap\";\nimport { Button, type ButtonProps } from \"../button/button\";\nimport { Spinner } from \"../spinner/spinner\";\n\nexport type ActionButtonProps = Pick<ButtonProps, \"variant\" | \"size\" | \"shape\" | \"disabled\" | \"className\"> & {\n  label: string;\n  icon?: ReactNode;\n  pendingLabel: string;\n  successLabel: string;\n  errorLabel?: string;\n  /** The button stays busy until the promise settles. */\n  onAction: () => unknown;\n  onActionError?: (error: unknown) => void;\n  /** How long the success label stays. Use 0 to keep it. */\n  resetAfterMs?: number;\n};\n\nexport function ActionButton({\n  label,\n  icon,\n  pendingLabel,\n  successLabel,\n  errorLabel = \"Try again\",\n  onAction,\n  onActionError,\n  resetAfterMs = 2400,\n  ...props\n}: ActionButtonProps) {\n  const [phase, setPhase] = useState<\"idle\" | \"pending\" | \"success\" | \"error\">(\"idle\");\n\n  useEffect(() => {\n    if (phase !== \"success\" || !resetAfterMs) return;\n    const timer = setTimeout(() => setPhase(\"idle\"), resetAfterMs);\n    return () => clearTimeout(timer);\n  }, [phase, resetAfterMs]);\n\n  async function handleClick() {\n    if (phase === \"pending\") return;\n    setPhase(\"pending\");\n    try {\n      await onAction();\n      setPhase(\"success\");\n    } catch (error) {\n      setPhase(\"error\");\n      onActionError?.(error);\n    }\n  }\n\n  const faces = [\n    { id: \"idle\", label, icon },\n    { id: \"pending\", label: pendingLabel, icon: <Spinner /> },\n    { id: \"success\", label: successLabel, icon: <Check /> },\n    { id: \"error\", label: errorLabel },\n  ];\n\n  return (\n    <>\n      <Button {...props} aria-busy={phase === \"pending\"} aria-disabled={phase === \"pending\"} onClick={handleClick}>\n        <LabelStack faces={faces} active={phase} />\n      </Button>\n      <Announcement>{phase === \"idle\" ? \"\" : faces.find(({ id }) => id === phase)?.label}</Announcement>\n    </>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/action-button/action-button.tsx"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "action-button",
+      "title": "Action button",
+      "status": "preview",
+      "set": "core",
+      "job": "Run a task and report the result.",
+      "notFor": [
+        {
+          "case": "An action with an instant result",
+          "use": "button"
+        },
+        {
+          "case": "Copying a value",
+          "use": "copy-button"
+        }
+      ],
+      "accent": "This is the main action in the view, when it is primary.",
+      "motion": {
+        "purpose": "change",
+        "explains": "The label moves from idle to working to done.",
+        "maxMs": 120,
+        "reduced": "The label changes instantly."
+      },
+      "states": [
+        "default",
+        "pending",
+        "success",
+        "error",
+        "disabled"
+      ],
+      "keyboard": {
+        "Enter": "Press",
+        "Space": "Press"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

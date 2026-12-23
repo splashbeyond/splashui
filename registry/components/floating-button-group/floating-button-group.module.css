@@ -1,0 +1,113 @@
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--splash-space-1);
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--splash-space-1);
+  border: 1px solid transparent;
+  border-radius: var(--splash-radius-lg);
+  corner-shape: var(--splash-corner);
+  background: var(--splash-surface);
+}
+
+.group[data-orientation="vertical"] {
+  flex-direction: column;
+}
+
+.group[data-variant="floating"] {
+  border-color: var(--splash-border);
+  background: var(--splash-surface-raised);
+  box-shadow: var(--splash-shadow-float);
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--splash-gap-attached);
+  box-sizing: border-box;
+  min-width: var(--splash-control-md);
+  min-height: var(--splash-control-md);
+  margin: 0;
+  padding: var(--splash-space-1) var(--splash-space-2);
+  border: 0;
+  border-radius: var(--splash-radius-md);
+  corner-shape: var(--splash-corner);
+  background: transparent;
+  color: var(--splash-foreground);
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-sm);
+  font-weight: var(--splash-weight-medium);
+  line-height: var(--splash-text-sm-line);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--splash-duration-fast) var(--splash-ease-out);
+}
+
+.group[data-size="sm"] .button {
+  min-width: var(--splash-control-sm);
+  min-height: var(--splash-control-sm);
+}
+
+.button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.group[data-size="sm"] .button svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: color-mix(in srgb, var(--splash-foreground) 8%, transparent);
+  }
+}
+
+.button[aria-pressed="true"] {
+  background: var(--splash-accent);
+  color: var(--splash-accent-foreground);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--splash-focus);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  color: var(--splash-muted-foreground);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.separator {
+  flex: none;
+  align-self: stretch;
+  width: 1px;
+  margin: var(--splash-space-1);
+  background: var(--splash-border);
+}
+
+.group[data-orientation="vertical"] .separator {
+  width: auto;
+  height: 1px;
+}
+
+@media (pointer: coarse) {
+  .group .button,
+  .group[data-size="sm"] .button {
+    min-width: var(--splash-tap-area);
+    min-height: var(--splash-tap-area);
+  }
+}
+
+@media (forced-colors: active) {
+  .button[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

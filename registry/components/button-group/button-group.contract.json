@@ -1,0 +1,27 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "button-group",
+  "title": "Button group",
+  "status": "preview",
+  "set": "core",
+  "job": "Join related actions.",
+  "notFor": [
+    {
+      "case": "Options that stay on",
+      "use": "toggle-group"
+    },
+    {
+      "case": "One default action with alternatives",
+      "use": "split-button"
+    }
+  ],
+  "accent": "Nothing by itself. A primary button inside it carries the accent.",
+  "motion": null,
+  "states": [
+    "default",
+    "focus"
+  ],
+  "keyboard": {
+    "Tab": "Move to the next button"
+  }
+}

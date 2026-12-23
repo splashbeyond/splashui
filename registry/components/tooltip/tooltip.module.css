@@ -1,0 +1,37 @@
+.tooltip {
+  z-index: 60;
+  display: flex;
+  gap: var(--splash-space-2);
+  max-width: 240px;
+  padding: var(--splash-space-1) var(--splash-space-2);
+  border-radius: var(--splash-radius-sm);
+  corner-shape: var(--splash-corner);
+  background: var(--splash-foreground);
+  color: var(--splash-background);
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-sm);
+  line-height: var(--splash-text-sm-line);
+  overflow-wrap: anywhere;
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+  transition:
+    opacity var(--splash-duration-fast) var(--splash-ease-out),
+    scale var(--splash-duration-fast) var(--splash-ease-out);
+}
+
+@starting-style {
+  .tooltip {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.shortcut {
+  font: inherit;
+  opacity: 0.8;
+}
+
+@media (forced-colors: active) {
+  .tooltip {
+    border: 1px solid CanvasText;
+  }
+}

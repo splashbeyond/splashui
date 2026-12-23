@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group",
+  "title": "Button group",
+  "description": "Join related actions.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/button-group/button-group.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport styles from \"./button-group.module.css\";\n\nconst join = (...names: (string | undefined)[]) => names.filter(Boolean).join(\" \");\n\nexport type ButtonGroupProps = ComponentProps<\"div\"> & {\n  /** Says what the actions have in common. */\n  \"aria-label\": string;\n  orientation?: \"horizontal\" | \"vertical\";\n};\n\n/** Give every button inside the same size. */\nexport function ButtonGroup({ orientation = \"horizontal\", className, ...props }: ButtonGroupProps) {\n  return <div role=\"group\" {...props} className={join(styles.group, className)} data-orientation={orientation} />;\n}\n\n/** A plain label joined to the buttons, such as a unit or a count. */\nexport function ButtonGroupText({ className, ...props }: ComponentProps<\"span\">) {\n  return <span {...props} className={join(styles.text, className)} />;\n}\n\n/** Divides filled buttons, which have no border of their own. */\nexport function ButtonGroupSeparator({ className, ...props }: ComponentProps<\"span\">) {\n  return <span {...props} aria-hidden=\"true\" className={join(styles.separator, className)} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/button-group/button-group.tsx"
+    },
+    {
+      "path": "registry/components/button-group/button-group.module.css",
+      "content": ".group {\n  display: inline-flex;\n  align-items: stretch;\n  max-width: 100%;\n}\n\n.group[data-orientation=\"vertical\"] {\n  flex-direction: column;\n}\n\n/* The doubled class outranks each button's own radius, whatever order the files load in. */\n.group.group[data-orientation=\"horizontal\"] > :not(:first-child) {\n  border-start-start-radius: 0;\n  border-end-start-radius: 0;\n}\n\n.group.group[data-orientation=\"horizontal\"] > :not(:last-child) {\n  border-start-end-radius: 0;\n  border-end-end-radius: 0;\n}\n\n.group.group[data-orientation=\"vertical\"] > :not(:first-child) {\n  border-start-start-radius: 0;\n  border-start-end-radius: 0;\n}\n\n.group.group[data-orientation=\"vertical\"] > :not(:last-child) {\n  border-end-start-radius: 0;\n  border-end-end-radius: 0;\n}\n\n.group[data-orientation=\"horizontal\"] > * + *:not(.separator) {\n  margin-inline-start: -1px;\n}\n\n.group[data-orientation=\"vertical\"] > * + *:not(.separator) {\n  margin-block-start: -1px;\n}\n\n.group > :hover {\n  z-index: 1;\n}\n\n.group > :focus-visible {\n  z-index: 2;\n}\n\n/* A press that shrinks one button would open a gap in the group. */\n.group.group > :active {\n  transform: none;\n}\n\n.text {\n  display: inline-flex;\n  align-items: center;\n  box-sizing: border-box;\n  padding-inline: var(--splash-space-3);\n  border: 1px solid var(--splash-control-border);\n  border-radius: var(--splash-radius-md);\n  corner-shape: var(--splash-corner);\n  background: var(--splash-surface);\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-sm);\n  line-height: var(--splash-text-sm-line);\n  font-variant-numeric: tabular-nums;\n}\n\n.separator {\n  z-index: 1;\n  flex: none;\n  align-self: stretch;\n  min-width: 1px;\n  min-height: 1px;\n  background: var(--splash-background);\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/button-group/button-group.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "button-group",
+      "title": "Button group",
+      "status": "preview",
+      "set": "core",
+      "job": "Join related actions.",
+      "notFor": [
+        {
+          "case": "Options that stay on",
+          "use": "toggle-group"
+        },
+        {
+          "case": "One default action with alternatives",
+          "use": "split-button"
+        }
+      ],
+      "accent": "Nothing by itself. A primary button inside it carries the accent.",
+      "motion": null,
+      "states": [
+        "default",
+        "focus"
+      ],
+      "keyboard": {
+        "Tab": "Move to the next button"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

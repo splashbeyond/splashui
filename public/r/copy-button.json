@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "title": "Copy button",
+  "description": "Copy a value.",
+  "dependencies": [
+    "lucide-react@^1.96.0"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/action-swap",
+    "@splashui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/components/copy-button/copy-button.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { Check, Copy } from \"lucide-react\";\nimport { Announcement, LabelStack } from \"../action-swap/action-swap\";\nimport { Button, type ButtonProps } from \"../button/button\";\n\nexport type CopyButtonProps = Pick<ButtonProps, \"variant\" | \"size\" | \"shape\" | \"disabled\" | \"className\"> & {\n  value: string;\n  label?: string;\n  copiedLabel?: string;\n  errorLabel?: string;\n  iconOnly?: boolean;\n  onCopied?: () => void;\n};\n\nexport function CopyButton({\n  value,\n  label = \"Copy\",\n  copiedLabel = \"Copied\",\n  errorLabel = \"Couldn't copy\",\n  iconOnly = false,\n  onCopied,\n  ...props\n}: CopyButtonProps) {\n  const [phase, setPhase] = useState<\"idle\" | \"copied\" | \"error\">(\"idle\");\n\n  useEffect(() => {\n    if (phase === \"idle\") return;\n    const timer = setTimeout(() => setPhase(\"idle\"), 2000);\n    return () => clearTimeout(timer);\n  }, [phase]);\n\n  async function handleClick() {\n    try {\n      await navigator.clipboard.writeText(value);\n      setPhase(\"copied\");\n      onCopied?.();\n    } catch {\n      setPhase(\"error\");\n    }\n  }\n\n  const faces = [\n    { id: \"idle\", label, icon: <Copy /> },\n    { id: \"copied\", label: copiedLabel, icon: <Check /> },\n    { id: \"error\", label: errorLabel, icon: <Copy /> },\n  ];\n\n  const look = iconOnly ? ({ iconOnly: true, \"aria-label\": label } as const) : ({ iconOnly: false } as const);\n\n  return (\n    <>\n      <Button {...props} {...look} onClick={handleClick}>\n        <LabelStack faces={faces} active={phase} iconOnly={iconOnly} />\n      </Button>\n      <Announcement>{phase === \"idle\" ? \"\" : phase === \"copied\" ? copiedLabel : errorLabel}</Announcement>\n    </>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/copy-button/copy-button.tsx"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "copy-button",
+      "title": "Copy button",
+      "status": "preview",
+      "set": "core",
+      "job": "Copy a value.",
+      "notFor": [
+        {
+          "case": "Showing code to read and copy",
+          "use": "code-block"
+        }
+      ],
+      "accent": "Nothing.",
+      "motion": {
+        "purpose": "change",
+        "explains": "The label becomes a confirmation.",
+        "maxMs": 120,
+        "reduced": "The label changes instantly."
+      },
+      "states": [
+        "default",
+        "copied",
+        "error",
+        "disabled"
+      ],
+      "keyboard": {
+        "Enter": "Copy",
+        "Space": "Copy"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

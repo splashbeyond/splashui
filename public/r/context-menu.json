@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "title": "Context menu",
+  "description": "List actions for an item.",
+  "dependencies": [
+    "lucide-react@^1.96.0",
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/components/context-menu/context-menu.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport { Check, ChevronRight, Dot } from \"lucide-react\";\nimport { ContextMenu as Primitive } from \"radix-ui\";\nimport { MenuItemBody, type MenuItemExtras } from \"../dropdown-menu/dropdown-menu\";\nimport styles from \"../dropdown-menu/dropdown-menu.module.css\";\n\nconst join = (...names: (string | undefined)[]) => names.filter(Boolean).join(\" \");\n\nexport const ContextMenu = Primitive.Root;\nexport const ContextMenuGroup = Primitive.Group;\nexport const ContextMenuRadioGroup = Primitive.RadioGroup;\nexport const ContextMenuSub = Primitive.Sub;\n\n/** Wraps the item the actions belong to. Offer the same actions somewhere visible too. */\nexport function ContextMenuTrigger(props: Omit<ComponentProps<typeof Primitive.Trigger>, \"asChild\">) {\n  return <Primitive.Trigger {...props} asChild />;\n}\n\nexport function ContextMenuContent({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Content>) {\n  return (\n    <Primitive.Portal>\n      <Primitive.Content\n        collisionPadding={8}\n        {...props}\n        className={join(styles.menu, className)}\n      />\n    </Primitive.Portal>\n  );\n}\n\nexport function ContextMenuItem({\n  icon,\n  shortcut,\n  tone = \"neutral\",\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof Primitive.Item>, \"asChild\"> & MenuItemExtras) {\n  return (\n    <Primitive.Item {...props} className={join(styles.item, className)} data-tone={tone}>\n      <MenuItemBody icon={icon} shortcut={shortcut}>\n        {children}\n      </MenuItemBody>\n    </Primitive.Item>\n  );\n}\n\nexport function ContextMenuCheckboxItem({\n  className,\n  children,\n  shortcut,\n  ...props\n}: Omit<ComponentProps<typeof Primitive.CheckboxItem>, \"asChild\"> & Pick<MenuItemExtras, \"shortcut\">) {\n  return (\n    <Primitive.CheckboxItem {...props} className={join(styles.item, className)}>\n      <MenuItemBody\n        shortcut={shortcut}\n        icon={\n          <Primitive.ItemIndicator>\n            <Check />\n          </Primitive.ItemIndicator>\n        }\n      >\n        {children}\n      </MenuItemBody>\n    </Primitive.CheckboxItem>\n  );\n}\n\nexport function ContextMenuRadioItem({\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof Primitive.RadioItem>, \"asChild\">) {\n  return (\n    <Primitive.RadioItem {...props} className={join(styles.item, className)}>\n      <MenuItemBody\n        icon={\n          <Primitive.ItemIndicator>\n            <Dot strokeWidth={8} />\n          </Primitive.ItemIndicator>\n        }\n      >\n        {children}\n      </MenuItemBody>\n    </Primitive.RadioItem>\n  );\n}\n\nexport function ContextMenuLabel({ className, ...props }: ComponentProps<typeof Primitive.Label>) {\n  return <Primitive.Label {...props} className={join(styles.label, className)} />;\n}\n\nexport function ContextMenuSeparator({ className, ...props }: ComponentProps<typeof Primitive.Separator>) {\n  return <Primitive.Separator {...props} className={join(styles.separator, className)} />;\n}\n\nexport function ContextMenuSubTrigger({\n  icon,\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof Primitive.SubTrigger>, \"asChild\"> & Pick<MenuItemExtras, \"icon\">) {\n  return (\n    <Primitive.SubTrigger {...props} className={join(styles.item, className)}>\n      <MenuItemBody icon={icon}>{children}</MenuItemBody>\n      <ChevronRight className={styles.chevron} />\n    </Primitive.SubTrigger>\n  );\n}\n\nexport function ContextMenuSubContent({ className, ...props }: ComponentProps<typeof Primitive.SubContent>) {\n  return (\n    <Primitive.Portal>\n      <Primitive.SubContent collisionPadding={8} {...props} className={join(styles.menu, className)} />\n    </Primitive.Portal>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/context-menu/context-menu.tsx"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "context-menu",
+      "title": "Context menu",
+      "status": "preview",
+      "set": "core",
+      "job": "List actions for an item.",
+      "notFor": [
+        {
+          "case": "Actions with a visible button",
+          "use": "dropdown-menu"
+        }
+      ],
+      "accent": "Nothing.",
+      "motion": {
+        "purpose": "origin",
+        "explains": "The menu grows from where the pointer was.",
+        "maxMs": 180,
+        "reduced": "The menu appears instantly."
+      },
+      "states": [
+        "open",
+        "closed",
+        "highlighted",
+        "checked",
+        "disabled"
+      ],
+      "keyboard": {
+        "Enter": "Open the menu, or choose the item",
+        "ArrowDown": "Next item",
+        "ArrowUp": "Previous item",
+        "Escape": "Close and return to the trigger",
+        "Shift+F10": "Open for the focused item"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

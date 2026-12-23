@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-morph",
+  "title": "Icon morph",
+  "description": "Show an icon changing state.",
+  "dependencies": [
+    "lucide-react@^1.96.0"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/icon-morph/icon-morph.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { Bell, BellOff, Check, ChevronDown, Copy, Heart, Menu, Moon, Pause, Play, Plus, Sun, X } from \"lucide-react\";\nimport styles from \"./icon-morph.module.css\";\n\nconst pairs = {\n  menu: [Menu, X],\n  play: [Play, Pause],\n  plus: [Plus, Check],\n  copy: [Copy, Check],\n  theme: [Sun, Moon],\n  bell: [Bell, BellOff],\n  heart: [Heart, Heart],\n  chevron: [ChevronDown, ChevronDown],\n} as const;\n\nexport type IconMorphProps = Omit<ComponentProps<\"span\">, \"children\"> & {\n  name: keyof typeof pairs;\n  /** Shows the second icon of the pair. */\n  active?: boolean;\n  size?: number;\n  strokeWidth?: number;\n};\n\n/** Always decorative. The button around it carries the name and state. */\nexport function IconMorph({\n  name,\n  active = false,\n  size = 20,\n  strokeWidth = 2,\n  className,\n  style,\n  ...props\n}: IconMorphProps) {\n  const [Rest, Active] = pairs[name];\n  const icon = { strokeWidth, style: { width: size, height: size } };\n  return (\n    <span\n      {...props}\n      aria-hidden=\"true\"\n      className={[styles.morph, className].filter(Boolean).join(\" \")}\n      style={{ width: size, height: size, ...style }}\n      data-name={name}\n      data-active={active || undefined}\n    >\n      <Rest {...icon} className={styles.rest} />\n      <Active {...icon} className={styles.active} fill={name === \"heart\" ? \"currentColor\" : \"none\"} />\n    </span>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/icon-morph/icon-morph.tsx"
+    },
+    {
+      "path": "registry/components/icon-morph/icon-morph.module.css",
+      "content": ".morph {\n  display: inline-grid;\n  flex: none;\n}\n\n.rest,\n.active {\n  grid-area: 1 / 1;\n  transition:\n    opacity var(--splash-duration-standard) var(--splash-ease-out),\n    transform var(--splash-duration-standard) var(--splash-ease-out);\n}\n\n.active {\n  opacity: 0;\n  transform: rotate(-45deg) scale(0.6);\n}\n\n.morph[data-active] .rest {\n  opacity: 0;\n  transform: rotate(45deg) scale(0.6);\n}\n\n.morph[data-active] .active {\n  opacity: 1;\n  transform: none;\n}\n\n/* These two keep their outline, so turning them would explain nothing. */\n.morph[data-name=\"heart\"] .active,\n.morph[data-name=\"bell\"] .active {\n  transform: none;\n}\n\n.morph[data-name=\"heart\"] .rest,\n.morph[data-name=\"bell\"][data-active] .rest {\n  transform: none;\n}\n\n.morph[data-name=\"chevron\"] .active {\n  display: none;\n}\n\n.morph[data-name=\"chevron\"][data-active] .rest {\n  opacity: 1;\n  transform: rotate(180deg);\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/icon-morph/icon-morph.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "icon-morph",
+      "title": "Icon morph",
+      "status": "preview",
+      "set": "core",
+      "job": "Show an icon changing state.",
+      "notFor": [
+        {
+          "case": "A change that needs words",
+          "use": "action-swap"
+        }
+      ],
+      "accent": "Nothing.",
+      "motion": {
+        "purpose": "change",
+        "explains": "One state became the other.",
+        "maxMs": 180,
+        "reduced": "The icon changes instantly."
+      },
+      "states": [
+        "default",
+        "active"
+      ],
+      "keyboard": {}
+    }
+  },
+  "type": "registry:ui"
+}

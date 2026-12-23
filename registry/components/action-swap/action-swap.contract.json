@@ -1,0 +1,35 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "action-swap",
+  "title": "Action swap",
+  "status": "preview",
+  "set": "core",
+  "job": "Replace an action with its opposite.",
+  "notFor": [
+    {
+      "case": "A setting",
+      "use": "switch"
+    },
+    {
+      "case": "A task that ends",
+      "use": "action-button"
+    }
+  ],
+  "accent": "Nothing.",
+  "motion": {
+    "purpose": "change",
+    "explains": "The new action takes the old one's place.",
+    "maxMs": 120,
+    "reduced": "The label changes instantly."
+  },
+  "states": [
+    "default",
+    "pending",
+    "failed",
+    "disabled"
+  ],
+  "keyboard": {
+    "Enter": "Press",
+    "Space": "Press"
+  }
+}

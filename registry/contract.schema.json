@@ -1,0 +1,197 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SplashUI component contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "title",
+    "status",
+    "set",
+    "job",
+    "notFor",
+    "accent",
+    "motion",
+    "states",
+    "keyboard"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "preview",
+        "stable",
+        "deprecated"
+      ]
+    },
+    "replacedBy": {
+      "type": "string",
+      "description": "Required when deprecated."
+    },
+    "set": {
+      "enum": [
+        "core",
+        "expressive"
+      ]
+    },
+    "job": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "One sentence."
+    },
+    "notFor": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case",
+          "use"
+        ],
+        "properties": {
+          "case": {
+            "type": "string",
+            "minLength": 1
+          },
+          "use": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A component name from the catalogue."
+          }
+        }
+      }
+    },
+    "accent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "motion": {
+      "oneOf": [
+        {
+          "type": "null",
+          "description": "No motion beyond standard hover and focus."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "purpose",
+            "explains",
+            "maxMs",
+            "reduced"
+          ],
+          "properties": {
+            "purpose": {
+              "enum": [
+                "origin",
+                "change",
+                "response",
+                "progress",
+                "decorative"
+              ]
+            },
+            "explains": {
+              "type": "string",
+              "minLength": 1
+            },
+            "maxMs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reduced": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "keyboard": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "deprecated"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "replacedBy"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "set": {
+            "const": "core"
+          },
+          "motion": {
+            "type": "object"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "motion": {
+            "properties": {
+              "purpose": {
+                "enum": [
+                  "origin",
+                  "change",
+                  "response",
+                  "progress"
+                ]
+              }
+            },
+            "if": {
+              "properties": {
+                "purpose": {
+                  "not": {
+                    "const": "progress"
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "maxMs": {
+                  "maximum": 250
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "Show that something is happening, when you can't say how much is left.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/spinner/spinner.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport styles from \"./spinner.module.css\";\n\nexport type SpinnerProps = Omit<ComponentProps<\"span\">, \"children\"> & {\n  size?: \"sm\" | \"md\" | \"lg\";\n  /** Read aloud. Leave it out when text beside the spinner already says what is happening. */\n  label?: string;\n};\n\nexport function Spinner({ size = \"sm\", label, className, ...props }: SpinnerProps) {\n  return (\n    <span {...props} className={[styles.root, className].filter(Boolean).join(\" \")} role={label ? \"status\" : undefined}>\n      <span className={styles.ring} data-size={size} aria-hidden=\"true\" />\n      {label && <span className={styles.label}>{label}</span>}\n    </span>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/spinner/spinner.tsx"
+    },
+    {
+      "path": "registry/components/spinner/spinner.module.css",
+      "content": ".root {\n  position: relative;\n  display: inline-grid;\n  flex: none;\n  place-items: center;\n}\n\n.ring {\n  box-sizing: border-box;\n  width: 16px;\n  height: 16px;\n  border: 2px solid currentColor;\n  border-inline-end-color: transparent;\n  border-radius: var(--splash-radius-full);\n  animation: spin 800ms linear infinite;\n}\n\n.ring[data-size=\"md\"] {\n  width: 20px;\n  height: 20px;\n}\n\n.ring[data-size=\"lg\"] {\n  width: 32px;\n  height: 32px;\n  border-width: 3px;\n}\n\n.label {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@keyframes spin {\n  to {\n    transform: rotate(1turn);\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ring {\n    animation: none;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/spinner/spinner.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "spinner",
+      "title": "Spinner",
+      "status": "preview",
+      "set": "core",
+      "job": "Show that something is happening, when you can't say how much is left.",
+      "notFor": [
+        {
+          "case": "You know how much is done",
+          "use": "progress"
+        },
+        {
+          "case": "Content is loading into a known layout",
+          "use": "skeleton"
+        }
+      ],
+      "accent": "Nothing.",
+      "motion": {
+        "purpose": "progress",
+        "explains": "Work is happening.",
+        "maxMs": 800,
+        "reduced": "The ring stands still. The label still says what is happening."
+      },
+      "states": [
+        "default"
+      ],
+      "keyboard": {}
+    }
+  },
+  "type": "registry:ui"
+}

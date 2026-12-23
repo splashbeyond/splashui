@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "Name or clarify a control.",
+  "dependencies": [
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/tooltip/tooltip.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Tooltip as TooltipPrimitive } from \"radix-ui\";\nimport styles from \"./tooltip.module.css\";\n\nexport type TooltipProps = {\n  /** Text only. Anything people can click belongs in a popover. */\n  content: string;\n  shortcut?: string;\n  side?: \"top\" | \"right\" | \"bottom\" | \"left\";\n  delay?: number;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  /** One focusable element. */\n  children: ReactNode;\n};\n\nexport function Tooltip({ content, shortcut, side = \"top\", delay = 400, children, ...state }: TooltipProps) {\n  return (\n    <TooltipPrimitive.Provider delayDuration={delay}>\n      <TooltipPrimitive.Root {...state}>\n        <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>\n        <TooltipPrimitive.Portal>\n          <TooltipPrimitive.Content className={styles.tooltip} side={side} sideOffset={6} collisionPadding={8}>\n            {content}\n            {shortcut && <kbd className={styles.shortcut}>{shortcut}</kbd>}\n          </TooltipPrimitive.Content>\n        </TooltipPrimitive.Portal>\n      </TooltipPrimitive.Root>\n    </TooltipPrimitive.Provider>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/tooltip/tooltip.tsx"
+    },
+    {
+      "path": "registry/components/tooltip/tooltip.module.css",
+      "content": ".tooltip {\n  z-index: 60;\n  display: flex;\n  gap: var(--splash-space-2);\n  max-width: 240px;\n  padding: var(--splash-space-1) var(--splash-space-2);\n  border-radius: var(--splash-radius-sm);\n  corner-shape: var(--splash-corner);\n  background: var(--splash-foreground);\n  color: var(--splash-background);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-sm);\n  line-height: var(--splash-text-sm-line);\n  overflow-wrap: anywhere;\n  transform-origin: var(--radix-tooltip-content-transform-origin);\n  transition:\n    opacity var(--splash-duration-fast) var(--splash-ease-out),\n    scale var(--splash-duration-fast) var(--splash-ease-out);\n}\n\n@starting-style {\n  .tooltip {\n    opacity: 0;\n    scale: 0.96;\n  }\n}\n\n.shortcut {\n  font: inherit;\n  opacity: 0.8;\n}\n\n@media (forced-colors: active) {\n  .tooltip {\n    border: 1px solid CanvasText;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/tooltip/tooltip.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "tooltip",
+      "title": "Tooltip",
+      "status": "preview",
+      "set": "core",
+      "job": "Name or clarify a control.",
+      "notFor": [
+        {
+          "case": "Anything people can click",
+          "use": "popover"
+        },
+        {
+          "case": "Something people must read",
+          "use": "alert"
+        }
+      ],
+      "accent": "Nothing.",
+      "motion": {
+        "purpose": "origin",
+        "explains": "It grows from the control it belongs to.",
+        "maxMs": 120,
+        "reduced": "It appears instantly."
+      },
+      "states": [
+        "open",
+        "closed"
+      ],
+      "keyboard": {
+        "Tab": "Show it by focusing the control",
+        "Escape": "Hide it"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "Do one thing.",
+  "dependencies": [
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/components/button/button.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, MouseEvent, ReactNode } from \"react\";\nimport { Slot } from \"radix-ui\";\nimport { Spinner } from \"../spinner/spinner\";\nimport styles from \"./button.module.css\";\n\ntype BaseProps = ComponentProps<\"button\"> & {\n  /** Use `primary` once per view. The default is deliberately quiet. */\n  variant?: \"primary\" | \"secondary\" | \"soft\" | \"quiet\" | \"danger\" | \"link\";\n  size?: \"xs\" | \"sm\" | \"md\" | \"lg\";\n  shape?: \"rounded\" | \"capsule\";\n  startIcon?: ReactNode;\n  endIcon?: ReactNode;\n  /** Blocks presses but keeps focus, so keyboard users don't lose their place. */\n  loading?: boolean;\n  loadingLabel?: string;\n  /** Style the child element instead, such as a link. */\n  asChild?: boolean;\n};\n\n/** An icon-only button has to say its name. */\nexport type ButtonProps = BaseProps & ({ iconOnly?: false } | { iconOnly: true; \"aria-label\": string });\n\nexport function Button({\n  variant = \"secondary\",\n  size = \"md\",\n  shape = \"rounded\",\n  startIcon,\n  endIcon,\n  iconOnly = false,\n  loading = false,\n  loadingLabel = \"Loading\",\n  asChild = false,\n  type,\n  className,\n  onClick,\n  children,\n  ...props\n}: ButtonProps) {\n  const Component = asChild ? Slot.Root : \"button\";\n  const name = props[\"aria-label\"];\n\n  function handleClick(event: MouseEvent<HTMLButtonElement>) {\n    if (loading) {\n      // Also stops a submit button from sending its form twice.\n      event.preventDefault();\n      event.stopPropagation();\n      return;\n    }\n    onClick?.(event);\n  }\n\n  return (\n    <Component\n      {...props}\n      type={asChild ? type : (type ?? \"button\")}\n      className={[styles.button, className].filter(Boolean).join(\" \")}\n      data-variant={variant}\n      data-size={size}\n      data-shape={shape}\n      data-icon-only={iconOnly || undefined}\n      data-loading={loading || undefined}\n      aria-label={loading && name ? `${name} ${loadingLabel}` : name}\n      aria-busy={loading || props[\"aria-busy\"]}\n      aria-disabled={loading || props[\"aria-disabled\"]}\n      onClick={handleClick}\n    >\n      {startIcon && <span className={styles.icon}>{startIcon}</span>}\n      <Slot.Slottable>{children}</Slot.Slottable>\n      {endIcon && <span className={styles.icon}>{endIcon}</span>}\n      {/* Keeps the label and the status apart in the accessible name. */}\n      {loading && \" \"}\n      {loading && (\n        <span className={styles.status}>\n          <Spinner />\n          <span className={styles.srOnly}>{loadingLabel}</span>\n        </span>\n      )}\n    </Component>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/button/button.tsx"
+    },
+    {
+      "path": "registry/components/button/button.module.css",
+      "content": ".button {\n  --button-ink: var(--splash-foreground);\n\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--splash-space-2);\n  box-sizing: border-box;\n  max-width: 100%;\n  min-height: var(--splash-control-md);\n  margin: 0;\n  padding: var(--splash-space-1) var(--splash-space-4);\n  border: 1px solid transparent;\n  border-radius: var(--splash-radius-md);\n  corner-shape: var(--splash-corner);\n  background: transparent;\n  color: var(--button-ink);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-base);\n  font-weight: var(--splash-weight-medium);\n  line-height: var(--splash-text-base-line);\n  text-align: center;\n  text-decoration: none;\n  overflow-wrap: anywhere;\n  cursor: pointer;\n  user-select: none;\n  -webkit-tap-highlight-color: transparent;\n  transition:\n    background-color var(--splash-duration-instant) var(--splash-ease-out),\n    transform var(--splash-duration-instant) var(--splash-ease-out);\n}\n\n.button svg {\n  flex: none;\n  width: 16px;\n  height: 16px;\n}\n\n.icon {\n  display: inline-grid;\n  flex: none;\n  place-items: center;\n}\n\n.button[data-size=\"xs\"] {\n  min-height: var(--splash-space-6);\n  padding-block: 0;\n  padding-inline: var(--splash-space-2);\n  gap: var(--splash-space-1);\n  border-radius: var(--splash-radius-sm);\n  corner-shape: var(--splash-corner);\n  font-size: var(--splash-text-sm);\n  line-height: var(--splash-text-sm-line);\n}\n\n.button[data-size=\"sm\"] {\n  min-height: var(--splash-control-sm);\n  padding-inline: var(--splash-space-3);\n  font-size: var(--splash-text-sm);\n  line-height: var(--splash-text-sm-line);\n}\n\n.button[data-size=\"lg\"] {\n  min-height: var(--splash-control-lg);\n  padding-inline: var(--splash-space-6);\n  border-radius: var(--splash-radius-lg);\n  corner-shape: var(--splash-corner);\n}\n\n.button[data-icon-only] {\n  aspect-ratio: 1;\n  padding: 0;\n}\n\n.button[data-icon-only][data-size=\"md\"] svg,\n.button[data-icon-only][data-size=\"lg\"] svg {\n  width: 20px;\n  height: 20px;\n}\n\n.button[data-shape=\"capsule\"] {\n  border-radius: var(--splash-radius-full);\n  corner-shape: round;\n}\n\n.button[data-variant=\"primary\"] {\n  --button-ink: var(--splash-accent-foreground);\n  background: var(--splash-accent);\n}\n\n.button[data-variant=\"secondary\"] {\n  border-color: var(--splash-control-border);\n  background: var(--splash-background);\n}\n\n.button[data-variant=\"danger\"] {\n  --button-ink: var(--splash-danger);\n  border-color: var(--splash-danger);\n  background: var(--splash-background);\n}\n\n.button[data-variant=\"soft\"] {\n  background: color-mix(in srgb, var(--splash-foreground) 7%, var(--splash-background));\n}\n\n.button[data-variant=\"link\"] {\n  min-height: 0;\n  padding: 0;\n  border: 0;\n  border-radius: var(--splash-radius-sm);\n  corner-shape: var(--splash-corner);\n  text-decoration: underline;\n  text-decoration-color: var(--splash-control-border);\n  text-underline-offset: 0.25em;\n}\n\n.button:focus-visible {\n  outline: 2px solid var(--splash-focus);\n  outline-offset: 2px;\n}\n\n@media (hover: hover) {\n  .button:hover {\n    background: var(--splash-surface);\n  }\n\n  .button[data-variant=\"primary\"]:hover {\n    background: color-mix(in srgb, var(--splash-accent) 90%, var(--splash-foreground));\n  }\n\n  .button[data-variant=\"soft\"]:hover {\n    background: color-mix(in srgb, var(--splash-foreground) 12%, var(--splash-background));\n  }\n\n  .button[data-variant=\"link\"]:hover {\n    background: transparent;\n    text-decoration-color: currentColor;\n  }\n}\n\n.button:active {\n  transform: scale(0.98);\n}\n\n.button:disabled,\n.button[aria-disabled=\"true\"] {\n  cursor: not-allowed;\n  transform: none;\n}\n\n.button:disabled {\n  border-color: var(--splash-border);\n  background: var(--splash-surface);\n  color: var(--splash-muted-foreground);\n}\n\n.button[data-variant=\"quiet\"]:disabled,\n.button[data-variant=\"link\"]:disabled {\n  border-color: transparent;\n  background: transparent;\n}\n\n/* The label stays in place, unseen, so the button doesn't change width. */\n.button[data-loading] {\n  color: transparent;\n  text-decoration-color: transparent;\n  cursor: progress;\n}\n\n.status {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  color: var(--button-ink);\n}\n\n.srOnly {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (pointer: coarse) {\n  .button::after {\n    content: \"\";\n    position: absolute;\n    inset-block: min(0px, calc((100% - var(--splash-tap-area)) / 2));\n    inset-inline: min(0px, calc((100% - var(--splash-tap-area)) / 2));\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .button {\n    transition: none;\n  }\n\n  .button:active {\n    transform: none;\n  }\n}\n\n/* Forced colours ignore transparent text, so show the spinner beside the label. */\n@media (forced-colors: active) {\n  .status {\n    position: static;\n  }\n\n  .button:disabled {\n    border-color: GrayText;\n    color: GrayText;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/button/button.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "button",
+      "title": "Button",
+      "status": "preview",
+      "set": "core",
+      "job": "Do one thing.",
+      "notFor": [
+        {
+          "case": "Turning a setting on or off",
+          "use": "switch"
+        },
+        {
+          "case": "Running a task and reporting how it went",
+          "use": "action-button"
+        },
+        {
+          "case": "Offering a default action with alternatives",
+          "use": "split-button"
+        }
+      ],
+      "accent": "This is the main action in the view.",
+      "motion": {
+        "purpose": "response",
+        "explains": "The button gives slightly, so you know the press was received.",
+        "maxMs": 80,
+        "reduced": "Nothing moves. The background still changes, and the loading ring stands still."
+      },
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ],
+      "keyboard": {
+        "Enter": "Press",
+        "Space": "Press"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

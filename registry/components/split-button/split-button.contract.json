@@ -1,0 +1,40 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "split-button",
+  "title": "Split button",
+  "status": "preview",
+  "set": "core",
+  "job": "Offer a default action with alternatives.",
+  "notFor": [
+    {
+      "case": "Actions of equal weight",
+      "use": "button-group"
+    },
+    {
+      "case": "Actions with no clear default",
+      "use": "dropdown-menu"
+    }
+  ],
+  "accent": "This is the main action in the view.",
+  "motion": {
+    "purpose": "origin",
+    "explains": "The menu grows from the arrow, so it belongs to this button.",
+    "maxMs": 180,
+    "reduced": "The menu appears instantly."
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "open",
+    "disabled",
+    "loading"
+  ],
+  "keyboard": {
+    "Enter": "Press",
+    "Space": "Press",
+    "ArrowDown": "Next item",
+    "ArrowUp": "Previous item",
+    "Escape": "Close and return to the trigger"
+  }
+}

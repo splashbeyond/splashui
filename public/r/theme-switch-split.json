@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-switch-split",
+  "title": "Theme switch, split",
+  "description": "Switch theme with a split reveal.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/theme-switch"
+  ],
+  "files": [
+    {
+      "path": "registry/components/theme-switch-split/theme-switch-split.tsx",
+      "content": "\"use client\";\n\nimport { ThemeRevealButton, type ThemeRevealButtonProps } from \"../theme-switch/theme-switch\";\n\nexport type ThemeSwitchSplitProps = Omit<ThemeRevealButtonProps, \"reveal\">;\n\nexport function ThemeSwitchSplit(props: ThemeSwitchSplitProps) {\n  return <ThemeRevealButton {...props} reveal=\"split\" />;\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/theme-switch-split/theme-switch-split.tsx"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "theme-switch-split",
+      "title": "Theme switch, split",
+      "status": "preview",
+      "set": "expressive",
+      "job": "Switch theme with a split reveal.",
+      "notFor": [
+        {
+          "case": "Product interfaces",
+          "use": "theme-switch"
+        }
+      ],
+      "accent": "Nothing.",
+      "motion": {
+        "purpose": "decorative",
+        "explains": "The new theme spreads out from the middle.",
+        "maxMs": 500,
+        "reduced": "The theme changes instantly."
+      },
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "on"
+      ],
+      "keyboard": {
+        "Enter": "Press",
+        "Space": "Press"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

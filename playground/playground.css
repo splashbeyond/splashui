@@ -1,0 +1,102 @@
+body {
+  margin: 0;
+  background: var(--splash-background);
+  color: var(--splash-foreground);
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-base);
+  line-height: var(--splash-text-base-line);
+}
+
+main {
+  display: grid;
+  gap: calc(var(--splash-space-12) * 2);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--splash-space-12) var(--splash-space-4);
+}
+
+main > * {
+  min-width: 0;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--splash-space-4);
+}
+
+header label {
+  display: flex;
+  align-items: center;
+  gap: var(--splash-space-2);
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--splash-text-xl);
+  font-weight: var(--splash-weight-medium);
+  line-height: var(--splash-text-xl-line);
+}
+
+h2 {
+  font-size: var(--splash-text-lg);
+  font-weight: var(--splash-weight-medium);
+  line-height: var(--splash-text-lg-line);
+}
+
+h3,
+dl {
+  color: var(--splash-muted-foreground);
+  font-size: var(--splash-text-sm);
+  font-weight: var(--splash-weight-regular);
+  line-height: var(--splash-text-sm-line);
+}
+
+section {
+  display: grid;
+  gap: var(--splash-space-8);
+}
+
+section > * {
+  min-width: 0;
+}
+
+.intro {
+  display: grid;
+  gap: var(--splash-space-1);
+}
+
+.example {
+  display: grid;
+  gap: var(--splash-space-3);
+}
+
+.stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--splash-space-3) var(--splash-space-4);
+}
+
+dl {
+  display: grid;
+  gap: var(--splash-space-2);
+}
+
+dt {
+  color: var(--splash-foreground);
+}
+
+code {
+  font-family: var(--splash-font-mono);
+}

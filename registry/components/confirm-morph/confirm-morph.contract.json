@@ -1,0 +1,38 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "confirm-morph",
+  "title": "Confirm morph",
+  "status": "preview",
+  "set": "core",
+  "job": "Confirm a risky action in place.",
+  "notFor": [
+    {
+      "case": "A decision that needs more explanation",
+      "use": "dialog"
+    },
+    {
+      "case": "An action people can undo",
+      "use": "toast"
+    }
+  ],
+  "accent": "This confirms the action, when the tone is neutral.",
+  "motion": {
+    "purpose": "change",
+    "explains": "The question replaces the action.",
+    "maxMs": 180,
+    "reduced": "The question appears instantly."
+  },
+  "states": [
+    "default",
+    "confirming",
+    "pending",
+    "done",
+    "error",
+    "disabled"
+  ],
+  "keyboard": {
+    "Enter": "Press",
+    "Space": "Press",
+    "Escape": "Cancel"
+  }
+}

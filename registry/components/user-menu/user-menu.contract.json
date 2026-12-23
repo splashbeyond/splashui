@@ -1,0 +1,36 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "user-menu",
+  "title": "User menu",
+  "status": "preview",
+  "set": "core",
+  "job": "Reach account actions.",
+  "notFor": [
+    {
+      "case": "Actions that aren't about the account",
+      "use": "dropdown-menu"
+    },
+    {
+      "case": "Main navigation",
+      "use": "tabs"
+    }
+  ],
+  "accent": "Nothing.",
+  "motion": {
+    "purpose": "origin",
+    "explains": "The menu grows from the account button.",
+    "maxMs": 180,
+    "reduced": "The menu appears instantly."
+  },
+  "states": [
+    "open",
+    "closed",
+    "signing out"
+  ],
+  "keyboard": {
+    "Enter": "Open the menu, or choose the item",
+    "ArrowDown": "Next item",
+    "ArrowUp": "Previous item",
+    "Escape": "Close and return to the trigger"
+  }
+}

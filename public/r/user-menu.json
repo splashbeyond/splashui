@@ -1,0 +1,70 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-menu",
+  "title": "User menu",
+  "description": "Reach account actions.",
+  "dependencies": [
+    "lucide-react@^1.96.0"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/avatar",
+    "@splashui/button",
+    "@splashui/dropdown-menu",
+    "@splashui/spinner",
+    "@splashui/theme-switch"
+  ],
+  "files": [
+    {
+      "path": "registry/components/user-menu/user-menu.tsx",
+      "content": "\"use client\";\n\nimport { useState, type ReactNode } from \"react\";\nimport { ChevronDown, LogOut } from \"lucide-react\";\nimport { Avatar } from \"../avatar/avatar\";\nimport { Button } from \"../button/button\";\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from \"../dropdown-menu/dropdown-menu\";\nimport { Spinner } from \"../spinner/spinner\";\nimport type { Theme } from \"../theme-switch/theme-switch\";\nimport styles from \"./user-menu.module.css\";\n\nexport type UserStatus = \"available\" | \"busy\" | \"away\";\n\nexport type UserMenuProps = {\n  user: { name: string; email: string; avatarSrc?: string; plan?: string };\n  /** Dropdown menu items for account pages. */\n  children?: ReactNode;\n  showName?: boolean;\n  /** Pass both to add a theme choice. */\n  theme?: Theme;\n  onThemeChange?: (theme: Theme) => void;\n  /** Pass both to add a status choice. */\n  status?: UserStatus;\n  onStatusChange?: (status: UserStatus) => void;\n  /** Return a promise to keep the menu open until it settles. */\n  onSignOut?: () => unknown;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  align?: \"start\" | \"center\" | \"end\";\n  labels?: Partial<typeof defaultLabels>;\n};\n\nconst defaultLabels = {\n  menu: \"Account menu\",\n  theme: \"Theme\",\n  light: \"Light\",\n  dark: \"Dark\",\n  system: \"System\",\n  status: \"Status\",\n  available: \"Available\",\n  busy: \"Busy\",\n  away: \"Away\",\n  signOut: \"Sign out\",\n};\n\nconst themes = [\"light\", \"dark\", \"system\"] as const;\nconst statuses = [\"available\", \"busy\", \"away\"] as const;\nconst stay = (event: Event) => event.preventDefault();\n\nexport function UserMenu({\n  user,\n  children,\n  showName = false,\n  theme,\n  onThemeChange,\n  status,\n  onStatusChange,\n  onSignOut,\n  open,\n  defaultOpen = false,\n  onOpenChange,\n  align = \"end\",\n  labels,\n}: UserMenuProps) {\n  const text = { ...defaultLabels, ...labels };\n  const [ownOpen, setOwnOpen] = useState(defaultOpen);\n  const [signingOut, setSigningOut] = useState(false);\n\n  function handleOpenChange(next: boolean) {\n    setOwnOpen(next);\n    onOpenChange?.(next);\n  }\n\n  async function handleSignOut(event: Event) {\n    event.preventDefault();\n    if (signingOut) return;\n    setSigningOut(true);\n    try {\n      await onSignOut?.();\n    } finally {\n      setSigningOut(false);\n      handleOpenChange(false);\n    }\n  }\n\n  const face = (\n    <span className={styles.face}>\n      <Avatar name={user.name} src={user.avatarSrc} size={showName ? \"sm\" : \"md\"} decorative />\n      {status && <span className={styles.dot} data-status={status} />}\n    </span>\n  );\n  const name = `${text.menu}, ${user.name}${status ? `, ${text[status]}` : \"\"}`;\n\n  return (\n    <DropdownMenu open={open ?? ownOpen} onOpenChange={handleOpenChange}>\n      <DropdownMenuTrigger>\n        {showName ? (\n          <Button variant=\"quiet\" aria-label={name} startIcon={face} endIcon={<ChevronDown />}>\n            {user.name}\n          </Button>\n        ) : (\n          <Button variant=\"quiet\" shape=\"capsule\" iconOnly aria-label={name}>\n            {face}\n          </Button>\n        )}\n      </DropdownMenuTrigger>\n      <DropdownMenuContent align={align} className={styles.menu}>\n        <div className={styles.identity}>\n          <span>{user.name}</span>\n          <span className={styles.detail}>{user.email}</span>\n          {user.plan && <span className={styles.detail}>{user.plan}</span>}\n        </div>\n        <DropdownMenuSeparator />\n        {children}\n        {theme && onThemeChange && (\n          <>\n            {children && <DropdownMenuSeparator />}\n            <DropdownMenuLabel>{text.theme}</DropdownMenuLabel>\n            <DropdownMenuRadioGroup value={theme} onValueChange={(next) => onThemeChange(next as Theme)}>\n              {themes.map((option) => (\n                <DropdownMenuRadioItem key={option} value={option} onSelect={stay}>\n                  {text[option]}\n                </DropdownMenuRadioItem>\n              ))}\n            </DropdownMenuRadioGroup>\n          </>\n        )}\n        {status && onStatusChange && (\n          <>\n            <DropdownMenuSeparator />\n            <DropdownMenuLabel>{text.status}</DropdownMenuLabel>\n            <DropdownMenuRadioGroup value={status} onValueChange={(next) => onStatusChange(next as UserStatus)}>\n              {statuses.map((option) => (\n                <DropdownMenuRadioItem key={option} value={option} onSelect={stay}>\n                  {text[option]}\n                </DropdownMenuRadioItem>\n              ))}\n            </DropdownMenuRadioGroup>\n          </>\n        )}\n        {onSignOut && (\n          <>\n            <DropdownMenuSeparator />\n            <DropdownMenuItem icon={signingOut ? <Spinner /> : <LogOut />} onSelect={handleSignOut}>\n              {text.signOut}\n            </DropdownMenuItem>\n          </>\n        )}\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/user-menu/user-menu.tsx"
+    },
+    {
+      "path": "registry/components/user-menu/user-menu.module.css",
+      "content": ".face {\n  position: relative;\n  display: inline-grid;\n}\n\n.dot {\n  position: absolute;\n  inset-block-end: -1px;\n  inset-inline-end: -1px;\n  width: 8px;\n  height: 8px;\n  border: 2px solid var(--splash-background);\n  border-radius: var(--splash-radius-full);\n  background: var(--splash-success);\n}\n\n.dot[data-status=\"busy\"] {\n  background: var(--splash-danger);\n}\n\n.dot[data-status=\"away\"] {\n  background: var(--splash-warning);\n}\n\n.menu {\n  min-width: 220px;\n}\n\n.identity {\n  display: grid;\n  padding: var(--splash-space-1) var(--splash-space-2);\n  overflow-wrap: anywhere;\n}\n\n.detail {\n  color: var(--splash-muted-foreground);\n  font-size: var(--splash-text-sm);\n  line-height: var(--splash-text-sm-line);\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/user-menu/user-menu.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "user-menu",
+      "title": "User menu",
+      "status": "preview",
+      "set": "core",
+      "job": "Reach account actions.",
+      "notFor": [
+        {
+          "case": "Actions that aren't about the account",
+          "use": "dropdown-menu"
+        },
+        {
+          "case": "Main navigation",
+          "use": "tabs"
+        }
+      ],
+      "accent": "Nothing.",
+      "motion": {
+        "purpose": "origin",
+        "explains": "The menu grows from the account button.",
+        "maxMs": 180,
+        "reduced": "The menu appears instantly."
+      },
+      "states": [
+        "open",
+        "closed",
+        "signing out"
+      ],
+      "keyboard": {
+        "Enter": "Open the menu, or choose the item",
+        "ArrowDown": "Next item",
+        "ArrowUp": "Previous item",
+        "Escape": "Close and return to the trigger"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

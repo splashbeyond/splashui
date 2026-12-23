@@ -1,0 +1,38 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "dropdown-menu",
+  "title": "Dropdown menu",
+  "status": "preview",
+  "set": "core",
+  "job": "List actions from a button.",
+  "notFor": [
+    {
+      "case": "Choosing a value for a form",
+      "use": "select"
+    },
+    {
+      "case": "Controls that need more than one press",
+      "use": "popover"
+    }
+  ],
+  "accent": "Nothing.",
+  "motion": {
+    "purpose": "origin",
+    "explains": "The menu grows from the button that opened it.",
+    "maxMs": 180,
+    "reduced": "The menu appears instantly."
+  },
+  "states": [
+    "open",
+    "closed",
+    "highlighted",
+    "checked",
+    "disabled"
+  ],
+  "keyboard": {
+    "Enter": "Open the menu, or choose the item",
+    "ArrowDown": "Next item",
+    "ArrowUp": "Previous item",
+    "Escape": "Close and return to the trigger"
+  }
+}

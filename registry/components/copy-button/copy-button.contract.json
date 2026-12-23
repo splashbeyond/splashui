@@ -1,0 +1,31 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "copy-button",
+  "title": "Copy button",
+  "status": "preview",
+  "set": "core",
+  "job": "Copy a value.",
+  "notFor": [
+    {
+      "case": "Showing code to read and copy",
+      "use": "code-block"
+    }
+  ],
+  "accent": "Nothing.",
+  "motion": {
+    "purpose": "change",
+    "explains": "The label becomes a confirmation.",
+    "maxMs": 120,
+    "reduced": "The label changes instantly."
+  },
+  "states": [
+    "default",
+    "copied",
+    "error",
+    "disabled"
+  ],
+  "keyboard": {
+    "Enter": "Copy",
+    "Space": "Copy"
+  }
+}

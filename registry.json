@@ -1,0 +1,1527 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "splashui",
+  "homepage": "https://splashui.dev",
+  "items": [
+    {
+      "name": "foundation",
+      "type": "registry:lib",
+      "title": "Foundation",
+      "description": "Colour, space, type and motion tokens. Import foundation.css once at the root of the app.",
+      "files": [
+        {
+          "path": "registry/components/foundation.css",
+          "type": "registry:lib",
+          "target": "@components/splashui/foundation.css"
+        },
+        {
+          "path": "registry/components/motion-tokens.ts",
+          "type": "registry:lib",
+          "target": "@components/splashui/motion-tokens.ts"
+        }
+      ]
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "Action button",
+      "description": "Run a task and report the result.",
+      "dependencies": [
+        "lucide-react@^1.96.0"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/action-swap",
+        "splashbeyond/splashui/button",
+        "splashbeyond/splashui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/action-button/action-button.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/action-button/action-button.tsx"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "action-button",
+          "title": "Action button",
+          "status": "preview",
+          "set": "core",
+          "job": "Run a task and report the result.",
+          "notFor": [
+            {
+              "case": "An action with an instant result",
+              "use": "button"
+            },
+            {
+              "case": "Copying a value",
+              "use": "copy-button"
+            }
+          ],
+          "accent": "This is the main action in the view, when it is primary.",
+          "motion": {
+            "purpose": "change",
+            "explains": "The label moves from idle to working to done.",
+            "maxMs": 120,
+            "reduced": "The label changes instantly."
+          },
+          "states": [
+            "default",
+            "pending",
+            "success",
+            "error",
+            "disabled"
+          ],
+          "keyboard": {
+            "Enter": "Press",
+            "Space": "Press"
+          }
+        }
+      }
+    },
+    {
+      "name": "action-swap",
+      "type": "registry:ui",
+      "title": "Action swap",
+      "description": "Replace an action with its opposite.",
+      "dependencies": [],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/button",
+        "splashbeyond/splashui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/action-swap/action-swap.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/action-swap/action-swap.tsx"
+        },
+        {
+          "path": "registry/components/action-swap/action-swap.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/action-swap/action-swap.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "action-swap",
+          "title": "Action swap",
+          "status": "preview",
+          "set": "core",
+          "job": "Replace an action with its opposite.",
+          "notFor": [
+            {
+              "case": "A setting",
+              "use": "switch"
+            },
+            {
+              "case": "A task that ends",
+              "use": "action-button"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": {
+            "purpose": "change",
+            "explains": "The new action takes the old one's place.",
+            "maxMs": 120,
+            "reduced": "The label changes instantly."
+          },
+          "states": [
+            "default",
+            "pending",
+            "failed",
+            "disabled"
+          ],
+          "keyboard": {
+            "Enter": "Press",
+            "Space": "Press"
+          }
+        }
+      }
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Identify a person.",
+      "dependencies": [
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/avatar/avatar.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/avatar/avatar.tsx"
+        },
+        {
+          "path": "registry/components/avatar/avatar.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/avatar/avatar.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "avatar",
+          "title": "Avatar",
+          "status": "preview",
+          "set": "core",
+          "job": "Identify a person.",
+          "notFor": [
+            {
+              "case": "Showing several people together",
+              "use": "avatar-group"
+            },
+            {
+              "case": "Showing whether someone is available",
+              "use": "status-dot"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": null,
+          "states": [
+            "default",
+            "loading",
+            "no image"
+          ],
+          "keyboard": {}
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Do one thing.",
+      "dependencies": [
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/button/button.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/button/button.tsx"
+        },
+        {
+          "path": "registry/components/button/button.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/button/button.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "button",
+          "title": "Button",
+          "status": "preview",
+          "set": "core",
+          "job": "Do one thing.",
+          "notFor": [
+            {
+              "case": "Turning a setting on or off",
+              "use": "switch"
+            },
+            {
+              "case": "Running a task and reporting how it went",
+              "use": "action-button"
+            },
+            {
+              "case": "Offering a default action with alternatives",
+              "use": "split-button"
+            }
+          ],
+          "accent": "This is the main action in the view.",
+          "motion": {
+            "purpose": "response",
+            "explains": "The button gives slightly, so you know the press was received.",
+            "maxMs": 80,
+            "reduced": "Nothing moves. The background still changes, and the loading ring stands still."
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus",
+            "active",
+            "disabled",
+            "loading"
+          ],
+          "keyboard": {
+            "Enter": "Press",
+            "Space": "Press"
+          }
+        }
+      }
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Join related actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/button-group/button-group.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/button-group/button-group.tsx"
+        },
+        {
+          "path": "registry/components/button-group/button-group.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/button-group/button-group.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "button-group",
+          "title": "Button group",
+          "status": "preview",
+          "set": "core",
+          "job": "Join related actions.",
+          "notFor": [
+            {
+              "case": "Options that stay on",
+              "use": "toggle-group"
+            },
+            {
+              "case": "One default action with alternatives",
+              "use": "split-button"
+            }
+          ],
+          "accent": "Nothing by itself. A primary button inside it carries the accent.",
+          "motion": null,
+          "states": [
+            "default",
+            "focus"
+          ],
+          "keyboard": {
+            "Tab": "Move to the next button"
+          }
+        }
+      }
+    },
+    {
+      "name": "confirm-morph",
+      "type": "registry:ui",
+      "title": "Confirm morph",
+      "description": "Confirm a risky action in place.",
+      "dependencies": [
+        "lucide-react@^1.96.0"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/action-swap",
+        "splashbeyond/splashui/button",
+        "splashbeyond/splashui/hold-to-confirm",
+        "splashbeyond/splashui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/confirm-morph/confirm-morph.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/confirm-morph/confirm-morph.tsx"
+        },
+        {
+          "path": "registry/components/confirm-morph/confirm-morph.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/confirm-morph/confirm-morph.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "confirm-morph",
+          "title": "Confirm morph",
+          "status": "preview",
+          "set": "core",
+          "job": "Confirm a risky action in place.",
+          "notFor": [
+            {
+              "case": "A decision that needs more explanation",
+              "use": "dialog"
+            },
+            {
+              "case": "An action people can undo",
+              "use": "toast"
+            }
+          ],
+          "accent": "This confirms the action, when the tone is neutral.",
+          "motion": {
+            "purpose": "change",
+            "explains": "The question replaces the action.",
+            "maxMs": 180,
+            "reduced": "The question appears instantly."
+          },
+          "states": [
+            "default",
+            "confirming",
+            "pending",
+            "done",
+            "error",
+            "disabled"
+          ],
+          "keyboard": {
+            "Enter": "Press",
+            "Space": "Press",
+            "Escape": "Cancel"
+          }
+        }
+      }
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "List actions for an item.",
+      "dependencies": [
+        "lucide-react@^1.96.0",
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/components/context-menu/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/context-menu/context-menu.tsx"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "context-menu",
+          "title": "Context menu",
+          "status": "preview",
+          "set": "core",
+          "job": "List actions for an item.",
+          "notFor": [
+            {
+              "case": "Actions with a visible button",
+              "use": "dropdown-menu"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": {
+            "purpose": "origin",
+            "explains": "The menu grows from where the pointer was.",
+            "maxMs": 180,
+            "reduced": "The menu appears instantly."
+          },
+          "states": [
+            "open",
+            "closed",
+            "highlighted",
+            "checked",
+            "disabled"
+          ],
+          "keyboard": {
+            "Enter": "Open the menu, or choose the item",
+            "ArrowDown": "Next item",
+            "ArrowUp": "Previous item",
+            "Escape": "Close and return to the trigger",
+            "Shift+F10": "Open for the focused item"
+          }
+        }
+      }
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copy a value.",
+      "dependencies": [
+        "lucide-react@^1.96.0"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/action-swap",
+        "splashbeyond/splashui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/copy-button/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/copy-button/copy-button.tsx"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "copy-button",
+          "title": "Copy button",
+          "status": "preview",
+          "set": "core",
+          "job": "Copy a value.",
+          "notFor": [
+            {
+              "case": "Showing code to read and copy",
+              "use": "code-block"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": {
+            "purpose": "change",
+            "explains": "The label becomes a confirmation.",
+            "maxMs": 120,
+            "reduced": "The label changes instantly."
+          },
+          "states": [
+            "default",
+            "copied",
+            "error",
+            "disabled"
+          ],
+          "keyboard": {
+            "Enter": "Copy",
+            "Space": "Copy"
+          }
+        }
+      }
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Finish one short task before continuing.",
+      "dependencies": [
+        "motion@^15.0.3",
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/dialog/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/dialog/dialog.tsx"
+        },
+        {
+          "path": "registry/components/dialog/dialog.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/dialog/dialog.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "dialog",
+          "title": "Dialog",
+          "status": "preview",
+          "set": "core",
+          "job": "Finish one short task before continuing.",
+          "notFor": [
+            {
+              "case": "Work that needs the page to stay visible",
+              "use": "drawer"
+            },
+            {
+              "case": "A small set of controls for one item",
+              "use": "popover"
+            },
+            {
+              "case": "Confirming something that already happened",
+              "use": "toast"
+            }
+          ],
+          "accent": "Nothing by itself. The primary button inside it carries the accent.",
+          "motion": {
+            "purpose": "origin",
+            "explains": "A new layer opened above the page, from the centre.",
+            "maxMs": 240,
+            "reduced": "The dialog fades without changing size."
+          },
+          "states": [
+            "open",
+            "closed",
+            "focus"
+          ],
+          "keyboard": {
+            "Tab": "Move through the dialog without leaving it",
+            "Escape": "Close and return to the trigger"
+          }
+        }
+      }
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "List actions from a button.",
+      "dependencies": [
+        "lucide-react@^1.96.0",
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/dropdown-menu/dropdown-menu.tsx"
+        },
+        {
+          "path": "registry/components/dropdown-menu/dropdown-menu.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/dropdown-menu/dropdown-menu.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "dropdown-menu",
+          "title": "Dropdown menu",
+          "status": "preview",
+          "set": "core",
+          "job": "List actions from a button.",
+          "notFor": [
+            {
+              "case": "Choosing a value for a form",
+              "use": "select"
+            },
+            {
+              "case": "Controls that need more than one press",
+              "use": "popover"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": {
+            "purpose": "origin",
+            "explains": "The menu grows from the button that opened it.",
+            "maxMs": 180,
+            "reduced": "The menu appears instantly."
+          },
+          "states": [
+            "open",
+            "closed",
+            "highlighted",
+            "checked",
+            "disabled"
+          ],
+          "keyboard": {
+            "Enter": "Open the menu, or choose the item",
+            "ArrowDown": "Next item",
+            "ArrowUp": "Previous item",
+            "Escape": "Close and return to the trigger"
+          }
+        }
+      }
+    },
+    {
+      "name": "floating-button-group",
+      "type": "registry:ui",
+      "title": "Floating button group",
+      "description": "Keep tools close to the content.",
+      "dependencies": [
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/floating-button-group/floating-button-group.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/floating-button-group/floating-button-group.tsx"
+        },
+        {
+          "path": "registry/components/floating-button-group/floating-button-group.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/floating-button-group/floating-button-group.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "floating-button-group",
+          "title": "Floating button group",
+          "status": "preview",
+          "set": "core",
+          "job": "Keep tools close to the content.",
+          "notFor": [
+            {
+              "case": "Actions in the flow of the page",
+              "use": "button-group"
+            },
+            {
+              "case": "Formatting options in a form",
+              "use": "toggle-group"
+            }
+          ],
+          "accent": "This tool is active.",
+          "motion": {
+            "purpose": "change",
+            "explains": "The fill moves to the tool that is active.",
+            "maxMs": 120,
+            "reduced": "The fill changes instantly."
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus",
+            "on",
+            "disabled"
+          ],
+          "keyboard": {
+            "Tab": "Enter or leave the group",
+            "ArrowRight": "Next tool",
+            "ArrowLeft": "Previous tool",
+            "Enter": "Press",
+            "Space": "Press"
+          }
+        }
+      }
+    },
+    {
+      "name": "hold-to-confirm",
+      "type": "registry:ui",
+      "title": "Hold to confirm",
+      "description": "Prevent accidental actions.",
+      "dependencies": [
+        "lucide-react@^1.96.0"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/action-swap",
+        "splashbeyond/splashui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/hold-to-confirm/hold-to-confirm.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/hold-to-confirm/hold-to-confirm.tsx"
+        },
+        {
+          "path": "registry/components/hold-to-confirm/hold-to-confirm.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/hold-to-confirm/hold-to-confirm.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "hold-to-confirm",
+          "title": "Hold to confirm",
+          "status": "preview",
+          "set": "core",
+          "job": "Prevent accidental actions.",
+          "notFor": [
+            {
+              "case": "Risky actions that need explaining",
+              "use": "dialog"
+            },
+            {
+              "case": "Actions people can undo",
+              "use": "button"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": {
+            "purpose": "progress",
+            "explains": "The fill shows how long is left to hold.",
+            "maxMs": 1200,
+            "reduced": "The fill still shows progress, because the information is needed."
+          },
+          "states": [
+            "default",
+            "holding",
+            "press again",
+            "confirmed",
+            "disabled"
+          ],
+          "keyboard": {
+            "Space": "Hold to confirm",
+            "Enter": "Hold to confirm"
+          }
+        }
+      }
+    },
+    {
+      "name": "icon-morph",
+      "type": "registry:ui",
+      "title": "Icon morph",
+      "description": "Show an icon changing state.",
+      "dependencies": [
+        "lucide-react@^1.96.0"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/icon-morph/icon-morph.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/icon-morph/icon-morph.tsx"
+        },
+        {
+          "path": "registry/components/icon-morph/icon-morph.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/icon-morph/icon-morph.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "icon-morph",
+          "title": "Icon morph",
+          "status": "preview",
+          "set": "core",
+          "job": "Show an icon changing state.",
+          "notFor": [
+            {
+              "case": "A change that needs words",
+              "use": "action-swap"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": {
+            "purpose": "change",
+            "explains": "One state became the other.",
+            "maxMs": 180,
+            "reduced": "The icon changes instantly."
+          },
+          "states": [
+            "default",
+            "active"
+          ],
+          "keyboard": {}
+        }
+      }
+    },
+    {
+      "name": "reactions",
+      "type": "registry:ui",
+      "title": "Reactions",
+      "description": "Respond to content quickly.",
+      "dependencies": [
+        "lucide-react@^1.96.0",
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/button",
+        "splashbeyond/splashui/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/components/reactions/reactions.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/reactions/reactions.tsx"
+        },
+        {
+          "path": "registry/components/reactions/reactions.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/reactions/reactions.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "reactions",
+          "title": "Reactions",
+          "status": "preview",
+          "set": "core",
+          "job": "Respond to content quickly.",
+          "notFor": [
+            {
+              "case": "Giving a score",
+              "use": "rating"
+            },
+            {
+              "case": "Turning a tool on or off",
+              "use": "toggle"
+            }
+          ],
+          "accent": "You reacted with this.",
+          "motion": {
+            "purpose": "change",
+            "explains": "The count changes when your reaction is counted.",
+            "maxMs": 120,
+            "reduced": "The count changes instantly."
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus",
+            "on"
+          ],
+          "keyboard": {
+            "Enter": "Press",
+            "Space": "Press",
+            "Tab": "Move between reactions",
+            "Escape": "Close the picker"
+          }
+        }
+      }
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Show that something is happening, when you can't say how much is left.",
+      "dependencies": [],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/spinner/spinner.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/spinner/spinner.tsx"
+        },
+        {
+          "path": "registry/components/spinner/spinner.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/spinner/spinner.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "spinner",
+          "title": "Spinner",
+          "status": "preview",
+          "set": "core",
+          "job": "Show that something is happening, when you can't say how much is left.",
+          "notFor": [
+            {
+              "case": "You know how much is done",
+              "use": "progress"
+            },
+            {
+              "case": "Content is loading into a known layout",
+              "use": "skeleton"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": {
+            "purpose": "progress",
+            "explains": "Work is happening.",
+            "maxMs": 800,
+            "reduced": "The ring stands still. The label still says what is happening."
+          },
+          "states": [
+            "default"
+          ],
+          "keyboard": {}
+        }
+      }
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split button",
+      "description": "Offer a default action with alternatives.",
+      "dependencies": [
+        "lucide-react@^1.96.0"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/button",
+        "splashbeyond/splashui/button-group",
+        "splashbeyond/splashui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/components/split-button/split-button.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/split-button/split-button.tsx"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "split-button",
+          "title": "Split button",
+          "status": "preview",
+          "set": "core",
+          "job": "Offer a default action with alternatives.",
+          "notFor": [
+            {
+              "case": "Actions of equal weight",
+              "use": "button-group"
+            },
+            {
+              "case": "Actions with no clear default",
+              "use": "dropdown-menu"
+            }
+          ],
+          "accent": "This is the main action in the view.",
+          "motion": {
+            "purpose": "origin",
+            "explains": "The menu grows from the arrow, so it belongs to this button.",
+            "maxMs": 180,
+            "reduced": "The menu appears instantly."
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus",
+            "open",
+            "disabled",
+            "loading"
+          ],
+          "keyboard": {
+            "Enter": "Press",
+            "Space": "Press",
+            "ArrowDown": "Next item",
+            "ArrowUp": "Previous item",
+            "Escape": "Close and return to the trigger"
+          }
+        }
+      }
+    },
+    {
+      "name": "swipe-actions",
+      "type": "registry:ui",
+      "title": "Swipe actions",
+      "description": "Reveal row actions on touch.",
+      "dependencies": [
+        "lucide-react@^1.96.0",
+        "motion@^15.0.3"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/button",
+        "splashbeyond/splashui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/components/swipe-actions/swipe-actions.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/swipe-actions/swipe-actions.tsx"
+        },
+        {
+          "path": "registry/components/swipe-actions/swipe-actions.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/swipe-actions/swipe-actions.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "swipe-actions",
+          "title": "Swipe actions",
+          "status": "preview",
+          "set": "core",
+          "job": "Reveal row actions on touch.",
+          "notFor": [
+            {
+              "case": "Actions on a desktop table",
+              "use": "dropdown-menu"
+            }
+          ],
+          "accent": "This is the suggested action for the row.",
+          "motion": {
+            "purpose": "origin",
+            "explains": "Actions sit behind the row, and the row follows your finger.",
+            "maxMs": 240,
+            "reduced": "The row moves with your finger, then settles instantly."
+          },
+          "states": [
+            "default",
+            "dragging",
+            "open"
+          ],
+          "keyboard": {
+            "Enter": "Open the menu, or choose the item",
+            "ArrowDown": "Next item",
+            "ArrowUp": "Previous item",
+            "Escape": "Close and return to the trigger"
+          }
+        }
+      }
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Turn one setting on or off, effective immediately.",
+      "dependencies": [
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/switch/switch.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/switch/switch.tsx"
+        },
+        {
+          "path": "registry/components/switch/switch.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/switch/switch.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "switch",
+          "title": "Switch",
+          "status": "preview",
+          "set": "core",
+          "job": "Turn one setting on or off, effective immediately.",
+          "notFor": [
+            {
+              "case": "A choice saved with a form",
+              "use": "checkbox"
+            },
+            {
+              "case": "Choosing between two views",
+              "use": "segmented-control"
+            }
+          ],
+          "accent": "The setting is on.",
+          "motion": {
+            "purpose": "change",
+            "explains": "The thumb moves to the side that is now active.",
+            "maxMs": 120,
+            "reduced": "The thumb changes position instantly."
+          },
+          "states": [
+            "default",
+            "focus",
+            "on",
+            "disabled",
+            "loading"
+          ],
+          "keyboard": {
+            "Space": "Toggle",
+            "Enter": "Toggle"
+          }
+        }
+      }
+    },
+    {
+      "name": "theme-switch",
+      "type": "registry:ui",
+      "title": "Theme switch",
+      "description": "Choose light, dark or system.",
+      "dependencies": [
+        "lucide-react@^1.96.0"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/button",
+        "splashbeyond/splashui/toggle-group",
+        "splashbeyond/splashui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/theme-switch/theme-switch.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/theme-switch/theme-switch.tsx"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "theme-switch",
+          "title": "Theme switch",
+          "status": "preview",
+          "set": "core",
+          "job": "Choose light, dark or system.",
+          "notFor": [
+            {
+              "case": "Any other setting with two states",
+              "use": "switch"
+            }
+          ],
+          "accent": "This theme is chosen.",
+          "motion": {
+            "purpose": "change",
+            "explains": "The fill appears on the theme that is active.",
+            "maxMs": 80,
+            "reduced": "The fill changes instantly."
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus",
+            "on"
+          ],
+          "keyboard": {
+            "ArrowRight": "Next theme",
+            "ArrowLeft": "Previous theme",
+            "Space": "Choose",
+            "Enter": "Choose"
+          }
+        }
+      }
+    },
+    {
+      "name": "theme-switch-rise",
+      "type": "registry:ui",
+      "title": "Theme switch, rise",
+      "description": "Switch theme with a rising reveal.",
+      "dependencies": [],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/theme-switch"
+      ],
+      "files": [
+        {
+          "path": "registry/components/theme-switch-rise/theme-switch-rise.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/theme-switch-rise/theme-switch-rise.tsx"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "theme-switch-rise",
+          "title": "Theme switch, rise",
+          "status": "preview",
+          "set": "expressive",
+          "job": "Switch theme with a rising reveal.",
+          "notFor": [
+            {
+              "case": "Product interfaces",
+              "use": "theme-switch"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": {
+            "purpose": "decorative",
+            "explains": "The new theme spreads up from the bottom.",
+            "maxMs": 500,
+            "reduced": "The theme changes instantly."
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus",
+            "on"
+          ],
+          "keyboard": {
+            "Enter": "Press",
+            "Space": "Press"
+          }
+        }
+      }
+    },
+    {
+      "name": "theme-switch-split",
+      "type": "registry:ui",
+      "title": "Theme switch, split",
+      "description": "Switch theme with a split reveal.",
+      "dependencies": [],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/theme-switch"
+      ],
+      "files": [
+        {
+          "path": "registry/components/theme-switch-split/theme-switch-split.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/theme-switch-split/theme-switch-split.tsx"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "theme-switch-split",
+          "title": "Theme switch, split",
+          "status": "preview",
+          "set": "expressive",
+          "job": "Switch theme with a split reveal.",
+          "notFor": [
+            {
+              "case": "Product interfaces",
+              "use": "theme-switch"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": {
+            "purpose": "decorative",
+            "explains": "The new theme spreads out from the middle.",
+            "maxMs": 500,
+            "reduced": "The theme changes instantly."
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus",
+            "on"
+          ],
+          "keyboard": {
+            "Enter": "Press",
+            "Space": "Press"
+          }
+        }
+      }
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Turn one tool on or off.",
+      "dependencies": [
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/toggle/toggle.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/toggle/toggle.tsx"
+        },
+        {
+          "path": "registry/components/toggle/toggle.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/toggle/toggle.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "toggle",
+          "title": "Toggle",
+          "status": "preview",
+          "set": "core",
+          "job": "Turn one tool on or off.",
+          "notFor": [
+            {
+              "case": "A setting",
+              "use": "switch"
+            },
+            {
+              "case": "Choosing between options",
+              "use": "toggle-group"
+            }
+          ],
+          "accent": "It is on.",
+          "motion": {
+            "purpose": "change",
+            "explains": "The fill appears when it turns on.",
+            "maxMs": 80,
+            "reduced": "The fill changes instantly."
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus",
+            "on",
+            "disabled"
+          ],
+          "keyboard": {
+            "Enter": "Toggle",
+            "Space": "Toggle"
+          }
+        }
+      }
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle group",
+      "description": "Turn formatting options on or off.",
+      "dependencies": [
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/components/toggle-group/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/toggle-group/toggle-group.tsx"
+        },
+        {
+          "path": "registry/components/toggle-group/toggle-group.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/toggle-group/toggle-group.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "toggle-group",
+          "title": "Toggle group",
+          "status": "preview",
+          "set": "core",
+          "job": "Turn formatting options on or off.",
+          "notFor": [
+            {
+              "case": "Switching between views",
+              "use": "segmented-control"
+            },
+            {
+              "case": "Actions that don't stay on",
+              "use": "button-group"
+            }
+          ],
+          "accent": "These options are on.",
+          "motion": {
+            "purpose": "change",
+            "explains": "The fill appears on the options that are on.",
+            "maxMs": 80,
+            "reduced": "The fill changes instantly."
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus",
+            "on",
+            "disabled"
+          ],
+          "keyboard": {
+            "ArrowRight": "Next option",
+            "ArrowLeft": "Previous option",
+            "Space": "Toggle",
+            "Enter": "Toggle"
+          }
+        }
+      }
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Name or clarify a control.",
+      "dependencies": [
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/tooltip/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/tooltip/tooltip.tsx"
+        },
+        {
+          "path": "registry/components/tooltip/tooltip.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/tooltip/tooltip.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "tooltip",
+          "title": "Tooltip",
+          "status": "preview",
+          "set": "core",
+          "job": "Name or clarify a control.",
+          "notFor": [
+            {
+              "case": "Anything people can click",
+              "use": "popover"
+            },
+            {
+              "case": "Something people must read",
+              "use": "alert"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": {
+            "purpose": "origin",
+            "explains": "It grows from the control it belongs to.",
+            "maxMs": 120,
+            "reduced": "It appears instantly."
+          },
+          "states": [
+            "open",
+            "closed"
+          ],
+          "keyboard": {
+            "Tab": "Show it by focusing the control",
+            "Escape": "Hide it"
+          }
+        }
+      }
+    },
+    {
+      "name": "user-menu",
+      "type": "registry:ui",
+      "title": "User menu",
+      "description": "Reach account actions.",
+      "dependencies": [
+        "lucide-react@^1.96.0"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/avatar",
+        "splashbeyond/splashui/button",
+        "splashbeyond/splashui/dropdown-menu",
+        "splashbeyond/splashui/spinner",
+        "splashbeyond/splashui/theme-switch"
+      ],
+      "files": [
+        {
+          "path": "registry/components/user-menu/user-menu.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/user-menu/user-menu.tsx"
+        },
+        {
+          "path": "registry/components/user-menu/user-menu.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/user-menu/user-menu.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "user-menu",
+          "title": "User menu",
+          "status": "preview",
+          "set": "core",
+          "job": "Reach account actions.",
+          "notFor": [
+            {
+              "case": "Actions that aren't about the account",
+              "use": "dropdown-menu"
+            },
+            {
+              "case": "Main navigation",
+              "use": "tabs"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": {
+            "purpose": "origin",
+            "explains": "The menu grows from the account button.",
+            "maxMs": 180,
+            "reduced": "The menu appears instantly."
+          },
+          "states": [
+            "open",
+            "closed",
+            "signing out"
+          ],
+          "keyboard": {
+            "Enter": "Open the menu, or choose the item",
+            "ArrowDown": "Next item",
+            "ArrowUp": "Previous item",
+            "Escape": "Close and return to the trigger"
+          }
+        }
+      }
+    }
+  ]
+}

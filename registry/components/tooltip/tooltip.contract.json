@@ -1,0 +1,33 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "tooltip",
+  "title": "Tooltip",
+  "status": "preview",
+  "set": "core",
+  "job": "Name or clarify a control.",
+  "notFor": [
+    {
+      "case": "Anything people can click",
+      "use": "popover"
+    },
+    {
+      "case": "Something people must read",
+      "use": "alert"
+    }
+  ],
+  "accent": "Nothing.",
+  "motion": {
+    "purpose": "origin",
+    "explains": "It grows from the control it belongs to.",
+    "maxMs": 120,
+    "reduced": "It appears instantly."
+  },
+  "states": [
+    "open",
+    "closed"
+  ],
+  "keyboard": {
+    "Tab": "Show it by focusing the control",
+    "Escape": "Hide it"
+  }
+}

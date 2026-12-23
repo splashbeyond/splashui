@@ -1,0 +1,47 @@
+.morph {
+  display: inline-grid;
+  flex: none;
+}
+
+.rest,
+.active {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--splash-duration-standard) var(--splash-ease-out),
+    transform var(--splash-duration-standard) var(--splash-ease-out);
+}
+
+.active {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.6);
+}
+
+.morph[data-active] .rest {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.6);
+}
+
+.morph[data-active] .active {
+  opacity: 1;
+  transform: none;
+}
+
+/* These two keep their outline, so turning them would explain nothing. */
+.morph[data-name="heart"] .active,
+.morph[data-name="bell"] .active {
+  transform: none;
+}
+
+.morph[data-name="heart"] .rest,
+.morph[data-name="bell"][data-active] .rest {
+  transform: none;
+}
+
+.morph[data-name="chevron"] .active {
+  display: none;
+}
+
+.morph[data-name="chevron"][data-active] .rest {
+  opacity: 1;
+  transform: rotate(180deg);
+}

@@ -1,0 +1,94 @@
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--splash-space-2);
+  box-sizing: border-box;
+  min-width: var(--splash-control-md);
+  min-height: var(--splash-control-md);
+  margin: 0;
+  padding: var(--splash-space-1) var(--splash-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--splash-radius-md);
+  corner-shape: var(--splash-corner);
+  background: transparent;
+  color: var(--splash-foreground);
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-base);
+  font-weight: var(--splash-weight-medium);
+  line-height: var(--splash-text-base-line);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--splash-duration-instant) var(--splash-ease-out);
+}
+
+.toggle svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.toggle[data-size="sm"] {
+  gap: var(--splash-gap-attached);
+  min-width: var(--splash-control-sm);
+  min-height: var(--splash-control-sm);
+  padding-inline: var(--splash-space-2);
+  font-size: var(--splash-text-sm);
+  line-height: var(--splash-text-sm-line);
+}
+
+.toggle[data-size="lg"] {
+  min-width: var(--splash-control-lg);
+  min-height: var(--splash-control-lg);
+  padding-inline: var(--splash-space-4);
+  border-radius: var(--splash-radius-lg);
+  corner-shape: var(--splash-corner);
+}
+
+.toggle[data-variant="outline"] {
+  border-color: var(--splash-control-border);
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    background: var(--splash-surface);
+  }
+}
+
+.toggle[data-state="on"] {
+  z-index: 1;
+  border-color: var(--splash-accent);
+  background: var(--splash-accent-soft);
+  color: var(--splash-accent);
+}
+
+.toggle:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--splash-focus);
+  outline-offset: 2px;
+}
+
+.toggle:disabled {
+  color: var(--splash-muted-foreground);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (pointer: coarse) {
+  .toggle::after {
+    content: "";
+    position: absolute;
+    inset-block: min(0px, calc((100% - var(--splash-tap-area)) / 2));
+    inset-inline: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .toggle[data-state="on"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

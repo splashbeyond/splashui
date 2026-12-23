@@ -1,0 +1,5 @@
+# Third-party notices
+
+No third-party source code has been copied or adapted into this repository.
+
+`CODE_OF_CONDUCT.md` is adapted from the [Contributor Covenant](https://www.contributor-covenant.org), version 2.0, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only the contact method was changed.

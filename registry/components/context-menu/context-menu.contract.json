@@ -1,0 +1,35 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "context-menu",
+  "title": "Context menu",
+  "status": "preview",
+  "set": "core",
+  "job": "List actions for an item.",
+  "notFor": [
+    {
+      "case": "Actions with a visible button",
+      "use": "dropdown-menu"
+    }
+  ],
+  "accent": "Nothing.",
+  "motion": {
+    "purpose": "origin",
+    "explains": "The menu grows from where the pointer was.",
+    "maxMs": 180,
+    "reduced": "The menu appears instantly."
+  },
+  "states": [
+    "open",
+    "closed",
+    "highlighted",
+    "checked",
+    "disabled"
+  ],
+  "keyboard": {
+    "Enter": "Open the menu, or choose the item",
+    "ArrowDown": "Next item",
+    "ArrowUp": "Previous item",
+    "Escape": "Close and return to the trigger",
+    "Shift+F10": "Open for the focused item"
+  }
+}

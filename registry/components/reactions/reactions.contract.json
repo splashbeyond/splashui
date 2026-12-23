@@ -1,0 +1,37 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "reactions",
+  "title": "Reactions",
+  "status": "preview",
+  "set": "core",
+  "job": "Respond to content quickly.",
+  "notFor": [
+    {
+      "case": "Giving a score",
+      "use": "rating"
+    },
+    {
+      "case": "Turning a tool on or off",
+      "use": "toggle"
+    }
+  ],
+  "accent": "You reacted with this.",
+  "motion": {
+    "purpose": "change",
+    "explains": "The count changes when your reaction is counted.",
+    "maxMs": 120,
+    "reduced": "The count changes instantly."
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "on"
+  ],
+  "keyboard": {
+    "Enter": "Press",
+    "Space": "Press",
+    "Tab": "Move between reactions",
+    "Escape": "Close the picker"
+  }
+}

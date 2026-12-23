@@ -1,0 +1,69 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floating-button-group",
+  "title": "Floating button group",
+  "description": "Keep tools close to the content.",
+  "dependencies": [
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/tooltip"
+  ],
+  "files": [
+    {
+      "path": "registry/components/floating-button-group/floating-button-group.tsx",
+      "content": "\"use client\";\n\nimport { createContext, use, type ComponentProps, type ReactNode } from \"react\";\nimport { Toolbar } from \"radix-ui\";\nimport { Tooltip } from \"../tooltip/tooltip\";\nimport styles from \"./floating-button-group.module.css\";\n\nconst join = (...names: (string | undefined)[]) => names.filter(Boolean).join(\" \");\nconst VerticalContext = createContext(false);\n\nexport type FloatingButtonGroupProps = Omit<ComponentProps<typeof Toolbar.Root>, \"asChild\"> & {\n  \"aria-label\": string;\n  /** `floating` adds a shadow. Use it only when the group sits on top of content. */\n  variant?: \"muted\" | \"floating\";\n  size?: \"sm\" | \"md\";\n};\n\nexport function FloatingButtonGroup({\n  variant = \"floating\",\n  size = \"md\",\n  orientation = \"horizontal\",\n  className,\n  ...props\n}: FloatingButtonGroupProps) {\n  return (\n    <VerticalContext value={orientation === \"vertical\"}>\n      <Toolbar.Root\n        {...props}\n        orientation={orientation}\n        className={join(styles.group, className)}\n        data-variant={variant}\n        data-size={size}\n      />\n    </VerticalContext>\n  );\n}\n\nexport type FloatingButtonProps = Omit<ComponentProps<typeof Toolbar.Button>, \"asChild\" | \"children\"> & {\n  label: string;\n  icon?: ReactNode;\n  /** Shows the label beside the icon instead of in a tooltip. */\n  showLabel?: boolean;\n  shortcut?: string;\n  /** Leave it out for actions. Set it for tools that stay on. */\n  pressed?: boolean;\n};\n\nexport function FloatingButton({\n  label,\n  icon,\n  showLabel = !icon,\n  shortcut,\n  pressed,\n  className,\n  ...props\n}: FloatingButtonProps) {\n  const vertical = use(VerticalContext);\n  const button = (\n    <Toolbar.Button\n      {...props}\n      type=\"button\"\n      className={join(styles.button, className)}\n      aria-label={showLabel ? undefined : label}\n      aria-pressed={pressed}\n    >\n      {icon}\n      {showLabel && label}\n    </Toolbar.Button>\n  );\n  if (showLabel) return button;\n  return (\n    <Tooltip content={label} shortcut={shortcut} side={vertical ? \"right\" : \"top\"}>\n      {button}\n    </Tooltip>\n  );\n}\n\nexport function FloatingButtonSeparator() {\n  return <Toolbar.Separator className={styles.separator} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/floating-button-group/floating-button-group.tsx"
+    },
+    {
+      "path": "registry/components/floating-button-group/floating-button-group.module.css",
+      "content": ".group {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--splash-space-1);\n  box-sizing: border-box;\n  max-width: 100%;\n  padding: var(--splash-space-1);\n  border: 1px solid transparent;\n  border-radius: var(--splash-radius-lg);\n  corner-shape: var(--splash-corner);\n  background: var(--splash-surface);\n}\n\n.group[data-orientation=\"vertical\"] {\n  flex-direction: column;\n}\n\n.group[data-variant=\"floating\"] {\n  border-color: var(--splash-border);\n  background: var(--splash-surface-raised);\n  box-shadow: var(--splash-shadow-float);\n}\n\n.button {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--splash-gap-attached);\n  box-sizing: border-box;\n  min-width: var(--splash-control-md);\n  min-height: var(--splash-control-md);\n  margin: 0;\n  padding: var(--splash-space-1) var(--splash-space-2);\n  border: 0;\n  border-radius: var(--splash-radius-md);\n  corner-shape: var(--splash-corner);\n  background: transparent;\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-sm);\n  font-weight: var(--splash-weight-medium);\n  line-height: var(--splash-text-sm-line);\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  transition: background-color var(--splash-duration-fast) var(--splash-ease-out);\n}\n\n.group[data-size=\"sm\"] .button {\n  min-width: var(--splash-control-sm);\n  min-height: var(--splash-control-sm);\n}\n\n.button svg {\n  width: 20px;\n  height: 20px;\n}\n\n.group[data-size=\"sm\"] .button svg {\n  width: 16px;\n  height: 16px;\n}\n\n@media (hover: hover) {\n  .button:hover {\n    background: color-mix(in srgb, var(--splash-foreground) 8%, transparent);\n  }\n}\n\n.button[aria-pressed=\"true\"] {\n  background: var(--splash-accent);\n  color: var(--splash-accent-foreground);\n}\n\n.button:focus-visible {\n  outline: 2px solid var(--splash-focus);\n  outline-offset: 2px;\n}\n\n.button:disabled {\n  color: var(--splash-muted-foreground);\n  opacity: 0.6;\n  cursor: not-allowed;\n}\n\n.separator {\n  flex: none;\n  align-self: stretch;\n  width: 1px;\n  margin: var(--splash-space-1);\n  background: var(--splash-border);\n}\n\n.group[data-orientation=\"vertical\"] .separator {\n  width: auto;\n  height: 1px;\n}\n\n@media (pointer: coarse) {\n  .group .button,\n  .group[data-size=\"sm\"] .button {\n    min-width: var(--splash-tap-area);\n    min-height: var(--splash-tap-area);\n  }\n}\n\n@media (forced-colors: active) {\n  .button[aria-pressed=\"true\"] {\n    background: Highlight;\n    color: HighlightText;\n    forced-color-adjust: none;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/floating-button-group/floating-button-group.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "floating-button-group",
+      "title": "Floating button group",
+      "status": "preview",
+      "set": "core",
+      "job": "Keep tools close to the content.",
+      "notFor": [
+        {
+          "case": "Actions in the flow of the page",
+          "use": "button-group"
+        },
+        {
+          "case": "Formatting options in a form",
+          "use": "toggle-group"
+        }
+      ],
+      "accent": "This tool is active.",
+      "motion": {
+        "purpose": "change",
+        "explains": "The fill moves to the tool that is active.",
+        "maxMs": 120,
+        "reduced": "The fill changes instantly."
+      },
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "on",
+        "disabled"
+      ],
+      "keyboard": {
+        "Tab": "Enter or leave the group",
+        "ArrowRight": "Next tool",
+        "ArrowLeft": "Previous tool",
+        "Enter": "Press",
+        "Space": "Press"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

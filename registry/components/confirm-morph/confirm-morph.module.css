@@ -1,0 +1,45 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  outline: none;
+}
+
+.face {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--splash-space-2);
+  color: var(--splash-foreground);
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-base);
+  line-height: var(--splash-text-base-line);
+  transition:
+    opacity var(--splash-duration-standard) var(--splash-ease-out),
+    translate var(--splash-duration-standard) var(--splash-ease-out);
+}
+
+@starting-style {
+  .face {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+.message {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--splash-space-2);
+  min-height: var(--splash-control-md);
+  margin-inline-end: var(--splash-space-1);
+}
+
+.message svg {
+  width: 16px;
+  height: 16px;
+}
+
+.seconds {
+  min-width: 1ch;
+  font-variant-numeric: tabular-nums;
+}

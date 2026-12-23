@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-swap",
+  "title": "Action swap",
+  "description": "Replace an action with its opposite.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/button",
+    "@splashui/spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/components/action-swap/action-swap.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type ReactNode } from \"react\";\nimport { Button, type ButtonProps } from \"../button/button\";\nimport { Spinner } from \"../spinner/spinner\";\nimport styles from \"./action-swap.module.css\";\n\nexport type LabelFace = { id: string; label: string; icon?: ReactNode };\n\n/** Stacks every label in one place, so the button keeps the width of the longest one. */\nexport function LabelStack({ faces, active, iconOnly }: { faces: LabelFace[]; active: string; iconOnly?: boolean }) {\n  return (\n    <span className={styles.stack}>\n      {faces.map(({ id, label, icon }) => (\n        <span key={id} className={styles.face} data-active={id === active || undefined} aria-hidden={id !== active}>\n          {icon}\n          {!iconOnly && label}\n        </span>\n      ))}\n    </span>\n  );\n}\n\n/** Reads a change aloud without moving focus. */\nexport function Announcement({ children }: { children: ReactNode }) {\n  return (\n    <span role=\"status\" className={styles.announcement}>\n      {children}\n    </span>\n  );\n}\n\nexport type ActionSwapState = {\n  id: string;\n  label: string;\n  icon?: ReactNode;\n  /** Shown while `onAction` runs on the way into this state. */\n  pendingLabel?: string;\n  /** Moves on by itself after this many milliseconds. For brief confirmations. */\n  holdFor?: number;\n};\n\nexport type ActionSwapProps = Pick<ButtonProps, \"variant\" | \"size\" | \"shape\" | \"disabled\" | \"className\"> & {\n  /** In order. Each press moves to the next and wraps around. */\n  states: [ActionSwapState, ActionSwapState, ...ActionSwapState[]];\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  /** Return a promise to show progress. If it rejects, the state stays as it was. */\n  onAction?: (next: ActionSwapState, current: ActionSwapState) => unknown;\n  failureLabel?: string;\n};\n\nexport function ActionSwap({\n  states,\n  value,\n  defaultValue,\n  onValueChange,\n  onAction,\n  failureLabel = \"Try again\",\n  ...props\n}: ActionSwapProps) {\n  const [own, setOwn] = useState(defaultValue ?? states[0].id);\n  const [phase, setPhase] = useState<\"rest\" | \"pending\" | \"failed\">(\"rest\");\n  const index = Math.max(0, states.findIndex(({ id }) => id === (value ?? own)));\n  const current = states[index]!;\n  const next = states[(index + 1) % states.length]!;\n\n  function commit(id: string) {\n    setPhase(\"rest\");\n    setOwn(id);\n    onValueChange?.(id);\n  }\n\n  const advance = useRef(commit);\n  useEffect(() => {\n    advance.current = commit;\n  });\n  useEffect(() => {\n    if (!current.holdFor) return;\n    const timer = setTimeout(() => advance.current(next.id), current.holdFor);\n    return () => clearTimeout(timer);\n  }, [current.holdFor, current.id, next.id]);\n\n  async function handleClick() {\n    if (phase === \"pending\") return;\n    try {\n      const result = onAction?.(next, current);\n      if (result instanceof Promise) {\n        setPhase(\"pending\");\n        await result;\n      }\n      commit(next.id);\n    } catch {\n      setPhase(\"failed\");\n    }\n  }\n\n  const faces = [\n    ...states.map(({ id, label, icon }) => ({ id, label, icon })),\n    ...states.map((state) => ({\n      id: `pending ${state.id}`,\n      label: state.pendingLabel ?? state.label,\n      icon: <Spinner />,\n    })),\n    { id: \"failed\", label: failureLabel },\n  ];\n  const active = phase === \"rest\" ? current.id : phase === \"pending\" ? `pending ${next.id}` : \"failed\";\n\n  return (\n    <>\n      <Button {...props} aria-busy={phase === \"pending\"} aria-disabled={phase === \"pending\"} onClick={handleClick}>\n        <LabelStack faces={faces} active={active} />\n      </Button>\n      <Announcement>{phase === \"rest\" ? \"\" : faces.find(({ id }) => id === active)?.label}</Announcement>\n    </>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/action-swap/action-swap.tsx"
+    },
+    {
+      "path": "registry/components/action-swap/action-swap.module.css",
+      "content": ".stack {\n  display: inline-grid;\n  place-items: center;\n}\n\n.face {\n  display: inline-flex;\n  grid-area: 1 / 1;\n  align-items: center;\n  justify-content: center;\n  gap: var(--splash-space-2);\n  visibility: hidden;\n  opacity: 0;\n  translate: 0 4px;\n  transition:\n    opacity var(--splash-duration-fast) var(--splash-ease-out),\n    translate var(--splash-duration-fast) var(--splash-ease-out),\n    visibility var(--splash-duration-fast);\n}\n\n.face[data-active] {\n  visibility: visible;\n  opacity: 1;\n  translate: 0 0;\n}\n\n.announcement {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/action-swap/action-swap.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "action-swap",
+      "title": "Action swap",
+      "status": "preview",
+      "set": "core",
+      "job": "Replace an action with its opposite.",
+      "notFor": [
+        {
+          "case": "A setting",
+          "use": "switch"
+        },
+        {
+          "case": "A task that ends",
+          "use": "action-button"
+        }
+      ],
+      "accent": "Nothing.",
+      "motion": {
+        "purpose": "change",
+        "explains": "The new action takes the old one's place.",
+        "maxMs": 120,
+        "reduced": "The label changes instantly."
+      },
+      "states": [
+        "default",
+        "pending",
+        "failed",
+        "disabled"
+      ],
+      "keyboard": {
+        "Enter": "Press",
+        "Space": "Press"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

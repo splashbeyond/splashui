@@ -1,0 +1,29 @@
+.hold {
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+
+/* Clears faster than it fills. The fill is progress, so it keeps going under reduced motion. */
+.fill {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0.18;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--splash-duration-standard) var(--splash-ease-out);
+}
+
+[dir="rtl"] .fill {
+  transform-origin: right;
+}
+
+.hold[data-holding] .fill {
+  transform: scaleX(1);
+  transition: transform var(--hold) linear;
+}
+
+.label {
+  position: relative;
+}

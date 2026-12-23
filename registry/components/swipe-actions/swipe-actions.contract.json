@@ -1,0 +1,32 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "swipe-actions",
+  "title": "Swipe actions",
+  "status": "preview",
+  "set": "core",
+  "job": "Reveal row actions on touch.",
+  "notFor": [
+    {
+      "case": "Actions on a desktop table",
+      "use": "dropdown-menu"
+    }
+  ],
+  "accent": "This is the suggested action for the row.",
+  "motion": {
+    "purpose": "origin",
+    "explains": "Actions sit behind the row, and the row follows your finger.",
+    "maxMs": 240,
+    "reduced": "The row moves with your finger, then settles instantly."
+  },
+  "states": [
+    "default",
+    "dragging",
+    "open"
+  ],
+  "keyboard": {
+    "Enter": "Open the menu, or choose the item",
+    "ArrowDown": "Next item",
+    "ArrowUp": "Previous item",
+    "Escape": "Close and return to the trigger"
+  }
+}

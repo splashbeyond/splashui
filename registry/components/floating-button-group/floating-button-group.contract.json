@@ -1,0 +1,39 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "floating-button-group",
+  "title": "Floating button group",
+  "status": "preview",
+  "set": "core",
+  "job": "Keep tools close to the content.",
+  "notFor": [
+    {
+      "case": "Actions in the flow of the page",
+      "use": "button-group"
+    },
+    {
+      "case": "Formatting options in a form",
+      "use": "toggle-group"
+    }
+  ],
+  "accent": "This tool is active.",
+  "motion": {
+    "purpose": "change",
+    "explains": "The fill moves to the tool that is active.",
+    "maxMs": 120,
+    "reduced": "The fill changes instantly."
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "on",
+    "disabled"
+  ],
+  "keyboard": {
+    "Tab": "Enter or leave the group",
+    "ArrowRight": "Next tool",
+    "ArrowLeft": "Previous tool",
+    "Enter": "Press",
+    "Space": "Press"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "toggle",
+  "title": "Toggle",
+  "status": "preview",
+  "set": "core",
+  "job": "Turn one tool on or off.",
+  "notFor": [
+    {
+      "case": "A setting",
+      "use": "switch"
+    },
+    {
+      "case": "Choosing between options",
+      "use": "toggle-group"
+    }
+  ],
+  "accent": "It is on.",
+  "motion": {
+    "purpose": "change",
+    "explains": "The fill appears when it turns on.",
+    "maxMs": 80,
+    "reduced": "The fill changes instantly."
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "on",
+    "disabled"
+  ],
+  "keyboard": {
+    "Enter": "Toggle",
+    "Space": "Toggle"
+  }
+}

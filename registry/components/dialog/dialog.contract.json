@@ -1,0 +1,25 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "dialog",
+  "title": "Dialog",
+  "status": "preview",
+  "set": "core",
+  "job": "Finish one short task before continuing.",
+  "notFor": [
+    { "case": "Work that needs the page to stay visible", "use": "drawer" },
+    { "case": "A small set of controls for one item", "use": "popover" },
+    { "case": "Confirming something that already happened", "use": "toast" }
+  ],
+  "accent": "Nothing by itself. The primary button inside it carries the accent.",
+  "motion": {
+    "purpose": "origin",
+    "explains": "A new layer opened above the page, from the centre.",
+    "maxMs": 240,
+    "reduced": "The dialog fades without changing size."
+  },
+  "states": ["open", "closed", "focus"],
+  "keyboard": {
+    "Tab": "Move through the dialog without leaving it",
+    "Escape": "Close and return to the trigger"
+  }
+}

@@ -1,0 +1,67 @@
+.row {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--splash-font-sans);
+}
+
+.tray {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+}
+
+.tray[data-edge="leading"] {
+  inset-inline-start: 0;
+}
+
+.tray[data-edge="trailing"] {
+  inset-inline-end: 0;
+}
+
+.action {
+  display: grid;
+  flex: none;
+  place-content: center;
+  justify-items: center;
+  gap: var(--splash-space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--splash-surface);
+  color: var(--splash-foreground);
+  font-family: inherit;
+  font-size: var(--splash-text-sm);
+  font-weight: var(--splash-weight-medium);
+  line-height: var(--splash-text-sm-line);
+  cursor: pointer;
+}
+
+.action[data-tone="accent"] {
+  background: var(--splash-accent);
+  color: var(--splash-accent-foreground);
+}
+
+.action[data-tone="danger"] {
+  background: var(--splash-danger);
+  color: var(--splash-background);
+}
+
+.action svg {
+  width: 20px;
+  height: 20px;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--splash-space-2);
+  padding: var(--splash-space-3) var(--splash-space-2);
+  background: var(--splash-background);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}

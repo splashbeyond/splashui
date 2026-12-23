@@ -1,0 +1,98 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--splash-scrim);
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: var(--splash-space-6);
+  box-sizing: border-box;
+  width: min(480px, calc(100% - var(--splash-space-8)));
+  height: fit-content;
+  max-height: calc(100dvh - var(--splash-space-8));
+  margin: auto;
+  padding: var(--splash-space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--splash-border);
+  border-radius: var(--splash-radius-lg);
+  corner-shape: var(--splash-corner);
+  background: var(--splash-surface-raised);
+  box-shadow: var(--splash-shadow-float);
+  color: var(--splash-foreground);
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-base);
+  line-height: var(--splash-text-base-line);
+  overflow-wrap: anywhere;
+}
+
+.dialog:focus {
+  outline: none;
+}
+
+.dialog:focus-visible {
+  outline: 2px solid var(--splash-focus);
+  outline-offset: 2px;
+}
+
+.header {
+  display: grid;
+  gap: var(--splash-space-2);
+  padding-inline-end: var(--splash-space-8);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--splash-text-lg);
+  font-weight: var(--splash-weight-medium);
+  line-height: var(--splash-text-lg-line);
+}
+
+.description {
+  margin: 0;
+  color: var(--splash-muted-foreground);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--splash-space-3);
+}
+
+.close {
+  position: absolute;
+  inset-block-start: var(--splash-space-4);
+  inset-inline-end: var(--splash-space-4);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--splash-tap-area);
+  height: var(--splash-tap-area);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--splash-radius-md);
+  corner-shape: var(--splash-corner);
+  background: transparent;
+  color: var(--splash-muted-foreground);
+  cursor: pointer;
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--splash-focus);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .close:hover {
+    background: var(--splash-surface);
+    color: var(--splash-foreground);
+  }
+}

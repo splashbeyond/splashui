@@ -1,0 +1,340 @@
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(80px, 11vw, 144px);
+  padding-block: clamp(12px, 1.6vw, 24px) clamp(80px, 11vw, 144px);
+}
+
+.wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(1248px + 2 * var(--splash-gutter));
+  margin-inline: auto;
+  padding-inline: var(--splash-gutter);
+}
+
+.water {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--splash-border);
+  border-radius: var(--site-radius);
+  corner-shape: var(--splash-corner);
+  background: linear-gradient(var(--splash-surface-raised) 10%, color-mix(in srgb, var(--splash-accent) 22%, var(--splash-background)));
+}
+
+.water > svg {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  z-index: -1;
+  width: 1800px;
+  height: 640px;
+  overflow: visible;
+  transform: translateX(-50%);
+  fill: none;
+  stroke: var(--splash-accent);
+}
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: clamp(48px, 6vw, 72px);
+  margin-inline: clamp(12px, 1.6vw, 24px);
+  padding: clamp(56px, 8vw, 104px) clamp(12px, 4vw, 48px) clamp(12px, 4vw, 48px);
+  text-align: center;
+}
+
+.words {
+  display: grid;
+  justify-items: center;
+  gap: var(--splash-gap-separate);
+}
+
+.pitch {
+  display: grid;
+  justify-items: center;
+  gap: var(--splash-gap-grouped);
+}
+
+.hero h1 {
+  max-width: 14ch;
+  font-size: clamp(2.75rem, 7vw, 4.75rem);
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.pitch p {
+  max-width: 46ch;
+  color: var(--splash-muted-foreground);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--splash-space-3);
+}
+
+.work {
+  width: 100%;
+  max-width: 1040px;
+}
+
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--splash-gap-separate);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--splash-gap-grouped);
+}
+
+.head h2,
+.split h2,
+.close h2 {
+  max-width: 18ch;
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.count {
+  color: var(--splash-muted-foreground);
+  font-weight: var(--splash-weight-regular);
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--splash-gap-grouped);
+}
+
+.tile {
+  display: grid;
+  grid-column: span 2;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--splash-border);
+  border-radius: calc(var(--site-radius) * 0.8);
+  corner-shape: var(--splash-corner);
+  background: var(--splash-surface-raised);
+}
+
+.tile[data-wide] {
+  grid-column: span 4;
+}
+
+.tile > div:first-child {
+  display: grid;
+  min-height: 280px;
+  align-items: center;
+}
+
+.tileText {
+  display: grid;
+  gap: var(--splash-gap-attached);
+  padding: var(--splash-space-6);
+  border-block-start: 1px solid var(--splash-border);
+}
+
+.tileText h3 {
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+}
+
+.tileText p {
+  max-width: 60ch;
+  color: var(--splash-muted-foreground);
+}
+
+/* The stage already sits in a tile, so it drops its own edge. */
+.tile .bare > * {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
+}
+
+.accent {
+  display: grid;
+  justify-items: center;
+  gap: var(--splash-gap-separate);
+}
+
+.swatches,
+.accentSample {
+  display: flex;
+  align-items: center;
+  gap: var(--splash-space-3);
+}
+
+.swatches button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.swatches button[aria-pressed="true"] {
+  outline: 2px solid var(--splash-foreground);
+  outline-offset: 3px;
+}
+
+.swatches button:focus-visible {
+  outline: 2px solid var(--splash-focus);
+  outline-offset: 5px;
+}
+
+.corner {
+  position: relative;
+  overflow: hidden;
+  background: var(--splash-surface);
+}
+
+.corner i {
+  position: absolute;
+  inset: 48px -80px -80px 48px;
+  border: 1.5px dashed var(--splash-control-border);
+  border-radius: 144px;
+}
+
+.corner i:last-of-type {
+  border: 2px solid var(--splash-accent);
+  border-radius: 180px;
+  corner-shape: var(--splash-corner);
+}
+
+.key {
+  position: absolute;
+  inset-block-end: var(--splash-space-4);
+  inset-inline-end: var(--splash-space-4);
+  display: grid;
+  gap: var(--splash-gap-attached);
+  font-size: var(--splash-text-sm);
+}
+
+.key span::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  margin-inline-end: var(--splash-space-2);
+  border-block-start: 1.5px dashed var(--splash-control-border);
+  vertical-align: middle;
+}
+
+.key span:last-child::before {
+  border-block-start: 2px solid var(--splash-accent);
+}
+
+.files {
+  padding: var(--splash-space-6);
+  background: var(--splash-surface);
+}
+
+.files > * {
+  min-width: 0;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: var(--splash-gap-separate) var(--splash-space-16);
+}
+
+.aside {
+  display: grid;
+  justify-items: start;
+  gap: var(--splash-space-6);
+}
+
+.aside > div {
+  display: grid;
+  gap: var(--splash-gap-grouped);
+}
+
+.aside p {
+  max-width: 40ch;
+  color: var(--splash-muted-foreground);
+}
+
+.faq {
+  border-block-start: 1px solid var(--splash-border);
+}
+
+.faq details {
+  border-block-end: 1px solid var(--splash-border);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--splash-gap-grouped);
+  padding-block: var(--splash-space-4);
+  font-weight: var(--splash-weight-medium);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--splash-muted-foreground);
+  transition: transform var(--splash-duration-standard) var(--splash-ease-out);
+}
+
+.faq details[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.faq p {
+  max-width: 60ch;
+  padding-block-end: var(--splash-space-6);
+  color: var(--splash-muted-foreground);
+}
+
+.close {
+  display: grid;
+  justify-items: center;
+  gap: var(--splash-gap-separate);
+  padding: clamp(64px, 9vw, 120px) var(--splash-space-6);
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .tile {
+    grid-column: span 3;
+  }
+
+  .tile[data-wide] {
+    grid-column: 1 / -1;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .tile {
+    grid-column: 1 / -1;
+  }
+}

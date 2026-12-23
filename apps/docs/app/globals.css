@@ -1,0 +1,81 @@
+/* The page sits just off white, so white panels stand out without a shadow. */
+:root {
+  --site-page: #fcfcfc;
+  --site-radius: 24px;
+}
+
+[data-theme="dark"] {
+  --site-page: #0a0a0a;
+}
+
+@supports (corner-shape: superellipse(1.4)) {
+  :root {
+    --site-radius: 30px;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--site-page);
+  color: var(--splash-foreground);
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-base);
+  line-height: var(--splash-text-base-line);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+pre,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: var(--splash-weight-medium);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+  border-radius: var(--splash-radius-sm);
+  corner-shape: var(--splash-corner);
+  outline: 2px solid var(--splash-focus);
+  outline-offset: 2px;
+}
+
+[id] {
+  scroll-margin-top: 100px;
+}
+
+code,
+pre {
+  font-family: var(--splash-font-mono);
+  font-size: var(--splash-text-sm);
+}
+
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+
+[data-theme="dark"] .shiki,
+[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark);
+}

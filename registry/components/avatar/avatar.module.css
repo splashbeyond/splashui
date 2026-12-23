@@ -1,0 +1,44 @@
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: var(--splash-radius-full);
+  background: color-mix(in srgb, var(--splash-foreground) 10%, var(--splash-background));
+  color: var(--splash-foreground);
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-sm);
+  font-weight: var(--splash-weight-medium);
+  line-height: 1;
+  user-select: none;
+}
+
+.avatar[data-size="sm"] {
+  width: 24px;
+  height: 24px;
+  font-size: 0.6875rem;
+}
+
+.avatar[data-size="lg"] {
+  width: 48px;
+  height: 48px;
+  font-size: var(--splash-text-base);
+}
+
+.initials::before {
+  content: attr(data-initials);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (forced-colors: active) {
+  .avatar {
+    outline: 1px solid CanvasText;
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-button",
+  "title": "Split button",
+  "description": "Offer a default action with alternatives.",
+  "dependencies": [
+    "lucide-react@^1.96.0"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/button",
+    "@splashui/button-group",
+    "@splashui/dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/components/split-button/split-button.tsx",
+      "content": "\"use client\";\n\nimport type { MouseEventHandler, ReactNode } from \"react\";\nimport { ChevronDown } from \"lucide-react\";\nimport { Button, type ButtonProps } from \"../button/button\";\nimport { ButtonGroup, ButtonGroupSeparator } from \"../button-group/button-group\";\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from \"../dropdown-menu/dropdown-menu\";\n\nexport type SplitButtonProps = Pick<ButtonProps, \"size\" | \"startIcon\" | \"loading\" | \"loadingLabel\" | \"disabled\"> & {\n  variant?: \"primary\" | \"secondary\" | \"soft\" | \"danger\";\n  /** The default action. */\n  children: ReactNode;\n  onClick?: MouseEventHandler<HTMLButtonElement>;\n  /** Names the pair, such as \"Publish\". */\n  label: string;\n  /** Names the arrow, such as \"More ways to publish\". */\n  menuLabel: string;\n  /** Dropdown menu items. */\n  menu: ReactNode;\n  className?: string;\n};\n\nexport function SplitButton({\n  variant = \"secondary\",\n  size = \"md\",\n  children,\n  label,\n  menuLabel,\n  menu,\n  disabled,\n  loading,\n  className,\n  ...props\n}: SplitButtonProps) {\n  return (\n    <ButtonGroup aria-label={label} className={className}>\n      <Button {...props} variant={variant} size={size} disabled={disabled} loading={loading}>\n        {children}\n      </Button>\n      {(variant === \"primary\" || variant === \"soft\") && <ButtonGroupSeparator />}\n      <DropdownMenu>\n        <DropdownMenuTrigger>\n          <Button iconOnly aria-label={menuLabel} variant={variant} size={size} disabled={disabled || loading}>\n            <ChevronDown />\n          </Button>\n        </DropdownMenuTrigger>\n        <DropdownMenuContent align=\"end\">{menu}</DropdownMenuContent>\n      </DropdownMenu>\n    </ButtonGroup>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/split-button/split-button.tsx"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "split-button",
+      "title": "Split button",
+      "status": "preview",
+      "set": "core",
+      "job": "Offer a default action with alternatives.",
+      "notFor": [
+        {
+          "case": "Actions of equal weight",
+          "use": "button-group"
+        },
+        {
+          "case": "Actions with no clear default",
+          "use": "dropdown-menu"
+        }
+      ],
+      "accent": "This is the main action in the view.",
+      "motion": {
+        "purpose": "origin",
+        "explains": "The menu grows from the arrow, so it belongs to this button.",
+        "maxMs": 180,
+        "reduced": "The menu appears instantly."
+      },
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "open",
+        "disabled",
+        "loading"
+      ],
+      "keyboard": {
+        "Enter": "Press",
+        "Space": "Press",
+        "ArrowDown": "Next item",
+        "ArrowUp": "Previous item",
+        "Escape": "Close and return to the trigger"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

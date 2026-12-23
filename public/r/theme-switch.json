@@ -1,0 +1,59 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-switch",
+  "title": "Theme switch",
+  "description": "Choose light, dark or system.",
+  "dependencies": [
+    "lucide-react@^1.96.0"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/button",
+    "@splashui/toggle-group",
+    "@splashui/tooltip"
+  ],
+  "files": [
+    {
+      "path": "registry/components/theme-switch/theme-switch.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { flushSync } from \"react-dom\";\nimport { Monitor, Moon, Sun } from \"lucide-react\";\nimport { Button, type ButtonProps } from \"../button/button\";\nimport { ToggleGroup, ToggleGroupItem } from \"../toggle-group/toggle-group\";\nimport { Tooltip } from \"../tooltip/tooltip\";\n\nexport type Theme = \"light\" | \"dark\" | \"system\";\n\nconst DARK = \"(prefers-color-scheme: dark)\";\n\n/** Sets `data-theme` on the page. */\nexport function applyTheme(theme: Theme) {\n  const dark = theme === \"dark\" || (theme === \"system\" && matchMedia(DARK).matches);\n  document.documentElement.dataset.theme = dark ? \"dark\" : \"light\";\n}\n\n/** Remembers the choice and follows the system when asked to. */\nexport function useTheme(storageKey = \"theme\") {\n  const [theme, setTheme] = useState<Theme | null>(null);\n\n  useEffect(() => {\n    const saved = localStorage.getItem(storageKey);\n    setTheme(saved === \"light\" || saved === \"dark\" ? saved : \"system\");\n  }, [storageKey]);\n\n  useEffect(() => {\n    // Not read yet. Applying now would flash the wrong theme.\n    if (!theme) return;\n    applyTheme(theme);\n    if (theme !== \"system\") return;\n    const query = matchMedia(DARK);\n    const follow = () => applyTheme(\"system\");\n    query.addEventListener(\"change\", follow);\n    return () => query.removeEventListener(\"change\", follow);\n  }, [theme]);\n\n  function choose(next: Theme) {\n    localStorage.setItem(storageKey, next);\n    setTheme(next);\n  }\n\n  return [theme ?? \"system\", choose] as const;\n}\n\nconst options = [\n  { value: \"light\", Icon: Sun },\n  { value: \"dark\", Icon: Moon },\n  { value: \"system\", Icon: Monitor },\n] as const;\n\nexport type ThemeSwitchProps = {\n  value: Theme;\n  onValueChange: (theme: Theme) => void;\n  size?: \"sm\" | \"md\" | \"lg\";\n  label?: string;\n  labels?: Record<Theme, string>;\n  /** Shows the names beside the icons. */\n  showLabels?: boolean;\n  className?: string;\n};\n\nexport function ThemeSwitch({\n  value,\n  onValueChange,\n  size = \"sm\",\n  label = \"Theme\",\n  labels = { light: \"Light\", dark: \"Dark\", system: \"System\" },\n  showLabels = false,\n  className,\n}: ThemeSwitchProps) {\n  return (\n    <ToggleGroup\n      type=\"single\"\n      aria-label={label}\n      size={size}\n      className={className}\n      value={value}\n      // Pressing the current theme would clear it, and there is always a theme.\n      onValueChange={(next: string) => next && onValueChange(next as Theme)}\n    >\n      {options.map(({ value: option, Icon }) =>\n        showLabels ? (\n          <ToggleGroupItem key={option} value={option}>\n            <Icon />\n            {labels[option]}\n          </ToggleGroupItem>\n        ) : (\n          <ToggleGroupItem key={option} value={option} aria-label={labels[option]} title={labels[option]}>\n            <Icon />\n          </ToggleGroupItem>\n        ),\n      )}\n    </ToggleGroup>\n  );\n}\n\nconst reveals = {\n  rise: [\"inset(100% 0 0 0)\", \"inset(0)\"],\n  split: [\"inset(0 50%)\", \"inset(0)\"],\n};\n\n/** Runs a theme change behind a page-wide reveal. Without support, or with reduced motion, it just changes. */\nexport async function revealTheme(kind: keyof typeof reveals, change: () => void) {\n  if (!document.startViewTransition || matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n    change();\n    return;\n  }\n  const transition = document.startViewTransition(() => flushSync(change));\n  await transition.ready;\n  const timing = { duration: 500, easing: \"cubic-bezier(0.6, 0, 0.4, 1)\" };\n  const root = document.documentElement;\n  root.animate({ opacity: [1, 1] }, { ...timing, pseudoElement: \"::view-transition-old(root)\" });\n  root.animate(\n    { opacity: [1, 1], mixBlendMode: [\"normal\", \"normal\"], clipPath: reveals[kind] },\n    { ...timing, pseudoElement: \"::view-transition-new(root)\" },\n  );\n}\n\nexport type ThemeRevealButtonProps = Pick<ButtonProps, \"size\" | \"shape\" | \"className\"> & {\n  theme: \"light\" | \"dark\";\n  /** Must set the new theme before it returns. */\n  onThemeChange: (theme: \"light\" | \"dark\") => void;\n  reveal: keyof typeof reveals;\n  label?: string;\n};\n\nexport function ThemeRevealButton({ theme, onThemeChange, reveal, label = \"Dark theme\", ...props }: ThemeRevealButtonProps) {\n  return (\n    <Tooltip content={label}>\n      <Button\n        {...props}\n        iconOnly\n        aria-label={label}\n        aria-pressed={theme === \"dark\"}\n        onClick={() => void revealTheme(reveal, () => onThemeChange(theme === \"dark\" ? \"light\" : \"dark\"))}\n      >\n        {theme === \"dark\" ? <Moon /> : <Sun />}\n      </Button>\n    </Tooltip>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/theme-switch/theme-switch.tsx"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "theme-switch",
+      "title": "Theme switch",
+      "status": "preview",
+      "set": "core",
+      "job": "Choose light, dark or system.",
+      "notFor": [
+        {
+          "case": "Any other setting with two states",
+          "use": "switch"
+        }
+      ],
+      "accent": "This theme is chosen.",
+      "motion": {
+        "purpose": "change",
+        "explains": "The fill appears on the theme that is active.",
+        "maxMs": 80,
+        "reduced": "The fill changes instantly."
+      },
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "on"
+      ],
+      "keyboard": {
+        "ArrowRight": "Next theme",
+        "ArrowLeft": "Previous theme",
+        "Space": "Choose",
+        "Enter": "Choose"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

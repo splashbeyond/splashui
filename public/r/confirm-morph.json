@@ -1,0 +1,71 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confirm-morph",
+  "title": "Confirm morph",
+  "description": "Confirm a risky action in place.",
+  "dependencies": [
+    "lucide-react@^1.96.0"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/action-swap",
+    "@splashui/button",
+    "@splashui/hold-to-confirm",
+    "@splashui/spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/components/confirm-morph/confirm-morph.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from \"react\";\nimport { Check } from \"lucide-react\";\nimport { Announcement } from \"../action-swap/action-swap\";\nimport { Button, type ButtonProps } from \"../button/button\";\nimport { HoldToConfirm } from \"../hold-to-confirm/hold-to-confirm\";\nimport { Spinner } from \"../spinner/spinner\";\nimport styles from \"./confirm-morph.module.css\";\n\nexport type ConfirmPhase = \"idle\" | \"confirming\" | \"pending\" | \"done\" | \"error\";\n\nexport type ConfirmMorphProps = Pick<ButtonProps, \"size\" | \"disabled\" | \"className\"> & {\n  label: string;\n  icon?: ReactNode;\n  /** The question, such as \"Delete 3 files?\". */\n  prompt: string;\n  confirmLabel: string;\n  cancelLabel?: string;\n  pendingLabel: string;\n  doneLabel: string;\n  errorLabel?: string;\n  retryLabel?: string;\n  undoLabel?: string;\n  tone?: \"danger\" | \"neutral\";\n  /** `countdown` runs by itself unless it is cancelled. Give people enough time to react. */\n  mode?: \"press\" | \"hold\" | \"countdown\";\n  /** Seconds, for `countdown`. */\n  countdown?: number;\n  onConfirm: () => unknown;\n  /** Adds an undo button to the result. */\n  onUndo?: () => unknown;\n  onCancel?: () => void;\n  /** How long the result stays. Use 0 to keep it. */\n  resetAfterMs?: number;\n  phase?: ConfirmPhase;\n  defaultPhase?: ConfirmPhase;\n  onPhaseChange?: (phase: ConfirmPhase) => void;\n};\n\nexport function ConfirmMorph({\n  label,\n  icon,\n  prompt,\n  confirmLabel,\n  cancelLabel = \"Cancel\",\n  pendingLabel,\n  doneLabel,\n  errorLabel = \"Couldn't finish\",\n  retryLabel = \"Try again\",\n  undoLabel = \"Undo\",\n  tone = \"danger\",\n  mode = \"press\",\n  countdown = 5,\n  onConfirm,\n  onUndo,\n  onCancel,\n  resetAfterMs = 5000,\n  phase: controlled,\n  defaultPhase = \"idle\",\n  onPhaseChange,\n  size = \"md\",\n  disabled,\n  className,\n}: ConfirmMorphProps) {\n  const [own, setOwn] = useState(defaultPhase);\n  const [seconds, setSeconds] = useState(countdown);\n  const root = useRef<HTMLSpanElement>(null);\n  const phase = controlled ?? own;\n  const previous = useRef(phase);\n\n  function go(next: ConfirmPhase) {\n    setOwn(next);\n    onPhaseChange?.(next);\n  }\n\n  async function run(action: () => unknown, after: ConfirmPhase) {\n    go(\"pending\");\n    try {\n      await action();\n      go(after);\n    } catch {\n      go(\"error\");\n    }\n  }\n\n  const confirm = () => run(onConfirm, \"done\");\n  const cancel = () => {\n    go(\"idle\");\n    onCancel?.();\n  };\n\n  const latest = useRef({ confirm, go });\n  useEffect(() => {\n    latest.current = { confirm, go };\n  });\n\n  // The pressed button has just been replaced, so hand focus to what took its place.\n  useEffect(() => {\n    if (previous.current === phase) return;\n    previous.current = phase;\n    const active = document.activeElement;\n    const elsewhere = active && active !== document.body && !root.current?.contains(active);\n    if (!elsewhere) (root.current?.querySelector(\"button\") ?? root.current)?.focus();\n  }, [phase]);\n\n  useEffect(() => {\n    if (phase !== \"done\" || !resetAfterMs) return;\n    const timer = setTimeout(() => latest.current.go(\"idle\"), resetAfterMs);\n    return () => clearTimeout(timer);\n  }, [phase, resetAfterMs]);\n\n  useEffect(() => {\n    if (phase !== \"confirming\" || mode !== \"countdown\") return;\n    const ends = Date.now() + countdown * 1000;\n    setSeconds(countdown);\n    const timer = setInterval(() => {\n      const left = Math.ceil((ends - Date.now()) / 1000);\n      setSeconds(Math.max(0, left));\n      if (left <= 0) {\n        clearInterval(timer);\n        void latest.current.confirm();\n      }\n    }, 200);\n    return () => clearInterval(timer);\n  }, [phase, mode, countdown]);\n\n  function handleKeyDown(event: KeyboardEvent) {\n    if (event.key !== \"Escape\" || phase !== \"confirming\") return;\n    event.stopPropagation();\n    cancel();\n  }\n\n  const strong = tone === \"danger\" ? \"danger\" : \"primary\";\n  const spoken = { idle: \"\", confirming: prompt, pending: pendingLabel, done: doneLabel, error: errorLabel }[phase];\n\n  return (\n    <span ref={root} className={[styles.root, className].filter(Boolean).join(\" \")} tabIndex={-1} onKeyDown={handleKeyDown}>\n      {phase === \"idle\" ? (\n        <Button\n          key=\"idle\"\n          size={size}\n          startIcon={icon}\n          disabled={disabled}\n          variant={tone === \"danger\" ? \"danger\" : \"secondary\"}\n          onClick={() => go(\"confirming\")}\n        >\n          {label}\n        </Button>\n      ) : (\n        <span key={phase} role=\"group\" aria-label={spoken} className={styles.face}>\n          <span className={styles.message}>\n            {phase === \"pending\" && <Spinner />}\n            {phase === \"done\" && <Check />}\n            {spoken}\n          </span>\n          {phase === \"confirming\" && (\n            <>\n              <Button size={size} variant=\"quiet\" onClick={cancel}>\n                {cancelLabel}\n              </Button>\n              {mode === \"hold\" ? (\n                <HoldToConfirm size={size} tone={tone} label={confirmLabel} confirmed={false} onConfirm={confirm} />\n              ) : (\n                <Button size={size} variant={strong} onClick={confirm}>\n                  {confirmLabel}\n                  {mode === \"countdown\" && <span className={styles.seconds}>{seconds}</span>}\n                </Button>\n              )}\n            </>\n          )}\n          {phase === \"done\" && onUndo && (\n            <Button size={size} onClick={() => run(onUndo, \"idle\")}>\n              {undoLabel}\n            </Button>\n          )}\n          {phase === \"error\" && (\n            <>\n              <Button size={size} variant=\"quiet\" onClick={cancel}>\n                {cancelLabel}\n              </Button>\n              <Button size={size} onClick={confirm}>\n                {retryLabel}\n              </Button>\n            </>\n          )}\n        </span>\n      )}\n      <Announcement>{spoken}</Announcement>\n    </span>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/confirm-morph/confirm-morph.tsx"
+    },
+    {
+      "path": "registry/components/confirm-morph/confirm-morph.module.css",
+      "content": ".root {\n  position: relative;\n  display: inline-flex;\n  max-width: 100%;\n  outline: none;\n}\n\n.face {\n  display: inline-flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--splash-space-2);\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-base);\n  line-height: var(--splash-text-base-line);\n  transition:\n    opacity var(--splash-duration-standard) var(--splash-ease-out),\n    translate var(--splash-duration-standard) var(--splash-ease-out);\n}\n\n@starting-style {\n  .face {\n    opacity: 0;\n    translate: 0 4px;\n  }\n}\n\n.message {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--splash-space-2);\n  min-height: var(--splash-control-md);\n  margin-inline-end: var(--splash-space-1);\n}\n\n.message svg {\n  width: 16px;\n  height: 16px;\n}\n\n.seconds {\n  min-width: 1ch;\n  font-variant-numeric: tabular-nums;\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/confirm-morph/confirm-morph.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "confirm-morph",
+      "title": "Confirm morph",
+      "status": "preview",
+      "set": "core",
+      "job": "Confirm a risky action in place.",
+      "notFor": [
+        {
+          "case": "A decision that needs more explanation",
+          "use": "dialog"
+        },
+        {
+          "case": "An action people can undo",
+          "use": "toast"
+        }
+      ],
+      "accent": "This confirms the action, when the tone is neutral.",
+      "motion": {
+        "purpose": "change",
+        "explains": "The question replaces the action.",
+        "maxMs": 180,
+        "reduced": "The question appears instantly."
+      },
+      "states": [
+        "default",
+        "confirming",
+        "pending",
+        "done",
+        "error",
+        "disabled"
+      ],
+      "keyboard": {
+        "Enter": "Press",
+        "Space": "Press",
+        "Escape": "Cancel"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

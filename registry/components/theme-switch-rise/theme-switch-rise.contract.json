@@ -1,0 +1,31 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "theme-switch-rise",
+  "title": "Theme switch, rise",
+  "status": "preview",
+  "set": "expressive",
+  "job": "Switch theme with a rising reveal.",
+  "notFor": [
+    {
+      "case": "Product interfaces",
+      "use": "theme-switch"
+    }
+  ],
+  "accent": "Nothing.",
+  "motion": {
+    "purpose": "decorative",
+    "explains": "The new theme spreads up from the bottom.",
+    "maxMs": 500,
+    "reduced": "The theme changes instantly."
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "on"
+  ],
+  "keyboard": {
+    "Enter": "Press",
+    "Space": "Press"
+  }
+}

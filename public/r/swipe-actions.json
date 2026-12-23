@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swipe-actions",
+  "title": "Swipe actions",
+  "description": "Reveal row actions on touch.",
+  "dependencies": [
+    "lucide-react@^1.96.0",
+    "motion@^15.0.3"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/button",
+    "@splashui/dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/components/swipe-actions/swipe-actions.tsx",
+      "content": "\"use client\";\n\nimport { useRef, useState, type ReactNode } from \"react\";\nimport { Ellipsis } from \"lucide-react\";\nimport { animate, motion, useMotionValue, useReducedMotion, useTransform } from \"motion/react\";\nimport { Button } from \"../button/button\";\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from \"../dropdown-menu/dropdown-menu\";\nimport { motionTokens } from \"../motion-tokens\";\nimport styles from \"./swipe-actions.module.css\";\n\nexport type SwipeAction = {\n  label: string;\n  icon: ReactNode;\n  tone?: \"neutral\" | \"accent\" | \"danger\";\n  onSelect: () => void;\n};\n\nexport type SwipeActionsProps = {\n  /** Names the menu button, such as \"Actions for Weekly report\". */\n  menuLabel: string;\n  /** At the start edge. The first one runs on a long swipe. */\n  leading?: SwipeAction[];\n  /** At the end edge. The last one runs on a long swipe. */\n  trailing?: SwipeAction[];\n  fullSwipe?: boolean;\n  className?: string;\n  children: ReactNode;\n};\n\nconst ACTION_WIDTH = 76;\n\n/** One row. Every swipe action is also in the row's menu, for people who can't or don't swipe. */\nexport function SwipeActions({\n  menuLabel,\n  leading = [],\n  trailing = [],\n  fullSwipe = true,\n  className,\n  children,\n}: SwipeActionsProps) {\n  const row = useRef<HTMLDivElement>(null);\n  const x = useMotionValue(0);\n  // Hidden at rest. Otherwise its colours show through as hairlines at fractional pixel sizes.\n  const visibility = useTransform(x, (at) => (at === 0 ? \"hidden\" : \"visible\"));\n  const reduced = useReducedMotion();\n  const [side, setSide] = useState({ rtl: false, width: 0 });\n  const sign = side.rtl ? -1 : 1;\n\n  const settle = (to: number) => animate(x, to, reduced ? { duration: 0 } : motionTokens.spring.layout);\n\n  function run(action: SwipeAction | undefined) {\n    action?.onSelect();\n    settle(0);\n  }\n\n  function handleDragEnd() {\n    const travelled = x.get() * sign;\n    const actions = travelled > 0 ? leading : trailing;\n    const width = actions.length * ACTION_WIDTH;\n    if (fullSwipe && Math.abs(travelled) > side.width * 0.6) run(travelled > 0 ? leading[0] : trailing.at(-1));\n    else settle(Math.abs(travelled) > width / 2 ? Math.sign(travelled) * width * sign : 0);\n  }\n\n  const reach = (actions: SwipeAction[]) =>\n    actions.length === 0 ? 0 : fullSwipe ? side.width : actions.length * ACTION_WIDTH;\n  const [left, right] = side.rtl ? [leading, trailing] : [trailing, leading];\n\n  const tray = (actions: SwipeAction[], edge: \"leading\" | \"trailing\") =>\n    actions.length > 0 && (\n      <motion.div className={styles.tray} style={{ visibility }} data-edge={edge} aria-hidden=\"true\">\n        {actions.map((action) => (\n          <button\n            key={action.label}\n            type=\"button\"\n            tabIndex={-1}\n            className={styles.action}\n            style={{ width: ACTION_WIDTH }}\n            data-tone={action.tone ?? \"neutral\"}\n            onClick={() => run(action)}\n          >\n            {action.icon}\n            {action.label}\n          </button>\n        ))}\n      </motion.div>\n    );\n\n  return (\n    <div ref={row} className={[styles.row, className].filter(Boolean).join(\" \")}>\n      {tray(leading, \"leading\")}\n      {tray(trailing, \"trailing\")}\n      <motion.div\n        className={styles.content}\n        style={{ x }}\n        drag=\"x\"\n        dragDirectionLock\n        dragMomentum={false}\n        dragElastic={0.05}\n        dragConstraints={{ left: -reach(left), right: reach(right) }}\n        onPointerDownCapture={() => {\n          if (!row.current) return;\n          setSide({ rtl: getComputedStyle(row.current).direction === \"rtl\", width: row.current.offsetWidth });\n        }}\n        onDragEnd={handleDragEnd}\n      >\n        <div className={styles.body}>{children}</div>\n        <DropdownMenu>\n          <DropdownMenuTrigger>\n            <Button iconOnly aria-label={menuLabel} variant=\"quiet\">\n              <Ellipsis />\n            </Button>\n          </DropdownMenuTrigger>\n          <DropdownMenuContent align=\"end\">\n            {[...leading, ...trailing].map((action) => (\n              <DropdownMenuItem\n                key={action.label}\n                icon={action.icon}\n                tone={action.tone === \"danger\" ? \"danger\" : \"neutral\"}\n                onSelect={() => run(action)}\n              >\n                {action.label}\n              </DropdownMenuItem>\n            ))}\n          </DropdownMenuContent>\n        </DropdownMenu>\n      </motion.div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/swipe-actions/swipe-actions.tsx"
+    },
+    {
+      "path": "registry/components/swipe-actions/swipe-actions.module.css",
+      "content": ".row {\n  position: relative;\n  width: 100%;\n  overflow: hidden;\n  font-family: var(--splash-font-sans);\n}\n\n.tray {\n  position: absolute;\n  inset-block: 0;\n  display: flex;\n}\n\n.tray[data-edge=\"leading\"] {\n  inset-inline-start: 0;\n}\n\n.tray[data-edge=\"trailing\"] {\n  inset-inline-end: 0;\n}\n\n.action {\n  display: grid;\n  flex: none;\n  place-content: center;\n  justify-items: center;\n  gap: var(--splash-space-1);\n  margin: 0;\n  padding: 0;\n  border: 0;\n  background: var(--splash-surface);\n  color: var(--splash-foreground);\n  font-family: inherit;\n  font-size: var(--splash-text-sm);\n  font-weight: var(--splash-weight-medium);\n  line-height: var(--splash-text-sm-line);\n  cursor: pointer;\n}\n\n.action[data-tone=\"accent\"] {\n  background: var(--splash-accent);\n  color: var(--splash-accent-foreground);\n}\n\n.action[data-tone=\"danger\"] {\n  background: var(--splash-danger);\n  color: var(--splash-background);\n}\n\n.action svg {\n  width: 20px;\n  height: 20px;\n}\n\n.content {\n  position: relative;\n  display: flex;\n  align-items: center;\n  gap: var(--splash-space-2);\n  padding: var(--splash-space-3) var(--splash-space-2);\n  background: var(--splash-background);\n}\n\n.body {\n  flex: 1;\n  min-width: 0;\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/swipe-actions/swipe-actions.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "swipe-actions",
+      "title": "Swipe actions",
+      "status": "preview",
+      "set": "core",
+      "job": "Reveal row actions on touch.",
+      "notFor": [
+        {
+          "case": "Actions on a desktop table",
+          "use": "dropdown-menu"
+        }
+      ],
+      "accent": "This is the suggested action for the row.",
+      "motion": {
+        "purpose": "origin",
+        "explains": "Actions sit behind the row, and the row follows your finger.",
+        "maxMs": 240,
+        "reduced": "The row moves with your finger, then settles instantly."
+      },
+      "states": [
+        "default",
+        "dragging",
+        "open"
+      ],
+      "keyboard": {
+        "Enter": "Open the menu, or choose the item",
+        "ArrowDown": "Next item",
+        "ArrowUp": "Previous item",
+        "Escape": "Close and return to the trigger"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

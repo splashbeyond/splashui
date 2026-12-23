@@ -1,0 +1,72 @@
+.frame {
+  position: relative;
+  border: 1px solid var(--splash-border);
+  border-radius: var(--splash-radius-lg);
+  corner-shape: var(--splash-corner);
+  background: var(--splash-surface);
+}
+
+.stage {
+  display: grid;
+  min-height: 240px;
+  padding: var(--splash-space-16) var(--splash-gutter);
+  box-sizing: border-box;
+  place-items: center;
+  overflow-x: clip;
+}
+
+.measured {
+  position: relative;
+  max-width: 100%;
+}
+
+.content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--splash-gap-grouped);
+  max-width: 100%;
+}
+
+.content > div {
+  min-width: min(100%, 320px);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--splash-accent) 18%, transparent);
+}
+
+.mark > span {
+  position: absolute;
+  bottom: 100%;
+  padding: 0 var(--splash-space-1);
+  border-radius: var(--splash-radius-sm);
+  corner-shape: var(--splash-corner);
+  background: var(--splash-accent);
+  color: var(--splash-accent-foreground);
+  font-family: var(--splash-font-sans);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1rem;
+}
+
+.mark:not([data-across]) > span {
+  bottom: auto;
+  inset-inline-start: calc(100% + var(--splash-space-1));
+}
+
+.frame > .toggle {
+  position: absolute;
+  inset-block-start: var(--splash-space-2);
+  inset-inline-end: var(--splash-space-2);
+}

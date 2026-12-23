@@ -1,0 +1,41 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "button",
+  "title": "Button",
+  "status": "preview",
+  "set": "core",
+  "job": "Do one thing.",
+  "notFor": [
+    {
+      "case": "Turning a setting on or off",
+      "use": "switch"
+    },
+    {
+      "case": "Running a task and reporting how it went",
+      "use": "action-button"
+    },
+    {
+      "case": "Offering a default action with alternatives",
+      "use": "split-button"
+    }
+  ],
+  "accent": "This is the main action in the view.",
+  "motion": {
+    "purpose": "response",
+    "explains": "The button gives slightly, so you know the press was received.",
+    "maxMs": 80,
+    "reduced": "Nothing moves. The background still changes, and the loading ring stands still."
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "active",
+    "disabled",
+    "loading"
+  ],
+  "keyboard": {
+    "Enter": "Press",
+    "Space": "Press"
+  }
+}

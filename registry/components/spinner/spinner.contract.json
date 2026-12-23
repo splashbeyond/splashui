@@ -1,0 +1,29 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "spinner",
+  "title": "Spinner",
+  "status": "preview",
+  "set": "core",
+  "job": "Show that something is happening, when you can't say how much is left.",
+  "notFor": [
+    {
+      "case": "You know how much is done",
+      "use": "progress"
+    },
+    {
+      "case": "Content is loading into a known layout",
+      "use": "skeleton"
+    }
+  ],
+  "accent": "Nothing.",
+  "motion": {
+    "purpose": "progress",
+    "explains": "Work is happening.",
+    "maxMs": 800,
+    "reduced": "The ring stands still. The label still says what is happening."
+  },
+  "states": [
+    "default"
+  ],
+  "keyboard": {}
+}

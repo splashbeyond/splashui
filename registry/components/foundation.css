@@ -1,0 +1,132 @@
+/* To rebrand, change the three accent tokens and --splash-focus in both themes. */
+:root {
+  color-scheme: light;
+
+  --splash-background: #ffffff;
+  --splash-surface: #f5f5f5;
+  --splash-surface-raised: #ffffff;
+
+  --splash-foreground: #171717;
+  --splash-muted-foreground: #666666;
+
+  --splash-border: #e5e5e5;
+  --splash-control-border: #8a8a8a;
+
+  --splash-accent: #1d4ed8;
+  --splash-accent-foreground: #ffffff;
+  --splash-accent-soft: #eff4ff;
+  --splash-focus: #1d4ed8;
+
+  --splash-success: #166534;
+  --splash-warning: #92400e;
+  --splash-danger: #b91c1c;
+
+  --splash-scrim: rgb(0 0 0 / 0.4);
+  --splash-shadow-float: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.14);
+
+  --splash-space-1: 4px;
+  --splash-space-2: 8px;
+  --splash-space-3: 12px;
+  --splash-space-4: 16px;
+  --splash-space-6: 24px;
+  --splash-space-8: 32px;
+  --splash-space-12: 48px;
+  --splash-space-16: 64px;
+  --splash-space-24: 96px;
+
+  /*
+   * Space by relationship. Ask how two things are related, then use that gap.
+   * Each step doubles, so a change in relationship is always visible.
+   */
+  --splash-gap-attached: var(--splash-space-1);
+  --splash-gap-related: var(--splash-space-2);
+  --splash-gap-grouped: var(--splash-space-4);
+  --splash-gap-separate: var(--splash-space-8);
+  --splash-gap-section: var(--splash-space-16);
+
+  /* The edge of the page. This grows with the screen, and space inside components doesn't. */
+  --splash-gutter: clamp(16px, 4vw, 32px);
+
+  --splash-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --splash-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --splash-weight-regular: 400;
+  --splash-weight-medium: 500;
+
+  --splash-text-sm: 0.8125rem;
+  --splash-text-sm-line: 1.25rem;
+  --splash-text-base: 0.9375rem;
+  --splash-text-base-line: 1.5rem;
+  --splash-text-lg: 1.25rem;
+  --splash-text-lg-line: 1.75rem;
+  --splash-text-xl: 2rem;
+  --splash-text-xl-line: 2.375rem;
+
+  --splash-radius-sm: 6px;
+  --splash-radius-md: 10px;
+  --splash-radius-lg: 14px;
+  --splash-radius-full: 999px;
+
+  /* Pair with every radius except full. See the @supports block below. */
+  --splash-corner: superellipse(1.4);
+
+  --splash-control-sm: 32px;
+  --splash-control-md: 40px;
+  --splash-control-lg: 48px;
+  --splash-tap-area: 44px;
+
+  --splash-duration-instant: 80ms;
+  --splash-duration-fast: 120ms;
+  --splash-duration-standard: 180ms;
+  --splash-duration-slow: 240ms;
+  --splash-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --splash-ease-in-out: cubic-bezier(0.6, 0, 0.4, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --splash-background: #0a0a0a;
+  --splash-surface: #171717;
+  --splash-surface-raised: #1f1f1f;
+
+  --splash-foreground: #fafafa;
+  --splash-muted-foreground: #a1a1a1;
+
+  --splash-border: #2e2e2e;
+  --splash-control-border: #7d7d7d;
+
+  --splash-accent: #7aa2ff;
+  --splash-accent-foreground: #0a0a0a;
+  --splash-accent-soft: #16203a;
+  --splash-focus: #7aa2ff;
+
+  --splash-success: #86efac;
+  --splash-warning: #fcd34d;
+  --splash-danger: #fca5a5;
+
+  --splash-scrim: rgb(0 0 0 / 0.6);
+  --splash-shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+/*
+ * Continuous corners, like the ones on a Mac: the edge eases into the curve instead of
+ * switching to it. A radius 1.25 times larger with superellipse(1.4) is the closest CSS gets
+ * to Apple's corner, measured by comparing rendered pixels. It is close, not identical.
+ * Browsers without corner-shape keep the plain radii above.
+ */
+@supports (corner-shape: superellipse(1.4)) {
+  :root {
+    --splash-radius-sm: 7.5px;
+    --splash-radius-md: 12.5px;
+    --splash-radius-lg: 17.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --splash-duration-instant: 0ms;
+    --splash-duration-fast: 0ms;
+    --splash-duration-standard: 0ms;
+    --splash-duration-slow: 0ms;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "theme-switch",
+  "title": "Theme switch",
+  "status": "preview",
+  "set": "core",
+  "job": "Choose light, dark or system.",
+  "notFor": [
+    {
+      "case": "Any other setting with two states",
+      "use": "switch"
+    }
+  ],
+  "accent": "This theme is chosen.",
+  "motion": {
+    "purpose": "change",
+    "explains": "The fill appears on the theme that is active.",
+    "maxMs": 80,
+    "reduced": "The fill changes instantly."
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "on"
+  ],
+  "keyboard": {
+    "ArrowRight": "Next theme",
+    "ArrowLeft": "Previous theme",
+    "Space": "Choose",
+    "Enter": "Choose"
+  }
+}

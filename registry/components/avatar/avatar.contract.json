@@ -1,0 +1,26 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "avatar",
+  "title": "Avatar",
+  "status": "preview",
+  "set": "core",
+  "job": "Identify a person.",
+  "notFor": [
+    {
+      "case": "Showing several people together",
+      "use": "avatar-group"
+    },
+    {
+      "case": "Showing whether someone is available",
+      "use": "status-dot"
+    }
+  ],
+  "accent": "Nothing.",
+  "motion": null,
+  "states": [
+    "default",
+    "loading",
+    "no image"
+  ],
+  "keyboard": {}
+}

@@ -1,0 +1,11 @@
+node_modules
+dist
+test-results
+playwright-report
+.DS_Store
+.next
+apps/docs/out
+apps/docs/generated
+apps/docs/public
+apps/docs/next-env.d.ts
+*.tsbuildinfo

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "title": "Toggle group",
+  "description": "Turn formatting options on or off.",
+  "dependencies": [
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/toggle"
+  ],
+  "files": [
+    {
+      "path": "registry/components/toggle-group/toggle-group.tsx",
+      "content": "\"use client\";\n\nimport { createContext, use, type ComponentProps } from \"react\";\nimport { ToggleGroup as ToggleGroupPrimitive } from \"radix-ui\";\nimport type { ToggleProps } from \"../toggle/toggle\";\nimport toggleStyles from \"../toggle/toggle.module.css\";\nimport styles from \"./toggle-group.module.css\";\n\ntype Look = Pick<ToggleProps, \"variant\" | \"size\">;\nconst LookContext = createContext<Look>({});\n\nexport type ToggleGroupProps = ComponentProps<typeof ToggleGroupPrimitive.Root> &\n  Look & {\n    \"aria-label\": string;\n    /** Joins the options into one shape. Turn it off to space them apart. */\n    joined?: boolean;\n  };\n\nexport function ToggleGroup({\n  variant = \"outline\",\n  size = \"md\",\n  joined = true,\n  orientation = \"horizontal\",\n  className,\n  ...props\n}: ToggleGroupProps) {\n  return (\n    <LookContext value={{ variant, size }}>\n      <ToggleGroupPrimitive.Root\n        {...(props as ComponentProps<typeof ToggleGroupPrimitive.Root>)}\n        orientation={orientation}\n        className={[styles.group, className].filter(Boolean).join(\" \")}\n        data-orientation={orientation}\n        data-joined={joined || undefined}\n      />\n    </LookContext>\n  );\n}\n\nexport function ToggleGroupItem({\n  className,\n  ...props\n}: Omit<ComponentProps<typeof ToggleGroupPrimitive.Item>, \"asChild\">) {\n  const { variant, size } = use(LookContext);\n  return (\n    <ToggleGroupPrimitive.Item\n      {...props}\n      className={[toggleStyles.toggle, className].filter(Boolean).join(\" \")}\n      data-variant={variant}\n      data-size={size}\n    />\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/toggle-group/toggle-group.tsx"
+    },
+    {
+      "path": "registry/components/toggle-group/toggle-group.module.css",
+      "content": ".group {\n  display: inline-flex;\n  gap: var(--splash-space-1);\n  max-width: 100%;\n}\n\n.group[data-orientation=\"vertical\"] {\n  flex-direction: column;\n}\n\n.group[data-joined] {\n  gap: 0;\n}\n\n.group[data-joined][data-orientation=\"horizontal\"] > :not(:first-child) {\n  margin-inline-start: -1px;\n  border-start-start-radius: 0;\n  border-end-start-radius: 0;\n}\n\n.group[data-joined][data-orientation=\"horizontal\"] > :not(:last-child) {\n  border-start-end-radius: 0;\n  border-end-end-radius: 0;\n}\n\n.group[data-joined][data-orientation=\"vertical\"] > :not(:first-child) {\n  margin-block-start: -1px;\n  border-start-start-radius: 0;\n  border-start-end-radius: 0;\n}\n\n.group[data-joined][data-orientation=\"vertical\"] > :not(:last-child) {\n  border-end-start-radius: 0;\n  border-end-end-radius: 0;\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/toggle-group/toggle-group.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "toggle-group",
+      "title": "Toggle group",
+      "status": "preview",
+      "set": "core",
+      "job": "Turn formatting options on or off.",
+      "notFor": [
+        {
+          "case": "Switching between views",
+          "use": "segmented-control"
+        },
+        {
+          "case": "Actions that don't stay on",
+          "use": "button-group"
+        }
+      ],
+      "accent": "These options are on.",
+      "motion": {
+        "purpose": "change",
+        "explains": "The fill appears on the options that are on.",
+        "maxMs": 80,
+        "reduced": "The fill changes instantly."
+      },
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "on",
+        "disabled"
+      ],
+      "keyboard": {
+        "ArrowRight": "Next option",
+        "ArrowLeft": "Previous option",
+        "Space": "Toggle",
+        "Enter": "Toggle"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

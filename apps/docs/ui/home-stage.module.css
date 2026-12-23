@@ -1,0 +1,45 @@
+.panel {
+  display: grid;
+  gap: var(--splash-gap-separate);
+  box-sizing: border-box;
+  width: min(400px, 100%);
+}
+
+.title {
+  display: grid;
+  gap: var(--splash-gap-attached);
+}
+
+.title h4 {
+  margin: 0;
+  font-weight: var(--splash-weight-medium);
+  font-size: var(--splash-text-lg);
+  letter-spacing: -0.01em;
+  line-height: var(--splash-text-lg-line);
+}
+
+.title p,
+.role {
+  color: var(--splash-muted-foreground);
+}
+
+.people {
+  display: grid;
+  gap: var(--splash-gap-grouped);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--splash-gap-related);
+}
+
+.person > :last-child {
+  margin-inline-start: auto;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--splash-space-3);
+}

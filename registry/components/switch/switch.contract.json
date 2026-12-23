@@ -1,0 +1,21 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "switch",
+  "title": "Switch",
+  "status": "preview",
+  "set": "core",
+  "job": "Turn one setting on or off, effective immediately.",
+  "notFor": [
+    { "case": "A choice saved with a form", "use": "checkbox" },
+    { "case": "Choosing between two views", "use": "segmented-control" }
+  ],
+  "accent": "The setting is on.",
+  "motion": {
+    "purpose": "change",
+    "explains": "The thumb moves to the side that is now active.",
+    "maxMs": 120,
+    "reduced": "The thumb changes position instantly."
+  },
+  "states": ["default", "focus", "on", "disabled", "loading"],
+  "keyboard": { "Space": "Toggle", "Enter": "Toggle" }
+}

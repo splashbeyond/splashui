@@ -1,0 +1,39 @@
+.face {
+  position: relative;
+  display: inline-grid;
+}
+
+.dot {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline-end: -1px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--splash-background);
+  border-radius: var(--splash-radius-full);
+  background: var(--splash-success);
+}
+
+.dot[data-status="busy"] {
+  background: var(--splash-danger);
+}
+
+.dot[data-status="away"] {
+  background: var(--splash-warning);
+}
+
+.menu {
+  min-width: 220px;
+}
+
+.identity {
+  display: grid;
+  padding: var(--splash-space-1) var(--splash-space-2);
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  color: var(--splash-muted-foreground);
+  font-size: var(--splash-text-sm);
+  line-height: var(--splash-text-sm-line);
+}

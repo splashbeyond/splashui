@@ -1,0 +1,128 @@
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  /* splashui-ignore token-space: centres an 18px thumb in a 24px track */
+  padding: 3px;
+  border: 0;
+  border-radius: var(--splash-radius-full);
+  background: var(--splash-control-border);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--splash-duration-fast) var(--splash-ease-out);
+}
+
+.switch[data-state="checked"] {
+  background: var(--splash-accent);
+}
+
+.switch:focus-visible {
+  outline: 2px solid var(--splash-focus);
+  outline-offset: 2px;
+}
+
+/* Moves with a logical inset, because build tools rewrite :dir() and break right-to-left. */
+.thumb {
+  position: relative;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--splash-radius-full);
+  background: var(--splash-background);
+  transition: inset-inline-start var(--splash-duration-fast) var(--splash-ease-out);
+}
+
+.thumb[data-state="checked"] {
+  background: var(--splash-accent-foreground);
+  inset-inline-start: 16px;
+}
+
+.switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.switch[data-loading] {
+  cursor: progress;
+}
+
+.switch[data-loading] .thumb::after {
+  content: "";
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--splash-control-border);
+  border-inline-end-color: transparent;
+  border-radius: var(--splash-radius-full);
+  animation: spin 800ms linear infinite;
+}
+
+.switch[data-loading][data-state="checked"] .thumb::after {
+  border-color: var(--splash-accent);
+  border-inline-end-color: transparent;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (pointer: coarse) {
+  .switch::before {
+    content: "";
+    position: absolute;
+    inset-block: calc((100% - var(--splash-tap-area)) / 2);
+    inset-inline: calc((100% - var(--splash-tap-area)) / 2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .thumb {
+    transition: none;
+  }
+
+  .switch[data-loading] .thumb::after {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .switch {
+    border: 1px solid ButtonText;
+    /* splashui-ignore token-space: the 1px border takes the rest */
+    padding: 2px;
+  }
+
+  .thumb,
+  .thumb[data-state="checked"] {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .switch[data-state="checked"] {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .switch[data-state="checked"] .thumb {
+    background: HighlightText;
+  }
+
+  .switch:disabled {
+    border-color: GrayText;
+    opacity: 1;
+  }
+
+  .switch:disabled .thumb {
+    background: GrayText;
+  }
+}

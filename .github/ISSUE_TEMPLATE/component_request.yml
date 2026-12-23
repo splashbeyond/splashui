@@ -1,0 +1,22 @@
+name: Suggest a component
+description: Tell us about a job nothing here does yet.
+labels: [component]
+body:
+  - type: input
+    id: job
+    attributes:
+      label: What is its one job?
+      placeholder: Choose a date.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where would you use it?
+      description: A real screen helps more than a list of options.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you use today, and why isn't it enough?

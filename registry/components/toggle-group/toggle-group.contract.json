@@ -1,0 +1,38 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "toggle-group",
+  "title": "Toggle group",
+  "status": "preview",
+  "set": "core",
+  "job": "Turn formatting options on or off.",
+  "notFor": [
+    {
+      "case": "Switching between views",
+      "use": "segmented-control"
+    },
+    {
+      "case": "Actions that don't stay on",
+      "use": "button-group"
+    }
+  ],
+  "accent": "These options are on.",
+  "motion": {
+    "purpose": "change",
+    "explains": "The fill appears on the options that are on.",
+    "maxMs": 80,
+    "reduced": "The fill changes instantly."
+  },
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "on",
+    "disabled"
+  ],
+  "keyboard": {
+    "ArrowRight": "Next option",
+    "ArrowLeft": "Previous option",
+    "Space": "Toggle",
+    "Enter": "Toggle"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "icon-morph",
+  "title": "Icon morph",
+  "status": "preview",
+  "set": "core",
+  "job": "Show an icon changing state.",
+  "notFor": [
+    {
+      "case": "A change that needs words",
+      "use": "action-swap"
+    }
+  ],
+  "accent": "Nothing.",
+  "motion": {
+    "purpose": "change",
+    "explains": "One state became the other.",
+    "maxMs": 180,
+    "reduced": "The icon changes instantly."
+  },
+  "states": [
+    "default",
+    "active"
+  ],
+  "keyboard": {}
+}

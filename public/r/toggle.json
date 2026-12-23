@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "title": "Toggle",
+  "description": "Turn one tool on or off.",
+  "dependencies": [
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/toggle/toggle.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport { Toggle as TogglePrimitive } from \"radix-ui\";\nimport styles from \"./toggle.module.css\";\n\nexport type ToggleProps = Omit<ComponentProps<typeof TogglePrimitive.Root>, \"asChild\"> & {\n  variant?: \"quiet\" | \"outline\";\n  size?: \"sm\" | \"md\" | \"lg\";\n};\n\n/** Keep the label the same in both states. The pressed state says the rest. */\nexport function Toggle({ variant = \"quiet\", size = \"md\", className, ...props }: ToggleProps) {\n  return (\n    <TogglePrimitive.Root\n      {...props}\n      className={[styles.toggle, className].filter(Boolean).join(\" \")}\n      data-variant={variant}\n      data-size={size}\n    />\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/toggle/toggle.tsx"
+    },
+    {
+      "path": "registry/components/toggle/toggle.module.css",
+      "content": ".toggle {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--splash-space-2);\n  box-sizing: border-box;\n  min-width: var(--splash-control-md);\n  min-height: var(--splash-control-md);\n  margin: 0;\n  padding: var(--splash-space-1) var(--splash-space-3);\n  border: 1px solid transparent;\n  border-radius: var(--splash-radius-md);\n  corner-shape: var(--splash-corner);\n  background: transparent;\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-base);\n  font-weight: var(--splash-weight-medium);\n  line-height: var(--splash-text-base-line);\n  cursor: pointer;\n  user-select: none;\n  -webkit-tap-highlight-color: transparent;\n  transition: background-color var(--splash-duration-instant) var(--splash-ease-out);\n}\n\n.toggle svg {\n  flex: none;\n  width: 16px;\n  height: 16px;\n}\n\n.toggle[data-size=\"sm\"] {\n  gap: var(--splash-gap-attached);\n  min-width: var(--splash-control-sm);\n  min-height: var(--splash-control-sm);\n  padding-inline: var(--splash-space-2);\n  font-size: var(--splash-text-sm);\n  line-height: var(--splash-text-sm-line);\n}\n\n.toggle[data-size=\"lg\"] {\n  min-width: var(--splash-control-lg);\n  min-height: var(--splash-control-lg);\n  padding-inline: var(--splash-space-4);\n  border-radius: var(--splash-radius-lg);\n  corner-shape: var(--splash-corner);\n}\n\n.toggle[data-variant=\"outline\"] {\n  border-color: var(--splash-control-border);\n}\n\n@media (hover: hover) {\n  .toggle:hover {\n    background: var(--splash-surface);\n  }\n}\n\n.toggle[data-state=\"on\"] {\n  z-index: 1;\n  border-color: var(--splash-accent);\n  background: var(--splash-accent-soft);\n  color: var(--splash-accent);\n}\n\n.toggle:focus-visible {\n  z-index: 2;\n  outline: 2px solid var(--splash-focus);\n  outline-offset: 2px;\n}\n\n.toggle:disabled {\n  color: var(--splash-muted-foreground);\n  opacity: 0.6;\n  cursor: not-allowed;\n}\n\n@media (pointer: coarse) {\n  .toggle::after {\n    content: \"\";\n    position: absolute;\n    inset-block: min(0px, calc((100% - var(--splash-tap-area)) / 2));\n    inset-inline: 0;\n  }\n}\n\n@media (forced-colors: active) {\n  .toggle[data-state=\"on\"] {\n    background: Highlight;\n    color: HighlightText;\n    forced-color-adjust: none;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/toggle/toggle.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "toggle",
+      "title": "Toggle",
+      "status": "preview",
+      "set": "core",
+      "job": "Turn one tool on or off.",
+      "notFor": [
+        {
+          "case": "A setting",
+          "use": "switch"
+        },
+        {
+          "case": "Choosing between options",
+          "use": "toggle-group"
+        }
+      ],
+      "accent": "It is on.",
+      "motion": {
+        "purpose": "change",
+        "explains": "The fill appears when it turns on.",
+        "maxMs": 80,
+        "reduced": "The fill changes instantly."
+      },
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "on",
+        "disabled"
+      ],
+      "keyboard": {
+        "Enter": "Toggle",
+        "Space": "Toggle"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "hold-to-confirm",
+  "title": "Hold to confirm",
+  "status": "preview",
+  "set": "core",
+  "job": "Prevent accidental actions.",
+  "notFor": [
+    {
+      "case": "Risky actions that need explaining",
+      "use": "dialog"
+    },
+    {
+      "case": "Actions people can undo",
+      "use": "button"
+    }
+  ],
+  "accent": "Nothing.",
+  "motion": {
+    "purpose": "progress",
+    "explains": "The fill shows how long is left to hold.",
+    "maxMs": 1200,
+    "reduced": "The fill still shows progress, because the information is needed."
+  },
+  "states": [
+    "default",
+    "holding",
+    "press again",
+    "confirmed",
+    "disabled"
+  ],
+  "keyboard": {
+    "Space": "Hold to confirm",
+    "Enter": "Hold to confirm"
+  }
+}

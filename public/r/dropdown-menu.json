@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu",
+  "title": "Dropdown menu",
+  "description": "List actions from a button.",
+  "dependencies": [
+    "lucide-react@^1.96.0",
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/dropdown-menu/dropdown-menu.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport { Check, ChevronRight, Dot } from \"lucide-react\";\nimport { DropdownMenu as Primitive } from \"radix-ui\";\nimport styles from \"./dropdown-menu.module.css\";\n\nconst join = (...names: (string | undefined)[]) => names.filter(Boolean).join(\" \");\n\nexport const DropdownMenu = Primitive.Root;\nexport const DropdownMenuGroup = Primitive.Group;\nexport const DropdownMenuRadioGroup = Primitive.RadioGroup;\nexport const DropdownMenuSub = Primitive.Sub;\n\n/** Wraps your own button. */\nexport function DropdownMenuTrigger(props: Omit<ComponentProps<typeof Primitive.Trigger>, \"asChild\">) {\n  return <Primitive.Trigger {...props} asChild />;\n}\n\nexport function DropdownMenuContent({\n  className,\n  sideOffset = 6,\n  align = \"start\",\n  ...props\n}: ComponentProps<typeof Primitive.Content>) {\n  return (\n    <Primitive.Portal>\n      <Primitive.Content\n        collisionPadding={8}\n        {...props}\n        sideOffset={sideOffset}\n        align={align}\n        className={join(styles.menu, className)}\n      />\n    </Primitive.Portal>\n  );\n}\n\nexport type MenuItemExtras = {\n  icon?: ReactNode;\n  /** Shown for reference. Your app still has to listen for it. */\n  shortcut?: string;\n  tone?: \"neutral\" | \"danger\";\n};\n\nexport function MenuItemBody({ icon, shortcut, children }: Omit<MenuItemExtras, \"tone\"> & { children: ReactNode }) {\n  return (\n    <>\n      {icon && <span className={styles.icon}>{icon}</span>}\n      <span className={styles.text}>{children}</span>\n      {shortcut && <kbd className={styles.shortcut}>{shortcut}</kbd>}\n    </>\n  );\n}\n\nexport function DropdownMenuItem({\n  icon,\n  shortcut,\n  tone = \"neutral\",\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof Primitive.Item>, \"asChild\"> & MenuItemExtras) {\n  return (\n    <Primitive.Item {...props} className={join(styles.item, className)} data-tone={tone}>\n      <MenuItemBody icon={icon} shortcut={shortcut}>\n        {children}\n      </MenuItemBody>\n    </Primitive.Item>\n  );\n}\n\nexport function DropdownMenuCheckboxItem({\n  className,\n  children,\n  shortcut,\n  ...props\n}: Omit<ComponentProps<typeof Primitive.CheckboxItem>, \"asChild\"> & Pick<MenuItemExtras, \"shortcut\">) {\n  return (\n    <Primitive.CheckboxItem {...props} className={join(styles.item, className)}>\n      <MenuItemBody\n        shortcut={shortcut}\n        icon={\n          <Primitive.ItemIndicator>\n            <Check />\n          </Primitive.ItemIndicator>\n        }\n      >\n        {children}\n      </MenuItemBody>\n    </Primitive.CheckboxItem>\n  );\n}\n\nexport function DropdownMenuRadioItem({\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof Primitive.RadioItem>, \"asChild\">) {\n  return (\n    <Primitive.RadioItem {...props} className={join(styles.item, className)}>\n      <MenuItemBody\n        icon={\n          <Primitive.ItemIndicator>\n            <Dot strokeWidth={8} />\n          </Primitive.ItemIndicator>\n        }\n      >\n        {children}\n      </MenuItemBody>\n    </Primitive.RadioItem>\n  );\n}\n\nexport function DropdownMenuLabel({ className, ...props }: ComponentProps<typeof Primitive.Label>) {\n  return <Primitive.Label {...props} className={join(styles.label, className)} />;\n}\n\nexport function DropdownMenuSeparator({ className, ...props }: ComponentProps<typeof Primitive.Separator>) {\n  return <Primitive.Separator {...props} className={join(styles.separator, className)} />;\n}\n\nexport function DropdownMenuSubTrigger({\n  icon,\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof Primitive.SubTrigger>, \"asChild\"> & Pick<MenuItemExtras, \"icon\">) {\n  return (\n    <Primitive.SubTrigger {...props} className={join(styles.item, className)}>\n      <MenuItemBody icon={icon}>{children}</MenuItemBody>\n      <ChevronRight className={styles.chevron} />\n    </Primitive.SubTrigger>\n  );\n}\n\nexport function DropdownMenuSubContent({ className, ...props }: ComponentProps<typeof Primitive.SubContent>) {\n  return (\n    <Primitive.Portal>\n      <Primitive.SubContent collisionPadding={8} {...props} className={join(styles.menu, className)} />\n    </Primitive.Portal>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/dropdown-menu/dropdown-menu.tsx"
+    },
+    {
+      "path": "registry/components/dropdown-menu/dropdown-menu.module.css",
+      "content": ".menu {\n  z-index: 50;\n  box-sizing: border-box;\n  min-width: 180px;\n  max-width: min(320px, calc(100vw - var(--splash-space-4)));\n  max-height: min(\n    480px,\n    var(--radix-dropdown-menu-content-available-height, 100vh),\n    var(--radix-context-menu-content-available-height, 100vh)\n  );\n  padding: var(--splash-space-1);\n  overflow-y: auto;\n  border: 1px solid var(--splash-border);\n  border-radius: var(--splash-radius-md);\n  corner-shape: var(--splash-corner);\n  background: var(--splash-surface-raised);\n  box-shadow: var(--splash-shadow-float);\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-base);\n  line-height: var(--splash-text-base-line);\n  transform-origin: var(--radix-dropdown-menu-content-transform-origin, var(--radix-context-menu-content-transform-origin));\n  transition:\n    opacity var(--splash-duration-standard) var(--splash-ease-out),\n    scale var(--splash-duration-standard) var(--splash-ease-out);\n}\n\n@starting-style {\n  .menu {\n    opacity: 0;\n    scale: 0.95;\n  }\n}\n\n.menu:focus {\n  outline: none;\n}\n\n.item {\n  display: flex;\n  align-items: center;\n  gap: var(--splash-space-2);\n  box-sizing: border-box;\n  min-height: var(--splash-control-sm);\n  padding: var(--splash-space-1) var(--splash-space-2);\n  border-radius: var(--splash-radius-sm);\n  corner-shape: var(--splash-corner);\n  cursor: default;\n  outline: none;\n  user-select: none;\n}\n\n.item[data-highlighted],\n.item[data-state=\"open\"] {\n  background: color-mix(in srgb, var(--splash-foreground) 8%, transparent);\n}\n\n.item[data-tone=\"danger\"] {\n  color: var(--splash-danger);\n}\n\n.item[data-disabled] {\n  color: var(--splash-muted-foreground);\n  opacity: 0.6;\n}\n\n.icon {\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: 16px;\n  height: 16px;\n}\n\n.icon > span {\n  display: grid;\n}\n\n.icon svg,\n.chevron {\n  width: 16px;\n  height: 16px;\n}\n\n.text {\n  flex: 1;\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n\n.shortcut {\n  color: var(--splash-muted-foreground);\n  font-family: inherit;\n  font-size: var(--splash-text-sm);\n}\n\n.chevron {\n  flex: none;\n  color: var(--splash-muted-foreground);\n}\n\n[dir=\"rtl\"] .chevron {\n  scale: -1 1;\n}\n\n.label {\n  padding: var(--splash-space-1) var(--splash-space-2);\n  color: var(--splash-muted-foreground);\n  font-size: var(--splash-text-sm);\n  line-height: var(--splash-text-sm-line);\n}\n\n.separator {\n  height: 1px;\n  margin: var(--splash-space-1) var(--splash-space-2);\n  background: var(--splash-border);\n}\n\n@media (pointer: coarse) {\n  .item {\n    min-height: var(--splash-tap-area);\n  }\n}\n\n@media (forced-colors: active) {\n  .item[data-highlighted] {\n    background: Highlight;\n    color: HighlightText;\n    forced-color-adjust: none;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/dropdown-menu/dropdown-menu.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "dropdown-menu",
+      "title": "Dropdown menu",
+      "status": "preview",
+      "set": "core",
+      "job": "List actions from a button.",
+      "notFor": [
+        {
+          "case": "Choosing a value for a form",
+          "use": "select"
+        },
+        {
+          "case": "Controls that need more than one press",
+          "use": "popover"
+        }
+      ],
+      "accent": "Nothing.",
+      "motion": {
+        "purpose": "origin",
+        "explains": "The menu grows from the button that opened it.",
+        "maxMs": 180,
+        "reduced": "The menu appears instantly."
+      },
+      "states": [
+        "open",
+        "closed",
+        "highlighted",
+        "checked",
+        "disabled"
+      ],
+      "keyboard": {
+        "Enter": "Open the menu, or choose the item",
+        "ArrowDown": "Next item",
+        "ArrowUp": "Previous item",
+        "Escape": "Close and return to the trigger"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

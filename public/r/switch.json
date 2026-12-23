@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "title": "Switch",
+  "description": "Turn one setting on or off, effective immediately.",
+  "dependencies": [
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/switch/switch.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, MouseEvent } from \"react\";\nimport { Switch as SwitchPrimitive } from \"radix-ui\";\nimport styles from \"./switch.module.css\";\n\nexport type SwitchProps = Omit<ComponentProps<typeof SwitchPrimitive.Root>, \"asChild\" | \"children\"> & {\n  /** The change is being saved. Blocks presses but keeps focus. */\n  loading?: boolean;\n};\n\n/** Needs a name: wrap it in a `label`, point a `label` at its `id`, or set `aria-label`. */\nexport function Switch({ loading = false, className, onClick, ...props }: SwitchProps) {\n  function handleClick(event: MouseEvent<HTMLButtonElement>) {\n    if (loading) {\n      event.preventDefault();\n      return;\n    }\n    onClick?.(event);\n  }\n\n  return (\n    <SwitchPrimitive.Root\n      {...props}\n      className={[styles.switch, className].filter(Boolean).join(\" \")}\n      data-loading={loading || undefined}\n      aria-busy={loading || props[\"aria-busy\"]}\n      aria-disabled={loading || props[\"aria-disabled\"]}\n      onClick={handleClick}\n    >\n      <SwitchPrimitive.Thumb className={styles.thumb} />\n    </SwitchPrimitive.Root>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/switch/switch.tsx"
+    },
+    {
+      "path": "registry/components/switch/switch.module.css",
+      "content": ".switch {\n  position: relative;\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  box-sizing: border-box;\n  width: 40px;\n  height: 24px;\n  margin: 0;\n  /* splashui-ignore token-space: centres an 18px thumb in a 24px track */\n  padding: 3px;\n  border: 0;\n  border-radius: var(--splash-radius-full);\n  background: var(--splash-control-border);\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  transition: background-color var(--splash-duration-fast) var(--splash-ease-out);\n}\n\n.switch[data-state=\"checked\"] {\n  background: var(--splash-accent);\n}\n\n.switch:focus-visible {\n  outline: 2px solid var(--splash-focus);\n  outline-offset: 2px;\n}\n\n/* Moves with a logical inset, because build tools rewrite :dir() and break right-to-left. */\n.thumb {\n  position: relative;\n  inset-inline-start: 0;\n  display: grid;\n  place-items: center;\n  width: 18px;\n  height: 18px;\n  border-radius: var(--splash-radius-full);\n  background: var(--splash-background);\n  transition: inset-inline-start var(--splash-duration-fast) var(--splash-ease-out);\n}\n\n.thumb[data-state=\"checked\"] {\n  background: var(--splash-accent-foreground);\n  inset-inline-start: 16px;\n}\n\n.switch:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n.switch[data-loading] {\n  cursor: progress;\n}\n\n.switch[data-loading] .thumb::after {\n  content: \"\";\n  box-sizing: border-box;\n  width: 12px;\n  height: 12px;\n  border: 2px solid var(--splash-control-border);\n  border-inline-end-color: transparent;\n  border-radius: var(--splash-radius-full);\n  animation: spin 800ms linear infinite;\n}\n\n.switch[data-loading][data-state=\"checked\"] .thumb::after {\n  border-color: var(--splash-accent);\n  border-inline-end-color: transparent;\n}\n\n@keyframes spin {\n  to {\n    transform: rotate(1turn);\n  }\n}\n\n@media (pointer: coarse) {\n  .switch::before {\n    content: \"\";\n    position: absolute;\n    inset-block: calc((100% - var(--splash-tap-area)) / 2);\n    inset-inline: calc((100% - var(--splash-tap-area)) / 2);\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .switch,\n  .thumb {\n    transition: none;\n  }\n\n  .switch[data-loading] .thumb::after {\n    animation: none;\n  }\n}\n\n@media (forced-colors: active) {\n  .switch {\n    border: 1px solid ButtonText;\n    /* splashui-ignore token-space: the 1px border takes the rest */\n    padding: 2px;\n  }\n\n  .thumb,\n  .thumb[data-state=\"checked\"] {\n    background: ButtonText;\n    forced-color-adjust: none;\n  }\n\n  .switch[data-state=\"checked\"] {\n    background: Highlight;\n    forced-color-adjust: none;\n  }\n\n  .switch[data-state=\"checked\"] .thumb {\n    background: HighlightText;\n  }\n\n  .switch:disabled {\n    border-color: GrayText;\n    opacity: 1;\n  }\n\n  .switch:disabled .thumb {\n    background: GrayText;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/switch/switch.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "switch",
+      "title": "Switch",
+      "status": "preview",
+      "set": "core",
+      "job": "Turn one setting on or off, effective immediately.",
+      "notFor": [
+        {
+          "case": "A choice saved with a form",
+          "use": "checkbox"
+        },
+        {
+          "case": "Choosing between two views",
+          "use": "segmented-control"
+        }
+      ],
+      "accent": "The setting is on.",
+      "motion": {
+        "purpose": "change",
+        "explains": "The thumb moves to the side that is now active.",
+        "maxMs": 120,
+        "reduced": "The thumb changes position instantly."
+      },
+      "states": [
+        "default",
+        "focus",
+        "on",
+        "disabled",
+        "loading"
+      ],
+      "keyboard": {
+        "Space": "Toggle",
+        "Enter": "Toggle"
+      }
+    }
+  },
+  "type": "registry:ui"
+}
