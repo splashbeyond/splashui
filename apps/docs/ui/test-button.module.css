@@ -1,0 +1,72 @@
+.bench {
+  display: grid;
+  justify-items: center;
+  gap: var(--splash-gap-separate);
+  padding: var(--splash-space-16) var(--splash-gutter);
+  border: 1px solid var(--splash-border);
+  border-radius: calc(var(--site-radius) * 0.8);
+  corner-shape: var(--splash-corner);
+  background: var(--splash-surface);
+}
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--splash-gap-separate);
+}
+
+.pair figure {
+  display: grid;
+  justify-items: center;
+  gap: var(--splash-space-3);
+}
+
+.pair figcaption {
+  color: var(--splash-muted-foreground);
+  font-size: var(--splash-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Two shadows outside and two inside, always in the same order, so each one can ease into its
+ * pressed value. At rest the button sits just above the page. Pressed, the outside shadows close
+ * up and the light on its top edge turns to shade, as if it had gone into the page.
+ * It goes down fast and comes back a little slower, like a real key.
+ */
+.bench .press {
+  /* Inside shadows start at the border, so without this a bright rim shows around them. */
+  border: 0;
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.2),
+    0 var(--depth) calc(var(--depth) * 2) rgb(0 0 0 / 0.16),
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    inset 0 0 0 rgb(0 0 0 / 0);
+  transition:
+    background-color var(--splash-duration-instant) var(--splash-ease-out),
+    box-shadow var(--splash-duration-standard) var(--splash-ease-out),
+    transform var(--splash-duration-standard) var(--splash-ease-out);
+}
+
+.bench .press:active {
+  transform: none;
+}
+
+.bench .press[data-pressed] {
+  box-shadow:
+    0 0 0 rgb(0 0 0 / 0),
+    0 0 0 rgb(0 0 0 / 0),
+    inset 0 1px 0 rgb(0 0 0 / 0.12),
+    inset 0 var(--depth) calc(var(--depth) * 2) rgb(0 0 0 / 0.36);
+  transform: translateY(var(--depth));
+  transition-duration: 40ms;
+}
+
+/* The shadow still answers the press. Only the movement goes. */
+@media (prefers-reduced-motion: reduce) {
+  .bench .press,
+  .bench .press[data-pressed] {
+    transform: none;
+    transition: none;
+  }
+}

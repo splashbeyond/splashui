@@ -21,6 +21,11 @@
   --splash-warning: #92400e;
   --splash-danger: #b91c1c;
 
+  /* For reactions only, where people already know the colour: a red heart, a blue thumb. */
+  --splash-reaction-red: #c8102e;
+  --splash-reaction-blue: #1d4ed8;
+  --splash-reaction-amber: #8a4b00;
+
   --splash-scrim: rgb(0 0 0 / 0.4);
   --splash-shadow-float: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.14);
 
@@ -103,6 +108,10 @@
   --splash-success: #86efac;
   --splash-warning: #fcd34d;
   --splash-danger: #fca5a5;
+
+  --splash-reaction-red: #ff8095;
+  --splash-reaction-blue: #7aa2ff;
+  --splash-reaction-amber: #fcd34d;
 
   --splash-scrim: rgb(0 0 0 / 0.6);
   --splash-shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.5);

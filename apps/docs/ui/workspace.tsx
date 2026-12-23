@@ -117,8 +117,8 @@ export function Workspace() {
           <span>Feedback</span>
           <Reactions
             options={[
-              { id: "like", label: "Like", icon: <ThumbsUp /> },
-              { id: "love", label: "Love", icon: <Heart /> },
+              { id: "like", label: "Like", icon: <ThumbsUp />, tone: "blue" },
+              { id: "love", label: "Love", icon: <Heart />, tone: "red" },
             ]}
             defaultValue={[
               { id: "like", count: 3, reacted: false },

@@ -13,3 +13,4 @@
 - Fixed the theme reveal examples ignoring the first press on a dark page.
 - Fixed `useTheme` briefly showing the wrong theme when a choice was saved.
 - Fixed coloured hairlines around resting rows in `swipe-actions`.
+- Added `tone` to `reactions`, so a chosen heart turns red and a chosen thumb turns blue.

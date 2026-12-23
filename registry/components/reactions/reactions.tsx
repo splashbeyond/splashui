@@ -7,7 +7,13 @@ import { Button } from "../button/button";
 import { Toggle } from "../toggle/toggle";
 import styles from "./reactions.module.css";
 
-export type ReactionOption = { id: string; label: string; icon: ReactNode };
+export type ReactionOption = {
+  id: string;
+  label: string;
+  icon: ReactNode;
+  /** The colour it turns once chosen. Leave it out to use the accent. */
+  tone?: "red" | "blue" | "amber";
+};
 export type Reaction = { id: string; count: number; reacted: boolean };
 
 export type ReactionsProps = {
@@ -60,7 +66,8 @@ export function Reactions({
             key={id}
             variant="outline"
             size="sm"
-            className={styles.pill}
+            className={`${styles.pill} ${styles.tone}`}
+            data-tone={option.tone}
             pressed={reacted}
             onPressedChange={() => press(id)}
             aria-label={`${option.label}, ${count}`}
@@ -83,6 +90,8 @@ export function Reactions({
             {options.map((option) => (
               <Toggle
                 key={option.id}
+                className={styles.tone}
+                data-tone={option.tone}
                 aria-label={option.label}
                 title={option.label}
                 pressed={reactions.some(({ id, reacted }) => id === option.id && reacted)}

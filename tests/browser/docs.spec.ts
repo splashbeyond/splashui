@@ -69,6 +69,31 @@ test("gallery tabs filter the components", async ({ page }) => {
   await expect(page.getByRole("tabpanel").first().locator("article")).toHaveCount(3);
 });
 
+test("a chosen heart is red and a chosen thumb is blue", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/components/reactions");
+  await expect(page.getByRole("button", { name: /^Love/ })).toHaveCSS("color", "rgb(200, 16, 46)");
+  await expect(page.getByRole("button", { name: /^Like/ })).toHaveCSS("color", "rgb(29, 78, 216)");
+});
+
+test("the test button goes in when pressed and comes back out", async ({ page }) => {
+  await page.goto("/");
+  const button = page.getByRole("button", { name: "The test button" });
+  await button.scrollIntoViewIfNeeded();
+  const box = (await button.boundingBox())!;
+  await page.mouse.move(box.x + 20, box.y + 20);
+  await page.mouse.down();
+  await expect(button).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 1)");
+  await page.mouse.up();
+  await expect(button).toHaveCSS("transform", "none");
+  await button.focus();
+  await page.keyboard.down("Enter");
+  await expect(button).toHaveAttribute("data-pressed", "true");
+  await page.keyboard.up("Enter");
+  await expect(button).not.toHaveAttribute("data-pressed");
+  await expect(page.getByText("pressed 2")).toBeVisible();
+});
+
 test("plain text files are served for AI tools", async ({ request }) => {
   for (const file of ["/llms.txt", "/llms-full.txt", "/rules.md", "/components/button.md", "/r/button.json"]) {
     expect((await request.get(file)).status(), file).toBe(200);

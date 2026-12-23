@@ -8,6 +8,7 @@ Principles, in order:
 2. Create hierarchy with space before borders, colour or bold.
 3. One accent, only for act, selected or focused.
 4. Motion must explain origin, change, response or progress.
+5. Every click feels intentional. The more an action matters, the more the user feels it.
 Accessibility overrides all of these.
 
 Before you code:

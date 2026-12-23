@@ -10,6 +10,38 @@
   corner-shape: round;
 }
 
+.tone[data-tone="red"] {
+  --tone: var(--splash-reaction-red);
+}
+
+.tone[data-tone="blue"] {
+  --tone: var(--splash-reaction-blue);
+}
+
+.tone[data-tone="amber"] {
+  --tone: var(--splash-reaction-amber);
+}
+
+.tone[data-tone][data-state="on"] {
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 10%, var(--splash-background));
+  color: var(--tone);
+}
+
+.tone[data-tone][data-state="on"] svg {
+  fill: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.tone svg {
+  transition: scale var(--splash-duration-fast) var(--splash-ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tone:active svg {
+    scale: 0.85;
+  }
+}
+
 .count {
   font-variant-numeric: tabular-nums;
   transition:

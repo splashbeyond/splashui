@@ -6,6 +6,7 @@ import { Code, Install } from "../ui/blocks";
 import { AccentPicker, Gallery } from "../ui/home-parts";
 import { HomeStage } from "../ui/home-stage";
 import styles from "../ui/home.module.css";
+import { TestButton } from "../ui/test-button";
 import { Workspace } from "../ui/workspace";
 
 const pick = ({ name, title, job }: (typeof components)[number]) => ({ name, title, job });
@@ -61,6 +62,14 @@ export default function Page() {
         <div className={styles.work}>
           <Workspace />
         </div>
+      </section>
+
+      {/* Temporary, until the press feels right and moves into the library. */}
+      <section className={`${styles.wrap} ${styles.block}`}>
+        <div className={styles.head}>
+          <h2>The test button</h2>
+        </div>
+        <TestButton />
       </section>
 
       <section className={`${styles.wrap} ${styles.block}`}>

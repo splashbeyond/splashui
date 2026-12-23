@@ -15,10 +15,10 @@
       "use": "toggle"
     }
   ],
-  "accent": "You reacted with this.",
+  "accent": "You reacted with this. A reaction can use the colour people already know, such as a red heart.",
   "motion": {
     "purpose": "change",
-    "explains": "The count changes when your reaction is counted.",
+    "explains": "The icon gives as you press, and the count changes when your reaction is counted.",
     "maxMs": 120,
     "reduced": "The count changes instantly."
   },
