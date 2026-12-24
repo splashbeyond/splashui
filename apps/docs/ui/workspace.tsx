@@ -1,5 +1,6 @@
 "use client";
 
+import { demo } from "../lib/demo";
 import { useId, useState, type CSSProperties } from "react";
 import { AlignCenter, AlignLeft, AlignRight, Hand, Heart, Image, MousePointer2, Redo2, ThumbsUp, Type, Undo2 } from "lucide-react";
 import { Avatar } from "../../../registry/components/avatar/avatar";
@@ -39,7 +40,7 @@ export function Workspace() {
   const [, paper, text] = inks.find(([label]) => label === ink)!;
 
   return (
-    <div className={styles.window}>
+    <div className={styles.window} {...demo}>
       <div className={styles.bar}>
         <strong>Open water</strong>
         <div className={styles.people}>

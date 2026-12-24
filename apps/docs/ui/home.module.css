@@ -59,16 +59,16 @@
 
 .hero h1 {
   max-width: 14ch;
-  font-size: clamp(2.75rem, 7vw, 4.75rem);
+  font-size: var(--splash-text-display);
   letter-spacing: -0.05em;
-  line-height: 0.98;
+  line-height: var(--splash-text-display-line);
 }
 
 .pitch p {
   max-width: 46ch;
   color: var(--splash-muted-foreground);
-  font-size: 1.125rem;
-  line-height: 1.75rem;
+  font-size: var(--splash-text-lg);
+  line-height: var(--splash-text-lg-line);
 }
 
 .links {
@@ -101,9 +101,9 @@
 .split h2,
 .close h2 {
   max-width: 18ch;
-  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  font-size: var(--splash-text-title);
   letter-spacing: -0.04em;
-  line-height: 1.08;
+  line-height: var(--splash-text-title-line);
 }
 
 .count {
@@ -147,8 +147,8 @@
 }
 
 .tileText h3 {
-  font-size: 1.0625rem;
-  line-height: 1.5rem;
+  font-size: var(--splash-text-base);
+  line-height: var(--splash-text-base-line);
 }
 
 .tileText p {

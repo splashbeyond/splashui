@@ -1,5 +1,6 @@
 "use client";
 
+import { demo } from "../lib/demo";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Ruler } from "lucide-react";
 import { Toggle } from "../../../registry/components/toggle/toggle";
@@ -58,7 +59,7 @@ export function RulesStage({ children, label, start = false }: { children: React
   }, [shown]);
 
   return (
-    <div className={styles.frame}>
+    <div className={styles.frame} {...demo}>
       <div className={styles.stage}>
         <div className={styles.measured}>
         <div ref={stage} className={styles.content}>

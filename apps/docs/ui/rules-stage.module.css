@@ -55,7 +55,7 @@
   background: var(--splash-accent);
   color: var(--splash-accent-foreground);
   font-family: var(--splash-font-sans);
-  font-size: 0.6875rem;
+  font-size: var(--splash-text-sm);
   font-variant-numeric: tabular-nums;
   line-height: 1rem;
 }

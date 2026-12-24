@@ -4,16 +4,16 @@
 }
 
 .intro h1 {
-  font-size: 2.5rem;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  font-size: var(--splash-text-title);
+  letter-spacing: -0.035em;
+  line-height: var(--splash-text-title-line);
 }
 
 .lead {
   max-width: 60ch;
   color: var(--splash-muted-foreground);
-  font-size: 1.0625rem;
-  line-height: 1.625rem;
+  font-size: var(--splash-text-lg);
+  line-height: var(--splash-text-lg-line);
 }
 
 .crumb {
@@ -41,9 +41,9 @@
 }
 
 .section h2 {
-  font-size: 1.375rem;
-  letter-spacing: -0.02em;
-  line-height: 1.75rem;
+  font-size: var(--splash-text-lg);
+  letter-spacing: -0.015em;
+  line-height: var(--splash-text-lg-line);
 }
 
 .section p,
@@ -68,9 +68,13 @@
   gap: var(--splash-gap-separate);
 }
 
+.section:has(> .examples) {
+  gap: var(--splash-gap-separate);
+}
+
 .example {
   display: grid;
-  gap: var(--splash-gap-related);
+  gap: var(--splash-gap-grouped);
 }
 
 /* An odd one out fills its row instead of leaving a hole. */
@@ -347,10 +351,6 @@
 
   .steps > section::after {
     display: none;
-  }
-
-  .intro h1 {
-    font-size: 2rem;
   }
 
   .rows > div {

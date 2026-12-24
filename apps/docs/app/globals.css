@@ -1,5 +1,6 @@
 /* The page sits just off white, so white panels stand out without a shadow. */
 :root {
+  --splash-text-display: clamp(3rem, 7vw, 5.5rem);
   --site-page: #fcfcfc;
   --site-radius: 24px;
 }

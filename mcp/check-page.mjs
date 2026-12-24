@@ -62,7 +62,7 @@ function measure({ phone }) {
   // A1 One job
   const headings = seen.filter((element) => element.matches("h1"));
   if (headings.length !== 1) report("A1", "error", headings[1] ?? null, `${headings.length} main headings.`, "Give the screen one h1 that names its job.");
-  const primaries = inMain.filter((element) => element.matches('[data-variant="primary"], .btn-primary') && !element.closest('[role="dialog"]'));
+  const primaries = inMain.filter((element) => element.matches('[data-variant="primary"], .btn-primary') && !element.closest('[role="dialog"]') && !ignored(element, "A1"));
   // The two halves of a split button are one action.
   const groups = new Set(primaries.map((element) => element.closest('[role="group"]') ?? element));
   if (groups.size > 1) report("A1", "error", [...groups][1], `${groups.size} primary buttons in one view.`, "Keep the main one and make the others secondary.");
@@ -180,21 +180,23 @@ function measure({ phone }) {
   reportAll("hidden-content", "warn", inMain.filter((element) => Number(style.get(element).opacity) < 0.05 && ownText(element).length > 3 && !element.closest("[aria-hidden]")), "Text that can't be seen until something animates it in.", "Show it from the start.");
 
   // Legibility. Compares the lines of text themselves, not the boxes around them.
-  const cut = (element, box) => {
-    // Text past a line limit or a scrolling edge has a place, but nobody sees it.
+  const seenPart = (element, box) => {
+    // Text past a line limit, a cut-off end or a scrolling edge has a place, but nobody sees it.
+    let { left, right, top, bottom } = box;
     for (let at = element; at && at !== document.body; at = at.parentElement) {
-      if (getComputedStyle(at).overflowY === "visible") continue;
+      if (getComputedStyle(at).overflowX === "visible" || getComputedStyle(at).display === "inline") continue;
       const edge = at.getBoundingClientRect();
-      if (box.top + box.height / 2 > edge.bottom || box.top + box.height / 2 < edge.top) return true;
+      [left, right] = [Math.max(left, edge.left), Math.min(right, edge.right)];
+      if ((top + bottom) / 2 > edge.bottom || (top + bottom) / 2 < edge.top) return null;
     }
-    return false;
+    return right - left > 4 ? { left, right, top, bottom, width: right - left, height: bottom - top } : null;
   };
   const lineBoxes = texts.flatMap((element) => {
     const range = document.createRange();
     return [...element.childNodes].filter((node) => node.nodeType === 3 && node.textContent.trim()).flatMap((node) => {
       range.selectNodeContents(node);
       // A line's box is taller than its letters, most of all in large tight type.
-      return [...range.getClientRects()].filter((box) => box.width > 4 && box.height > 4 && !cut(element, box)).map(({ left, right, top, height }) => ({ element, box: { left, right, width: right - left, top: top + height * 0.2, bottom: top + height * 0.82, height: height * 0.62 } }));
+      return [...range.getClientRects()].filter((box) => box.width > 4 && box.height > 4).map((box) => seenPart(element, box)).filter(Boolean).map(({ left, right, top, height }) => ({ element, box: { left, right, width: right - left, top: top + height * 0.2, bottom: top + height * 0.82, height: height * 0.62 } }));
     });
   });
   const crossing = (a, b) => {
@@ -203,15 +205,16 @@ function measure({ phone }) {
     return across > 3 && down > Math.min(a.height, b.height) * 0.35;
   };
   const layer = (element) => element.closest('[role="dialog"], [role="menu"], header, nav, [data-radix-popper-content-wrapper]');
-  const collisions = new Set();
+  const collisions = new Map();
   for (let i = 0; i < lineBoxes.length; i += 1) {
     for (let j = i + 1; j < lineBoxes.length; j += 1) {
       const [a, b] = [lineBoxes[i], lineBoxes[j]];
       if (a.element === b.element || layer(a.element) !== layer(b.element) || !crossing(a.box, b.box)) continue;
-      collisions.add(b.element);
+      collisions.set(b.element, a.element);
     }
   }
-  reportAll("overlap", "error", [...collisions], "Text on top of other text.", "Give each its own space at this width.");
+  const [under] = [...collisions].find(([element]) => !ignored(element, "overlap"))?.slice(1) ?? [];
+  reportAll("overlap", "error", [...collisions.keys()], `Text on top of other text: ${under ? describe(under) : ""}.`, "Give each its own space at this width.");
   const drawing = (under) => {
     const svg = under.closest("svg");
     return svg && svg.clientWidth > 48 && under.matches("path, rect, circle, ellipse, polygon");

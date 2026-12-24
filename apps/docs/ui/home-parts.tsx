@@ -1,5 +1,6 @@
 "use client";
 
+import { demo } from "../lib/demo";
 import { useState } from "react";
 import { Button } from "../../../registry/components/button/button";
 import { Switch } from "../../../registry/components/switch/switch";
@@ -45,7 +46,7 @@ export function AccentPicker() {
   }
 
   return (
-    <div className={styles.accent}>
+    <div className={styles.accent} {...demo}>
       <div className={styles.swatches}>
         {accents.map(([name, light, dark]) => (
           <button

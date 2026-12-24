@@ -1,5 +1,6 @@
 "use client";
 
+import { demo } from "../lib/demo";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import {
@@ -334,7 +335,7 @@ export type CardItem = { name: string; title: string; job: string };
 
 export function PreviewGrid({ items }: { items: CardItem[] }) {
   return (
-    <div className={styles.grid}>
+    <div className={styles.grid} {...demo}>
       {items.map(({ name, title, job }) => {
         const Scene = scenes[name]!;
         return (

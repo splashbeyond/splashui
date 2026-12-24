@@ -427,3 +427,17 @@
     font-size: 0;
   }
 }
+
+/* Room for a thumb. The lines grow, so the gap between them can go. */
+@media (pointer: coarse) {
+  .brand,
+  .footer nav a {
+    display: flex;
+    align-items: center;
+    min-height: var(--splash-tap-area);
+  }
+
+  .footer nav {
+    gap: 0;
+  }
+}

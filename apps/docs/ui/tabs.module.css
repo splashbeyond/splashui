@@ -72,3 +72,9 @@
   background: var(--splash-surface);
   box-shadow: none;
 }
+
+@media (pointer: coarse) {
+  .tabs [role="tab"] {
+    min-height: var(--splash-control-md);
+  }
+}

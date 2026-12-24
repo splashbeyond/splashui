@@ -1,5 +1,6 @@
 "use client";
 
+import { demo } from "../lib/demo";
 import { useState, type CSSProperties } from "react";
 import { Button } from "../../../registry/components/button/button";
 import { Switch } from "../../../registry/components/switch/switch";
@@ -46,7 +47,7 @@ export function SpacingDemo() {
         <Switch checked={blurred} onCheckedChange={setBlurred} />
         Blur both
       </label>
-      <div className={styles.compare}>
+      <div className={styles.compare} {...demo}>
         <figure>
           <div className={styles.sample} data-blurred={blurred || undefined}>
             <Settings even />
