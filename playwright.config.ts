@@ -22,6 +22,11 @@ export default defineConfig({
       reuseExistingServer: false,
     },
     {
+      command: "npx vite build apps/roy && npx vite preview apps/roy --port 4320 --strictPort",
+      url: "http://localhost:4320",
+      reuseExistingServer: false,
+    },
+    {
       // Built ahead of time by docs:build, so both servers can start together.
       command: "node scripts/serve-docs.mjs 4318",
       url: "http://localhost:4318",

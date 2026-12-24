@@ -11,8 +11,8 @@
     "docs:prepare": "node scripts/prepare-docs.mjs",
     "docs:dev": "npm run docs:prepare && next dev apps/docs --port 4500",
     "docs:build": "npm run docs:prepare && next build apps/docs",
-    "typecheck": "tsc --noEmit && npm run docs:prepare && tsc --noEmit -p apps/docs && tsc --noEmit -p apps/club",
-    "lint": "oxlint --deny-warnings registry scripts mcp playground tests apps/docs/app apps/docs/ui apps/docs/lib apps/club/src",
+    "typecheck": "tsc --noEmit && npm run docs:prepare && tsc --noEmit -p apps/docs && tsc --noEmit -p apps/club && tsc --noEmit -p apps/roy",
+    "lint": "oxlint --deny-warnings registry scripts mcp playground tests apps/docs/app apps/docs/ui apps/docs/lib apps/club/src apps/roy/src",
     "test": "vitest run",
     "test:browser": "npm run docs:build && playwright test",
     "test:install": "node scripts/test-install.mjs",
@@ -21,7 +21,9 @@
     "check": "npm run typecheck && npm run lint && npm run registry:check && npm test && npm run test:browser",
     "mcp": "node mcp/server.mjs",
     "club:dev": "vite apps/club",
-    "club:build": "vite build apps/club"
+    "club:build": "vite build apps/club",
+    "roy:dev": "vite apps/roy",
+    "roy:build": "vite build apps/roy"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
@@ -37,6 +39,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource-variable/geist": "^5.3.1",
     "@modelcontextprotocol/client": "2.6.0",
     "@playwright/test": "1.66.1",
     "@testing-library/jest-dom": "8.0.0",

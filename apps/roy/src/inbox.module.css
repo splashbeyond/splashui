@@ -1,0 +1,230 @@
+.window {
+  display: grid;
+  grid-template-columns: 184px 320px minmax(0, 1fr);
+  min-height: 520px;
+  border: 1px solid var(--splash-border);
+  border-radius: var(--splash-radius-lg);
+  corner-shape: var(--splash-corner);
+  overflow: hidden;
+}
+
+.window button:not([data-variant]) {
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.window button:focus-visible {
+  outline-offset: -2px;
+}
+
+.window i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--splash-radius-full);
+  background: var(--colour);
+}
+
+.filters {
+  display: grid;
+  align-content: start;
+  padding: var(--splash-space-3);
+  border-inline-end: 1px solid var(--splash-border);
+}
+
+.window .filters button {
+  display: flex;
+  align-items: center;
+  gap: var(--splash-gap-related);
+  min-height: var(--splash-control-md);
+  padding-inline: var(--splash-space-3);
+  border-radius: var(--splash-radius-md);
+  corner-shape: var(--splash-corner);
+  color: var(--splash-muted-foreground);
+}
+
+.window .filters button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--splash-foreground) 12%, var(--splash-background));
+  color: var(--splash-foreground);
+}
+
+.filters span {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.list {
+  border-inline-end: 1px solid var(--splash-border);
+}
+
+.window .list li > button {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--splash-gap-grouped);
+  width: 100%;
+  padding: var(--splash-space-3) var(--splash-space-4) var(--splash-space-3) var(--splash-space-6);
+  border-block-end: 1px solid var(--splash-border);
+}
+
+.list > p {
+  padding: var(--splash-space-3) var(--splash-space-6);
+  border-block-end: 1px solid var(--splash-border);
+  color: var(--splash-muted-foreground);
+}
+
+/* The label's line, standing up. */
+.list li > button::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 4px;
+  background: var(--colour);
+  content: "";
+}
+
+.window .list li > button[aria-current] {
+  background: color-mix(in srgb, var(--splash-foreground) 12%, var(--splash-background));
+}
+
+.from {
+  font-weight: var(--splash-weight-medium);
+}
+
+.at,
+.subject {
+  color: var(--splash-muted-foreground);
+}
+
+.at {
+  font-variant-numeric: tabular-nums;
+}
+
+.subject {
+  grid-column: 1 / -1;
+}
+
+@media (hover: hover) {
+  .window .list li > button:hover,
+  .window .filters button:hover {
+    background: color-mix(in srgb, var(--splash-foreground) 8%, var(--splash-background));
+    color: var(--splash-foreground);
+  }
+}
+
+.window .list li > button:active,
+.window .filters button:active {
+  background: color-mix(in srgb, var(--splash-foreground) 18%, var(--splash-background));
+}
+
+.thread {
+  display: grid;
+  grid-template-rows: auto auto auto auto 1fr;
+  gap: var(--splash-gap-separate);
+  padding: var(--splash-space-8);
+}
+
+.thread > * {
+  max-width: 720px;
+}
+
+.thread header,
+.reply {
+  display: grid;
+  gap: var(--splash-gap-attached);
+}
+
+.thread h3,
+.body {
+  font-size: var(--splash-text-lg);
+  line-height: var(--splash-text-lg-line);
+}
+
+.thread header p,
+.why span {
+  color: var(--splash-muted-foreground);
+}
+
+.why {
+  display: grid;
+  gap: var(--splash-gap-attached);
+}
+
+.reply {
+  gap: var(--splash-gap-grouped);
+  justify-items: start;
+}
+
+/* What you’d otherwise go and look up. */
+.before {
+  align-self: end;
+  padding-block-start: var(--splash-space-4);
+  border-block-start: 1px solid var(--splash-border);
+  color: var(--splash-muted-foreground);
+}
+
+.why strong {
+  display: flex;
+  align-items: center;
+  gap: var(--splash-gap-related);
+}
+
+.reply textarea {
+  field-sizing: content;
+}
+
+.done {
+  display: flex;
+  align-items: center;
+  gap: var(--splash-gap-grouped);
+  min-height: var(--splash-control-md);
+}
+
+@media (max-width: 1080px) {
+  .window {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .filters {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--splash-border);
+  }
+
+  .filters span {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .window {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .window .filters button {
+    min-height: var(--splash-tap-area);
+  }
+
+  .list {
+    border-inline-end: 0;
+  }
+
+  .thread {
+    gap: var(--splash-space-6);
+    padding: var(--splash-space-6) var(--splash-space-4) var(--splash-space-8) var(--splash-space-6);
+    border-block-end: 1px solid var(--splash-border);
+  }
+
+  /* The row above already says both. */
+  .thread header {
+    display: none;
+  }
+}

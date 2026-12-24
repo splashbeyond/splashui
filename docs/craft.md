@@ -21,6 +21,7 @@ Spend your boldness there and keep everything else quiet. Two big ideas compete,
 - Start with one ground, one ink and one accent. Take them from something on your list, not from habit.
 - The accent means act, selected or focused. A colour that belongs to the subject, such as sea or brick, can fill one large area. That is a place, not an accent.
 - Avoid the defaults unless the subject asks for them: a purple or blue gradient, cream with a serif and terracotta, or near-black with one neon.
+- A page of only black and white can carry several colours if each one always means the same thing and sits beside its name. Then errors and buttons can’t borrow them.
 - Design dark mode as its own scene. Don't just swap black and white.
 
 ## 4. Make type do the ranking
@@ -46,6 +47,7 @@ Spend your boldness there and keep everything else quiet. Two big ideas compete,
 - Check the facts against each other, across screens. If a message says someone is ill, they aren’t on the list for that morning.
 - Confirm an action where it was clicked. Save the toast for things that need an undo.
 - Draw a shared fact once. Three swims on one day share one tide, with three marks on it.
+- Smoothing a chart can move a cause after its effect. If the numbers are daily, keep each day level.
 - Compare like with like: drawings in a list share one scale and one axis.
 - A route drawn at one length and labelled with another breaks trust, and so does a sunrise at the wrong hour.
 - Draw the thing itself, such as a chart of the real tide or the route of the swim, not a picture that stands for "water".

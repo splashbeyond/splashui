@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, use, useState, type ComponentProps, type ReactNode } from "react";
+import { type ComponentProps, createContext, type ReactNode, use, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { motionTokens } from "../motion-tokens";
@@ -72,6 +72,16 @@ export function DialogContent({
 }: DialogContentProps) {
   const open = use(OpenContext);
   const reduced = useReducedMotion();
+  const header = useRef<HTMLDivElement>(null);
+  const closing = useRef<HTMLElement | null>(null);
+
+  // Reopened while it was still fading out: the same element is still here, so nothing else gives it focus back.
+  useEffect(() => {
+    const dialog = header.current?.closest<HTMLElement>('[role="dialog"]') ?? null;
+    if (open && dialog && dialog === closing.current && !dialog.contains(document.activeElement)) dialog.focus();
+    closing.current = open ? null : dialog;
+  }, [open]);
+
   const { duration, ease } = motionTokens;
   const hidden = reduced ? { opacity: 0 } : { opacity: 0, scale: 0.97 };
   const enter = { duration: reduced ? duration.instant : duration.slow, ease: ease.out };
@@ -114,7 +124,7 @@ export function DialogContent({
               animate={{ opacity: 1, scale: 1, transition: enter }}
               exit={{ ...hidden, transition: exit }}
             >
-              <div className={styles.header}>
+              <div ref={header} className={styles.header}>
                 <DialogPrimitive.Title className={styles.title}>{title}</DialogPrimitive.Title>
                 {description && (
                   <DialogPrimitive.Description className={styles.description}>

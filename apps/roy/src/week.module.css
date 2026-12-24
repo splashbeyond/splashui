@@ -1,0 +1,112 @@
+.chart {
+  position: relative;
+  height: clamp(280px, 32vw, 460px);
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A hairline of the page between bands, so two colours never touch. */
+.chart path {
+  stroke: var(--splash-background);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  transition: fill var(--splash-duration-standard) var(--splash-ease-out);
+}
+
+.chart path[data-faded] {
+  fill: var(--splash-border) !important;
+}
+
+.release {
+  position: absolute;
+  inset-block: calc(-1 * var(--splash-space-16)) 0;
+  padding-inline-start: var(--splash-space-3);
+  border-inline-start: 2px solid var(--splash-foreground);
+  pointer-events: none;
+}
+
+.release strong {
+  font-weight: var(--splash-weight-medium);
+}
+
+/* Each day starts where its step does. */
+.days {
+  position: relative;
+  height: var(--splash-text-base-line);
+  margin-block: var(--splash-space-3);
+  color: var(--splash-muted-foreground);
+}
+
+.days li {
+  position: absolute;
+  padding-inline-start: var(--splash-space-3);
+}
+
+.days li:first-child {
+  padding-inline-start: var(--splash-gutter);
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--splash-gap-grouped);
+  padding: var(--splash-space-12) var(--splash-gutter) 0;
+}
+
+.totals .all {
+  display: grid;
+  align-content: start;
+  padding-block-start: var(--splash-space-3);
+  border-block-start: 2px solid var(--splash-foreground);
+}
+
+.totals button {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: var(--splash-space-3) 0 var(--splash-space-1);
+  border: 0;
+  border-block-start: 2px solid var(--colour);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.totals button[aria-pressed="true"] {
+  border-block-start-width: 10px;
+  padding-block-start: var(--splash-space-1);
+}
+
+.totals button:active strong {
+  transform: translateY(1px);
+}
+
+.totals strong {
+  font-size: var(--splash-text-xl);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: var(--splash-text-xl-line);
+}
+
+@media (hover: hover) {
+  .totals button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (max-width: 720px) {
+  .days span {
+    display: none;
+  }
+
+  .totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

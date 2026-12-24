@@ -10,6 +10,7 @@
 - Added `avatar`, `spinner` and `tooltip`, which those are built from.
 - Added spacing tokens named by relationship, from `--splash-gap-attached` to `--splash-gap-section`.
 - Added the docs site: a live gallery, component pages with preview and code, search, measured spacing on every example, and plain text files for AI tools.
+- Fixed `dialog` sometimes leaving focus on the page behind it when reopened while closing.
 - Fixed the theme reveal examples ignoring the first press on a dark page.
 - Fixed `useTheme` briefly showing the wrong theme when a choice was saved.
 - Fixed coloured hairlines around resting rows in `swipe-actions`.

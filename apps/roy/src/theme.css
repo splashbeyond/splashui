@@ -1,0 +1,103 @@
+@import "@fontsource-variable/geist/wght.css";
+@import "@/components/splashui/foundation.css";
+
+/* White, black, and one hex for each colour. The same seven are used on both. */
+:root {
+  --splash-font-sans: "Geist Variable", system-ui, sans-serif;
+
+  --red: #e81c30;
+  --orange: #ff7a00;
+  --yellow: #ffc800;
+  --green: #12b35b;
+  --blue: #0b84ff;
+  --indigo: #5538f0;
+  --violet: #c233f0;
+
+  --splash-text-base: 1rem;
+  --splash-text-sm: 0.875rem;
+  --splash-text-display: clamp(3rem, 10.4vw, 12rem);
+  --splash-text-display-line: 0.96;
+}
+
+:root,
+[data-theme] {
+  --splash-surface: color-mix(in srgb, var(--splash-foreground) 5%, var(--splash-background));
+  --splash-surface-raised: var(--splash-background);
+  --splash-muted-foreground: color-mix(in srgb, var(--splash-foreground) 62%, var(--splash-background));
+  --splash-border: color-mix(in srgb, var(--splash-foreground) 14%, var(--splash-background));
+  --splash-control-border: color-mix(in srgb, var(--splash-foreground) 50%, var(--splash-background));
+  --splash-accent: var(--splash-foreground);
+  --splash-accent-foreground: var(--splash-background);
+  --splash-accent-soft: var(--splash-surface);
+  --splash-focus: var(--splash-foreground);
+  --splash-danger: var(--splash-foreground);
+  background: var(--splash-background);
+  color: var(--splash-foreground);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --splash-background: #ffffff;
+  --splash-foreground: #000000;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --splash-background: #000000;
+  --splash-foreground: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-base);
+  line-height: var(--splash-text-base-line);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+strong {
+  font-weight: var(--splash-weight-medium);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--splash-focus);
+  outline-offset: 2px;
+}
+
+input[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px var(--splash-foreground);
+}

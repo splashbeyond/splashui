@@ -135,6 +135,8 @@ For other tools:
 
 `check_screen` runs a browser on your computer and only opens the address you give it. It needs Chrome, Edge or Playwright's Chromium. It finds careless design. It can't tell you whether a page is good, so it hands back pictures and questions too.
 
+[`apps/roy`](./apps/roy) is a landing page in white, black and seven colours that each mean something. Run `npm run roy:dev` and open http://localhost:4700.
+
 [`apps/club`](./apps/club) is a whole site made this way. Run `npm run club:dev` and open http://localhost:4600. Its [evolution page](http://localhost:4600/evolution) shows every round and what we learned.
 
 Without the server, copy [`docs/rules.md`](./docs/rules.md) into your project and point your `AGENTS.md` or `CLAUDE.md` at it. It covers hierarchy, colour, motion and how to choose a gap.

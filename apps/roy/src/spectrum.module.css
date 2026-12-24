@@ -1,0 +1,249 @@
+.spectrum {
+  --row-height: 56px;
+  --thin: 2px;
+  --thick: 10px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(16px, 64px) minmax(160px, 1fr) minmax(400px, 46%);
+  padding-inline-start: var(--splash-gutter);
+}
+
+/* The message sits on the line that carries it in. */
+.message {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-self: center;
+  gap: var(--splash-space-3);
+  padding: var(--splash-space-4);
+  border: var(--thin) solid var(--splash-foreground);
+  border-radius: var(--splash-radius-lg);
+  corner-shape: var(--splash-corner);
+  background: var(--splash-background);
+}
+
+.message label {
+  color: var(--splash-muted-foreground);
+}
+
+.message .text {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--splash-text-lg);
+  line-height: var(--splash-text-lg-line);
+  resize: none;
+}
+
+/* The whole box shows focus, because the box is what looks like the field. */
+.message .text:focus-visible {
+  outline: 0;
+}
+
+.message:has(.text:focus-visible) {
+  outline: 2px solid var(--splash-focus);
+  outline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  gap: var(--splash-gap-related);
+}
+
+.spectrum::before {
+  position: absolute;
+  inset-block-start: calc(3.5 * var(--row-height) - 1px);
+  inset-inline-start: 0;
+  width: var(--splash-gutter);
+  height: var(--thin);
+  background: var(--splash-foreground);
+  content: "";
+}
+
+.into {
+  align-self: start;
+  height: var(--thin);
+  margin-block-start: calc(3.5 * var(--row-height) - 1px);
+  background: var(--splash-foreground);
+}
+
+.fan {
+  display: block;
+  width: 100%;
+  height: calc(7 * var(--row-height));
+  overflow: visible;
+}
+
+.down {
+  display: none;
+}
+
+.fan path {
+  fill: none;
+  stroke-width: var(--thin);
+  vector-effect: non-scaling-stroke;
+}
+
+.fan .chosen {
+  stroke-width: var(--thick);
+  animation: arrive var(--splash-duration-slow) var(--splash-ease-in-out);
+}
+
+@keyframes arrive {
+  from {
+    stroke-width: var(--thin);
+  }
+}
+
+/* Roy. */
+.roy {
+  position: absolute;
+  inset-block-start: calc(3.5 * var(--row-height) - 14px);
+  inset-inline-start: 0;
+  grid-column: 3;
+  width: 28px;
+  height: 28px;
+  margin-inline-start: -14px;
+  border-radius: var(--splash-radius-full);
+  background: var(--splash-foreground);
+}
+
+/* Each label stands on its own line, and the line runs off the page. */
+.labels li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--splash-gap-grouped);
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--row-height);
+  padding-inline: var(--splash-space-2) var(--splash-gutter);
+}
+
+.labels li::after {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 0;
+  height: var(--thin);
+  background: var(--colour);
+  content: "";
+}
+
+.labels li[data-chosen]::after {
+  height: var(--thick);
+}
+
+.name {
+  font-size: var(--splash-text-lg);
+  font-weight: var(--splash-weight-medium);
+  line-height: var(--splash-text-lg-line);
+}
+
+.goes {
+  color: var(--splash-muted-foreground);
+  font-size: var(--splash-text-lg);
+  line-height: var(--splash-text-lg-line);
+}
+
+.labels li[data-chosen] .goes {
+  color: var(--splash-foreground);
+}
+
+.labels button {
+  justify-self: start;
+}
+
+.note {
+  font-weight: var(--splash-weight-medium);
+}
+
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 1200px) {
+  .spectrum {
+    grid-template-columns: minmax(232px, 300px) 28px minmax(100px, 1fr) minmax(320px, 46%);
+  }
+
+  .labels li {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .labels .goes {
+    font-size: var(--splash-text-base);
+    line-height: var(--splash-text-base-line);
+  }
+}
+
+@media (max-width: 760px) {
+  .spectrum {
+    --row-height: 44px;
+    --thick: 6px;
+    grid-template-columns: 72px minmax(0, 1fr);
+    padding-inline-start: 0;
+  }
+
+  .message {
+    grid-column: 1 / -1;
+    margin-inline: var(--splash-gutter);
+  }
+
+  /* The line comes out of the bottom of the message, and each colour turns off in turn. */
+  .spectrum::before {
+    display: none;
+  }
+
+  .across {
+    display: none;
+  }
+
+  .down {
+    display: block;
+    grid-column: 1;
+    height: 352px;
+  }
+
+  .roy {
+    grid-area: 2 / 1;
+    inset-block-start: 14px;
+    inset-inline-start: 28px;
+  }
+
+  /* From the message to Roy. */
+  .into {
+    position: absolute;
+    display: block;
+    grid-area: 2 / 1;
+    inset-block-start: 0;
+    inset-inline-start: 27px;
+    width: var(--thin);
+    height: 28px;
+    margin: 0;
+  }
+
+  .labels {
+    margin-block-start: 44px;
+  }
+
+  .labels li {
+    grid-template-columns: 80px minmax(0, 1fr);
+    padding-inline-start: 0;
+  }
+
+  .name {
+    font-size: var(--splash-text-base);
+    line-height: var(--splash-text-base-line);
+  }
+
+  .labels .goes {
+    font-size: var(--splash-text-sm);
+    line-height: var(--splash-text-sm-line);
+  }
+}
