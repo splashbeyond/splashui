@@ -8,9 +8,9 @@ import { Tide } from "../tide-view";
 import styles from "./landing.module.css";
 
 const visit = [
-  ["9:40", "Find the blue hut", "Halfway along the pier. Idris leads first swims and has a spare float for you."],
+  ["9:40", "Find the blue hut", "Near the end of the pier. Idris leads first swims and has a spare float for you."],
   ["10:00", "Watch the ladder", "We show you how to get in, how to breathe through the first minute, and how to say you've had enough."],
-  ["10:10", "Get in", "Along the pier and back, never out of reach of the rail. Most people last eight minutes."],
+  ["10:10", "Get in", "To the hut and back, never out of reach of the rail. Most people last eight minutes."],
   ["10:20", "Get warm", "Dry, dressed, then tea. You keep cooling for ten minutes after you get out."],
 ] as const;
 
@@ -122,13 +122,13 @@ export function Landing() {
             </div>
             <div>
               <dt>You need</dt>
-              <dd>To be over 16 and able to swim 200 metres in a pool</dd>
+              <dd>To be over 16 and able to swim ten lengths of a pool</dd>
             </div>
           </dl>
           <Button asChild size="lg">
             <Link href="/swims/first-swim">See the next first swim</Link>
           </Button>
-          <p className={styles.small}>An example site made with SplashUI. The club, its people and its tides are invented.</p>
+          <p className={styles.small}>An example site made with SplashUI. The club, its people and its tides are invented. <Link href="/evolution">See how it got here</Link></p>
         </div>
       </footer>
     </>

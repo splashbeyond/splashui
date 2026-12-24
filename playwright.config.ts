@@ -17,6 +17,11 @@ export default defineConfig({
       reuseExistingServer: false,
     },
     {
+      command: "npx vite build apps/club && npx vite preview apps/club --port 4319 --strictPort",
+      url: "http://localhost:4319",
+      reuseExistingServer: false,
+    },
+    {
       // Built ahead of time by docs:build, so both servers can start together.
       command: "node scripts/serve-docs.mjs 4318",
       url: "http://localhost:4318",

@@ -14,3 +14,8 @@
 - Fixed `useTheme` briefly showing the wrong theme when a choice was saved.
 - Fixed coloured hairlines around resting rows in `swipe-actions`.
 - Added `tone` to `reactions`, so a chosen heart turns red and a chosen thumb turns blue.
+- Added an MCP server with `find_component`, `get_component`, `get_rules`, `plan_screen` and `check_screen`.
+- Added `form-field`, `input`, `textarea`, `select`, `tabs`, `toast`, `drawer`, `popover`, `progress`, `skeleton` and `empty-state`.
+- Changed `button` so it goes in as you press it. Primary and danger buttons go in further.
+- Added `--splash-text-title` and `--splash-text-display` for page headings.
+- Added a craft guide, the improvement loop and an example swimming club site.

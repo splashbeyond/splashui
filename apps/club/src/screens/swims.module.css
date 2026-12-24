@@ -55,6 +55,14 @@
   color: var(--splash-muted-foreground);
 }
 
+.lead {
+  white-space: nowrap;
+}
+
+.depth {
+  display: none;
+}
+
 .left {
   font-variant-numeric: tabular-nums;
   text-align: end;
@@ -69,6 +77,12 @@
 
 .fields {
   display: grid;
+  gap: var(--splash-gap-grouped);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--splash-gap-grouped);
 }
 
@@ -130,9 +144,27 @@
   min-height: 0;
 }
 
+/* Lines up with the tides below it: the same columns, with the hours in the second. */
+.axis {
+  position: relative;
+  height: var(--splash-text-sm-line);
+  margin-block-end: calc(-1 * var(--splash-space-6));
+  /* splashui-ignore token-space: the widths of the columns beside it, so the hours line up with the tides */
+  margin-inline: 160px 344px;
+  color: var(--splash-muted-foreground);
+  font-size: var(--splash-text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--splash-text-sm-line);
+}
+
+.axis span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
 .openWater li {
   display: grid;
-  grid-template-columns: 144px minmax(0, 1fr) 248px auto;
+  grid-template-columns: 144px minmax(0, 1fr) 248px 64px;
   gap: var(--splash-gap-grouped);
   align-items: center;
   padding-block: var(--splash-space-3);
@@ -155,7 +187,28 @@
 
   .row {
     grid-template-columns: 48px minmax(0, 1fr) 64px;
-    gap: var(--splash-gap-attached) var(--splash-gap-grouped);
+    gap: 0 var(--splash-gap-grouped);
+    align-items: start;
+  }
+
+  /* A curve this small can't be read, so the depth says it instead. */
+  .mark {
+    display: none;
+  }
+
+  .depth {
+    display: block;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .lead {
+    display: block;
+    white-space: normal;
+  }
+
+  .axis {
+    margin-inline: 0;
   }
 
   .name {

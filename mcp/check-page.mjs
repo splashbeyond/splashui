@@ -178,12 +178,21 @@ function measure({ phone }) {
   reportAll("hidden-content", "warn", inMain.filter((element) => Number(style.get(element).opacity) < 0.05 && ownText(element).length > 3 && !element.closest("[aria-hidden]")), "Text that can't be seen until something animates it in.", "Show it from the start.");
 
   // Legibility. Compares the lines of text themselves, not the boxes around them.
+  const cut = (element, box) => {
+    // Text past a line limit or a scrolling edge has a place, but nobody sees it.
+    for (let at = element; at && at !== document.body; at = at.parentElement) {
+      if (getComputedStyle(at).overflowY === "visible") continue;
+      const edge = at.getBoundingClientRect();
+      if (box.top + box.height / 2 > edge.bottom || box.top + box.height / 2 < edge.top) return true;
+    }
+    return false;
+  };
   const lineBoxes = texts.flatMap((element) => {
     const range = document.createRange();
     return [...element.childNodes].filter((node) => node.nodeType === 3 && node.textContent.trim()).flatMap((node) => {
       range.selectNodeContents(node);
       // A line's box is taller than its letters, most of all in large tight type.
-      return [...range.getClientRects()].filter((box) => box.width > 4 && box.height > 4).map(({ left, right, top, height }) => ({ element, box: { left, right, width: right - left, top: top + height * 0.2, bottom: top + height * 0.82, height: height * 0.62 } }));
+      return [...range.getClientRects()].filter((box) => box.width > 4 && box.height > 4 && !cut(element, box)).map(({ left, right, top, height }) => ({ element, box: { left, right, width: right - left, top: top + height * 0.2, bottom: top + height * 0.82, height: height * 0.62 } }));
     });
   });
   const crossing = (a, b) => {
@@ -211,6 +220,14 @@ function measure({ phone }) {
     return points.some(Boolean) && !points.every(Boolean);
   }).map(({ element }) => element);
   reportAll("edge", "review", inkOver, "Text that runs across the edge of a drawing.", "Move it fully onto one side, so it reads the same all the way along.");
+
+  // A short label on two lines means its button was squeezed.
+  reportAll("squeezed", "error", texts.filter((element) => {
+    if (!element.closest("button, [role=button], [role=tab]") || element.closest("[role=listbox], label")) return false;
+    const text = ownText(element);
+    const tops = new Set(lineBoxes.filter((line) => line.element === element).map((line) => Math.round(line.box.top)));
+    return text.length < 24 && tops.size > 1;
+  }), "A short button label broken over two lines.", "Give the button room, or let the text beside it wrap first.");
 
   // Size and reach
   // A phone zooms out to fit a page that is too wide, so innerWidth would hide the problem.

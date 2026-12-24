@@ -62,7 +62,7 @@
     "primary": "The result, in its own words, such as Publish session.",
     "states": ["Errors beside their fields, in space already kept for them", "Saving", "Saved", "Leaving with unsaved changes"],
     "components": ["form-field", "input", "textarea", "select", "switch", "action-button"],
-    "avoid": ["Two columns of unrelated fields", "Hints that repeat the label", "Turning the button off without saying why"],
+    "avoid": ["Two columns of unrelated fields", "Hints that repeat the label", "Turning the button off without saying why", "A button that shows a status, such as Not saved, instead of the action"],
     "phone": "One column, and the right keyboard for each field."
   },
   "settings": {

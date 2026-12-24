@@ -1,4 +1,4 @@
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
 import { Printer, Redo2, Undo2 } from "lucide-react";
 import fontUrl from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import { DropdownMenuItem } from "@/components/splashui/dropdown-menu/dropdown-menu";
@@ -15,13 +15,6 @@ import type { Swim } from "../data";
 import { useClub } from "../store";
 import { clock, depthAt, heightOf, surface, weekday } from "../tide";
 import styles from "./poster.module.css";
-
-const phone = matchMedia("(max-width: 860px)");
-const listen = (change: () => void) => {
-  phone.addEventListener("change", change);
-  return () => phone.removeEventListener("change", change);
-};
-const useNarrow = () => useSyncExternalStore(listen, () => phone.matches);
 
 type Design = { swim: string; headline: string; paint: keyof typeof paints; marks: boolean };
 
@@ -41,7 +34,7 @@ function setHeadline(text: string) {
     else lines.push(word);
   }
   const longest = Math.max(...lines.map((line) => line.length));
-  return { lines, size: Math.min(1230 / longest, 350 / lines.length, 168) };
+  return { lines, size: Math.min(1230 / longest, 340 / lines.length, 160) };
 }
 
 function Sheet({ design, swim, ref }: { design: Design; swim: Swim; ref: React.Ref<SVGSVGElement> }) {
@@ -55,7 +48,7 @@ function Sheet({ design, swim, ref }: { design: Design; swim: Swim; ref: React.R
       <rect width="600" height="840" fill={paint.paper} />
       <g fill={paint.ink} fontSize={size} style={{ fontStretch: "68%" }}>
         {lines.map((line, index) => (
-          <text key={line + index} x="34" y={40 + size * 0.8 + index * size * 0.88}>
+          <text key={line + index} x="34" y={40 + size * 0.8 + index * size * 0.96}>
             {line}
           </text>
         ))}
@@ -107,8 +100,6 @@ export function Poster() {
   const [design, setDesign] = useState<Design>({ swim: "evening-loop", headline: "The water is lovely (it isn't)", paint: "chalk", marks: true });
   const swim = swims.find((item) => item.id === design.swim) ?? swims[0]!;
 
-  const narrow = useNarrow();
-
   const change = (next: Partial<Design>) => {
     // Typing one word is one step back, not one step for each letter.
     const typing = "headline" in next && past.at(-1) && past.at(-1)!.headline !== design.headline && past.at(-1)!.paint === design.paint && past.at(-1)!.swim === design.swim && past.at(-1)!.marks === design.marks;
@@ -149,7 +140,7 @@ export function Poster() {
     <div className={styles.editor}>
       <div className={styles.canvas}>
         <Sheet ref={sheet} design={design} swim={swim} />
-        <FloatingButtonGroup aria-label="History" variant="floating" orientation={narrow ? "vertical" : "horizontal"} className={styles.history}>
+        <FloatingButtonGroup aria-label="History" variant="floating" className={styles.history}>
           <FloatingButton label="Undo" icon={<Undo2 />} disabled={!past.length} onClick={undo} />
           <FloatingButton label="Redo" icon={<Redo2 />} disabled={!future.length} onClick={redo} />
         </FloatingButtonGroup>

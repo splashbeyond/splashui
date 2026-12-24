@@ -84,11 +84,6 @@
   }
 }
 
-/* Words are enough where there is room for them. */
-.nav svg {
-  display: none;
-}
-
 .now {
   margin-block-start: auto;
   color: var(--sea-quiet);
@@ -123,7 +118,7 @@
   gap: var(--splash-gap-separate);
   box-sizing: border-box;
   max-width: 1240px;
-  padding: var(--splash-space-6) var(--splash-gutter) var(--splash-space-16);
+  padding: var(--splash-space-6) var(--splash-gutter) var(--splash-space-24);
 }
 
 .head {
@@ -144,7 +139,7 @@
 @media (max-width: 860px) {
   .shell {
     display: block;
-    padding-block-end: calc(64px + env(safe-area-inset-bottom));
+    padding-block-end: calc(48px + env(safe-area-inset-bottom));
   }
 
   .side {
@@ -173,37 +168,26 @@
     z-index: 40;
     grid-template-columns: repeat(4, 1fr);
     margin: 0;
-    padding: var(--splash-space-1) var(--splash-space-2) calc(var(--splash-space-1) + env(safe-area-inset-bottom));
+    padding: 0 var(--splash-space-2) env(safe-area-inset-bottom);
     border-block-start: 1px solid var(--splash-border);
     background: var(--splash-background);
   }
 
   .nav a {
-    position: relative;
-    flex-direction: column;
     justify-content: center;
-    gap: 2px;
-    min-height: 56px;
+    min-height: 48px;
     padding: 0;
     color: var(--splash-muted-foreground);
-    font-size: var(--splash-text-sm);
-    line-height: var(--splash-text-sm-line);
   }
 
+  /* One black block from the tide board marks where you are. */
   .nav a[aria-current] {
-    background: none;
+    border-radius: 0;
+    background: linear-gradient(var(--splash-foreground) 0 0) top / 32px 4px no-repeat;
     color: var(--splash-foreground);
   }
 
-  .nav svg {
-    display: block;
-    width: 20px;
-    height: 20px;
-  }
-
   .count {
-    position: absolute;
-    inset-block-start: var(--splash-space-1);
-    inset-inline-start: calc(50% + 14px);
+    margin: 0;
   }
 }

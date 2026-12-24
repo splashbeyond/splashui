@@ -56,7 +56,7 @@
 
 /* Inside the loop, where there is room. */
 .label[data-at="left"] {
-  margin-inline-start: -2%;
+  margin-inline-start: -3.5%;
   transform: translate(-100%, -50%);
 }
 
@@ -75,9 +75,9 @@
 /* As wide as 200 metres on the map. */
 .scale {
   position: absolute;
-  inset-block-end: var(--splash-space-4);
-  inset-inline-end: var(--splash-space-4);
-  width: 17%;
+  inset-block-start: var(--splash-space-3);
+  inset-inline-end: 7%;
+  width: 12.5%;
   border-block-end: 2px solid var(--sea-ink);
 }
 
@@ -94,8 +94,16 @@
   fill: var(--sea-quiet);
 }
 
+/* The legs, seen from above. */
+.posts {
+  fill: none;
+  stroke: var(--sea-quiet);
+  stroke-dasharray: 5 15;
+  stroke-width: 6;
+}
+
 .hut {
-  fill: #2f6fb0;
+  fill: var(--hut);
 }
 
 .route {
@@ -112,7 +120,7 @@
 }
 
 .buoy[data-turn] {
-  fill: #f4c430;
+  fill: var(--buoy);
 }
 
 .start {

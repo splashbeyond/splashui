@@ -27,6 +27,12 @@
   --sea-quiet: #a9cbc3;
   --sea-line: #3a7a71;
   --float: #ff7a3d;
+  --hut: #2f6fb0;
+  --buoy: #f4c430;
+
+  /* Painted once, so it looks the same day and night. */
+  --board: #f4f7f5;
+  --board-ink: #10211e;
 }
 
 [data-theme="dark"] {

@@ -11,12 +11,20 @@ import { clock, dayName, depthAt } from "../tide";
 import styles from "./swim-detail.module.css";
 import { JoinButton } from "./today";
 
-// One map of the club's water, 1000 by 460. Every route is drawn on the same one.
-const coast = "C150 40 58 56 66 112C74 170 172 168 184 236C194 310 138 370 156 460";
+// One map of the club's water, 1000 by 460, where one unit is 1.6 metres.
+// Every route is drawn on it, and each swim's distance is measured from its route.
+const coast = "M150 0C158 22 132 34 118 52C96 78 58 82 64 114C70 148 120 146 146 170C176 196 188 214 180 246C174 272 156 284 150 304V320C146 344 160 362 152 390C146 412 158 436 154 460";
+const contours = [
+  "M196 0C206 40 168 70 150 96C132 122 164 150 196 176C236 208 236 250 222 288C208 330 214 390 206 460",
+  "M286 0C290 52 246 84 240 118C234 154 282 166 306 204C330 244 296 290 300 340C304 390 292 420 296 460",
+  "M412 0C400 48 372 66 380 112C388 160 432 176 428 226C424 268 398 300 412 352C420 392 404 428 410 460",
+  "M560 0C566 60 524 96 540 146C556 190 588 208 578 262C570 312 540 340 556 396C562 424 558 444 562 460",
+  "M744 0C728 54 716 104 740 152C762 196 754 250 738 300C722 352 748 404 736 460",
+];
 const marks = {
   steps: { x: 70, y: 112, label: "Cove steps", at: "below" },
   ladder: { x: 470, y: 312, label: "Ladder", at: "below" },
-  hut: { x: 318, y: 312, label: "Blue hut", at: "above" },
+  hut: { x: 402, y: 312, label: "Blue hut", at: "above" },
   cove: { x: 322, y: 118, label: "Cove buoy", at: "right" },
   near: { x: 640, y: 262, label: "Near buoy", at: "right" },
   far: { x: 872, y: 318, label: "Far buoy", at: "left" },
@@ -30,7 +38,7 @@ function routeFor(swim: Swim): { start: Mark; turn: Mark; end?: Mark; line: stri
       ? { start: "steps", turn: "far", end: "ladder", line: "M76 110C260 60 780 90 880 296C900 350 620 380 478 318" }
       : { start: "steps", turn: "cove", line: "M76 108C160 74 300 72 338 108C352 146 180 158 76 118" };
   }
-  if (swim.metres <= 400) return { start: "ladder", turn: "hut", line: "M474 322C440 350 350 346 322 336C344 372 456 374 480 322" };
+  if (swim.metres <= 500) return { start: "ladder", turn: "hut", line: "M472 334C456 344 420 344 402 336C414 358 456 358 478 332" };
   return swim.metres <= 1000
     ? { start: "ladder", turn: "near", line: "M478 306C530 236 640 214 660 250C674 296 560 340 478 318" }
     : { start: "ladder", turn: "far", line: "M478 306C580 214 850 236 894 304C908 366 620 380 478 318" };
@@ -42,8 +50,8 @@ function Chart({ swim }: { swim: Swim }) {
   return (
     <figure className={styles.chart} role="img" aria-label={`Map of the route: from the ${marks[route.start].label.toLowerCase()} round the ${marks[route.turn].label.toLowerCase()}, ${swim.metres.toLocaleString("en")} metres in all.`}>
       <svg viewBox="0 0 1000 460" aria-hidden="true">
-        {[1, 2, 3, 4, 5, 6].map((line) => (
-          <path key={line} className={styles.contour} d={`M150 0${coast}`} transform={`translate(${line * 40 + line * line * 14} 0)`} />
+        {contours.map((line) => (
+          <path key={line} className={styles.contour} d={line} />
         ))}
         {/* Depths at low water, in metres. */}
         {([[250, 90, 1], [300, 410, 2], [420, 200, 2], [560, 400, 3], [590, 80, 4], [740, 170, 5], [760, 420, 6], [930, 120, 8], [950, 400, 9]] as const).map(([x, y, metres]) => (
@@ -52,9 +60,10 @@ function Chart({ swim }: { swim: Swim }) {
           </text>
         ))}
         <path className={styles.north} d="M960 28V70M950 42L960 26L970 42" />
-        <path className={styles.land} d={`M150 0${coast}H0V0Z`} />
+        <path className={styles.land} d={`${coast}H0V0Z`} />
+        <path className={styles.posts} d="M160 300H440M160 324H440" />
         <path className={styles.pier} d="M150 304H470V320H150ZM446 292H474V332H446Z" />
-        <path className={styles.hut} d="M306 300H330V318H306Z" />
+        <path className={styles.hut} d="M390 298H414V316H390Z" />
         <path className={styles.route} d={route.line} />
         {(["near", "far", "cove"] as const).map((mark) => (
           <circle key={mark} className={styles.buoy} data-turn={mark === route.turn || undefined} cx={marks[mark].x} cy={marks[mark].y} r="9" />

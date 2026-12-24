@@ -42,7 +42,7 @@ function PlanSwim({ plan, onPlanChange }: { plan: Plan; onPlanChange: (plan: Pla
     if (!name.trim() || dry) throw new Error("Not ready");
     await pause();
     const id = `${name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now()}`;
-    addSwim({ id, name: name.trim(), day, time, place, metres: beginners ? 400 : 1000, beginners, lead: me, going: [me], places: 12, note });
+    addSwim({ id, name: name.trim(), day, time, place, metres: beginners ? 250 : 700, beginners, lead: me, going: [me], places: 12, note });
     onPlanChange({ ...plan, open: false });
     setName("");
     setNote("");
@@ -64,7 +64,7 @@ function PlanSwim({ plan, onPlanChange }: { plan: Plan; onPlanChange: (plan: Pla
             <DrawerClose>
               <Button variant="quiet">Cancel</Button>
             </DrawerClose>
-            <ActionButton variant="primary" label="Plan swim" pendingLabel="Adding" successLabel="Added" errorLabel="Not added yet" onAction={publish} />
+            <ActionButton variant="primary" label="Plan swim" pendingLabel="Adding" successLabel="Added" errorLabel="Plan swim" onAction={publish} />
           </>
         }
       >
@@ -72,9 +72,14 @@ function PlanSwim({ plan, onPlanChange }: { plan: Plan; onPlanChange: (plan: Pla
           <FormField label="Name" error={nameError}>
             <Input value={name} onChange={(event) => setName(event.target.value)} placeholder="Slack water social" />
           </FormField>
+          <div className={styles.pair}>
           <FormField label="Day">
             <Select options={[0, 1, 2, 3, 4, 5, 6].map((value) => ({ value: String(value), label: dayName(value) }))} value={String(day)} onValueChange={(value) => onPlanChange({ ...plan, day: Number(value) })} />
           </FormField>
+          <FormField label="Meet at">
+            <Select options={[{ value: "North pier", label: "North pier" }, { value: "Seal cove", label: "Seal cove" }]} value={place} onValueChange={(value) => setPlace(value as Place)} />
+          </FormField>
+          </div>
           <div className={styles.start}>
             <div className={styles.startTime}>
               <span>
@@ -85,12 +90,9 @@ function PlanSwim({ plan, onPlanChange }: { plan: Plan; onPlanChange: (plan: Pla
             </div>
             <Tide compact label="Start time" day={day} time={time} onTimeChange={setTime} className={styles.pick} />
             <p className={styles.advice} data-dry={dry || undefined} aria-live="polite">
-              {dry ? `Too shallow for the ladder. Open ${hours(day)}.` : `Drag the water to choose. Open ${hours(day)}.`}
+              {dry ? `Too shallow for the ladder. Open ${hours(day)}.` : `Drag to choose. Open ${hours(day)}.`}
             </p>
           </div>
-          <FormField label="Meet at">
-            <Select options={[{ value: "North pier", label: "North pier" }, { value: "Seal cove", label: "Seal cove" }]} value={place} onValueChange={(value) => setPlace(value as Place)} />
-          </FormField>
           <FormField label="Note to swimmers" optional>
             <Textarea value={note} onChange={(event) => setNote(event.target.value)} />
           </FormField>
@@ -109,12 +111,19 @@ function OpenWater({ onPlan }: { onPlan: (day: number) => void }) {
   return (
     <div className={styles.openWater}>
       <EmptyState title="Nothing on the board this week">These are the hours the ladder reaches the water. Take one, and everyone in the club can join.</EmptyState>
+      <div className={styles.axis} aria-hidden="true">
+        {[6, 9, 12, 15, 18, 21].map((hour) => (
+          <span key={hour} style={{ insetInlineStart: `${((hour - 5) / 18) * 100}%` }}>
+            {clock(hour)}
+          </span>
+        ))}
+      </div>
       <ul>
         {[0, 1, 2, 3, 4, 5, 6].map((day) => (
           <li key={day}>
             <strong>{dayName(day)}</strong>
             <span className={styles.wide}>
-              <TideMark day={day} />
+              <TideMark day={day} hours />
             </span>
             <span className={styles.muted}>{hours(day)}</span>
             <Button size="sm" aria-label={`Plan a swim, ${dayName(day)}`} onClick={() => onPlan(day)}>
@@ -128,6 +137,7 @@ function OpenWater({ onPlan }: { onPlan: (day: number) => void }) {
 }
 
 function Row({ swim, loading = false }: { swim: Swim; loading?: boolean }) {
+  const { depth } = useClub();
   const left = swim.places - swim.going.length;
   const parts = (
     <>
@@ -140,11 +150,14 @@ function Row({ swim, loading = false }: { swim: Swim; loading?: boolean }) {
         </strong>
         <span>
           <Skeleton loading={loading}>
-            {swim.place}, {swim.metres.toLocaleString("en")} m with {swim.lead}
+            {swim.place}, {swim.metres.toLocaleString("en")} m <span className={styles.lead}>with {swim.lead}</span>
           </Skeleton>
         </span>
       </span>
       <span className={styles.mark}>{!loading && <TideMark day={swim.day} time={swim.time} />}</span>
+      <span className={styles.depth}>
+        <Skeleton loading={loading}>{depth(depthAt(swim.day, swim.time)).join(" ")}</Skeleton>
+      </span>
       <span className={styles.left}>
         <Skeleton loading={loading}>{swim.going.includes(me) ? "You're in" : left > 0 ? `${left} left` : "Full"}</Skeleton>
       </span>
@@ -156,7 +169,7 @@ function Row({ swim, loading = false }: { swim: Swim; loading?: boolean }) {
 export function Swims() {
   const club = useClub();
   const state = testState();
-  const [plan, setPlan] = useState<Plan>({ open: false, day: 1 });
+  const [plan, setPlan] = useState<Plan>(() => (new URLSearchParams(location.search).get("plan") === "today" ? { open: true, day: 0 } : { open: false, day: 1 }));
   const [query, setQuery] = useState("");
   const [beginners, setBeginners] = useState(false);
   const [failed, setFailed] = useState(state === "failed");

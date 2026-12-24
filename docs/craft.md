@@ -12,6 +12,8 @@ List ten true, physical details of that world: its materials, tools, signs, pape
 
 Pick one thing people will remember, and let it do a job. A tide line that shows the time. A price tag you can flip. It should come from your list, appear in more than one place and carry information.
 
+When the idea gets too small to read, use the number instead. A tiny chart in a list is decoration.
+
 Spend your boldness there and keep everything else quiet. Two big ideas compete, and none is forgettable.
 
 ## 3. Take colour from the subject
@@ -32,6 +34,7 @@ Spend your boldness there and keep everything else quiet. Two big ideas compete,
 
 - Decide what people see first, second and third. Then look at the page from far away and check.
 - Change the rhythm between sections: a full-width moment, then a narrow one, then something dense. Don't repeat one centred block down the page.
+- Let the content set the layout. If a visit takes forty minutes, draw it to scale and the columns size themselves.
 - Uneven columns feel considered. Three equal boxes feel like a template.
 - Let content run to an edge when there is a reason, such as a map, a picture or a chart.
 - Leave space empty on purpose. It tells people what matters.
@@ -40,6 +43,7 @@ Spend your boldness there and keep everything else quiet. Two big ideas compete,
 
 - Write the actual words before you style them. Names, places, times and amounts should be plausible and consistent on every screen.
 - Mark invented people and companies as examples somewhere in the project. Never invent customers, reviews or results.
+- Check the facts against each other. A route drawn at one length and labelled with another breaks trust, and so does a sunrise at the wrong hour.
 - Draw the thing itself, such as a chart of the real tide or the route of the swim, not a picture that stands for "water".
 - Headlines name something specific. If a competitor could use the sentence, rewrite it.
 
@@ -50,7 +54,13 @@ Spend your boldness there and keep everything else quiet. Two big ideas compete,
 - Loading holds the exact space the content will take. Undo beats "Are you sure?".
 - The unhappy moments get the same care: nothing yet, no results, gone wrong, no space left.
 
-## 8. Review it like a stranger
+## 8. Draw with care
+
+- Where words meet a drawing, keep them wholly on one side of the edge. Check this at every width.
+- Real things are uneven. A perfect wave or evenly repeated lines look generated.
+- If a picture explains an error, mark what the person chose on that picture.
+
+## 9. Review it like a stranger
 
 Look at real screenshots at desktop and phone size, light and dark. Then ask:
 

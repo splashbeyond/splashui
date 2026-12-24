@@ -29,7 +29,7 @@ export function JoinButton({ swim }: { swim: Swim }) {
         setGoing(swim.id, next === "in");
         toast(
           next === "in"
-            ? { title: `See you at ${clock(swim.time)}`, description: `Meet at the ${swim.place === "North pier" ? "blue hut" : "cove steps"} twenty minutes before.` }
+            ? { title: `See you at the ${swim.place === "North pier" ? "blue hut" : "cove steps"}, ${clock(swim.time - 1 / 3)}` }
             : { title: `You've left ${swim.name}`, action: { label: "Undo", onSelect: () => setGoing(swim.id, true) } },
         );
       }}
@@ -53,7 +53,7 @@ export function Today() {
           <h1>{until ? `Good to swim until ${clock(until)}` : "The tide is out"}</h1>
           <p>Water 12.4°, air 9°, a light wind from the north west. Measured at 6:30.</p>
         </div>
-        {next ? <JoinButton swim={next} /> : <Button asChild><Link href="/swims">See the next swims</Link></Button>}
+        {next ? <JoinButton swim={next} /> : <Button asChild variant="primary" size="lg"><Link href="/swims?plan=today">{until ? `Plan a swim before ${clock(until)}` : "Plan a swim"}</Link></Button>}
       </div>
       <Tide className={styles.tide} swims={today} time={time} onTimeChange={setTime}>
         <p className={styles.reading} aria-live="polite">

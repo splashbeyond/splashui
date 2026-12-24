@@ -58,5 +58,15 @@
   },
   "bin": {
     "splashui-mcp": "mcp/server.mjs"
-  }
+  },
+  "files": [
+    "mcp",
+    "registry/components",
+    "docs/rules.md",
+    "docs/craft.md",
+    "docs/unslop",
+    "project.json"
+  ],
+  "version": "0.1.0",
+  "license": "MIT"
 }

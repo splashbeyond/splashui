@@ -59,18 +59,17 @@
   /* The poster stays in view above the controls. */
   .canvas {
     z-index: 10;
-    justify-items: start;
-    height: 46dvh;
+    gap: var(--splash-gap-grouped);
+    height: auto;
     padding: var(--splash-space-4) var(--splash-gutter);
   }
 
   .sheet {
-    max-height: calc(46dvh - 32px);
+    max-height: 42dvh;
   }
 
   .history {
-    inset-block-end: var(--splash-space-4);
-    inset-inline-end: var(--splash-space-4);
+    position: static;
   }
 
   .controls {

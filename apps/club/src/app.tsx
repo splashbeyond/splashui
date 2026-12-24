@@ -1,10 +1,11 @@
 import { useEffect } from "react";
-import { CalendarDays, Image, Inbox as InboxIcon, LogOut, Settings as SettingsIcon, Waves } from "lucide-react";
+import { LogOut, Settings as SettingsIcon } from "lucide-react";
 import { DropdownMenuItem } from "@/components/splashui/dropdown-menu/dropdown-menu";
 import { UserMenu } from "@/components/splashui/user-menu/user-menu";
 import { Button } from "@/components/splashui/button/button";
 import { EmptyState } from "@/components/splashui/empty-state/empty-state";
 import styles from "./app.module.css";
+import { Evolution } from "./screens/evolution";
 import { Inbox } from "./screens/inbox";
 import { Landing } from "./screens/landing";
 import { Poster } from "./screens/poster";
@@ -16,10 +17,10 @@ import { NOW, depthAt } from "./tide";
 import { Link, go, usePath, useClub } from "./store";
 
 const pages = [
-  ["/today", "Today", Waves],
-  ["/swims", "Swims", CalendarDays],
-  ["/inbox", "Inbox", InboxIcon],
-  ["/poster", "Poster", Image],
+  ["/today", "Today"],
+  ["/swims", "Swims"],
+  ["/inbox", "Inbox"],
+  ["/poster", "Poster"],
 ] as const;
 
 export function Wordmark({ href }: { href: string }) {
@@ -61,6 +62,7 @@ export function App() {
   }, [title]);
 
   if (path === "/") return <Landing />;
+  if (path === "/evolution") return <Evolution />;
 
   const [, page, id] = path.split("/");
   const screens: Record<string, React.ReactNode> = {
@@ -76,9 +78,8 @@ export function App() {
       <header className={styles.side}>
         <Wordmark href="/today" />
         <nav className={styles.nav} aria-label="Main">
-          {pages.map(([href, label, Icon]) => (
+          {pages.map(([href, label]) => (
             <Link key={href} href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
-              <Icon aria-hidden="true" />
               {label}
               {href === "/inbox" && unread > 0 && (
                 <span className={styles.count}>

@@ -35,11 +35,15 @@ Before you finish:
 
 - `npm run dev`: playground with every example
 - `npm run registry:build`: regenerate `registry.json` and `public/r` after changing a component or contract
+- `npm run club:dev`: the example site, on port 4600
+- `npm run mcp`: the MCP server
 - `npm run check`: types, lint, registry, unit and browser tests
 - `npm run test:install`: install into fresh Next.js and Vite projects
 
 ## Where things live
 
+- `mcp/` is the MCP server. It reads the contracts, examples and `docs/`, so changing those changes what it teaches.
+- `apps/club` is the example site. `docs/loop.md` says how it improves.
 - `registry/catalogue.json` lists every component we plan to have. A contract can point to one that isn't built yet.
 - `project.json` holds the name, repo and domain. Change them there, never in generated files.
 - `registry/components/<name>/` holds a component, its styles, contract, examples and test.

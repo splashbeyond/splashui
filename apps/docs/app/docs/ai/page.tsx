@@ -12,6 +12,7 @@ export default function Page() {
   return (
     <Docs
       sections={[
+        { id: "server", label: "Add the server" },
         { id: "rules", label: "Add the rules" },
         { id: "library", label: "Share the library" },
         { id: "prompt", label: "Try a prompt" },
@@ -23,9 +24,25 @@ export default function Page() {
           AI tools tend to add more: more cards, more colours, more motion. These files push the other way.
         </Intro>
         <Section
+          id="server"
+          title="Add the server"
+          lead="The MCP server finds components, plans screens and checks the finished page in a real browser."
+        >
+          <Code file="Terminal" lang="bash">claude mcp add splashui -- npx -y github:splashbeyond/splashui</Code>
+          <Rows
+            rows={[
+              ["find_component", "Finds a component by the job it does"],
+              ["get_component", "Options, examples and when to use something else"],
+              ["get_rules", "How to give a site its own look, and the rules it should keep"],
+              ["plan_screen", "What people see first, the gaps, the states and what to avoid"],
+              ["check_screen", "Opens your page at four sizes and says what to fix"],
+            ]}
+          />
+        </Section>
+        <Section
           id="rules"
-          title="Add the rules"
-          lead={<>Save the rules in your project, then point <code>AGENTS.md</code> or <code>CLAUDE.md</code> at them.</>}
+          title="Or add the rules"
+          lead={<>Without the server, save the rules in your project, then point <code>AGENTS.md</code> or <code>CLAUDE.md</code> at them.</>}
         >
           <Code file="Terminal" lang="bash">curl -o splashui-rules.md https://splashui.dev/rules.md</Code>
         </Section>

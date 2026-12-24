@@ -19,12 +19,12 @@ export const me = "Robin Ash";
 const crew = ["Maren Holt", "Idris Vale", "Priya Nand", "Tomasz Lind", "Bea Oakley", "Callum Reyes", "Ines Marsh", "Jo Fenn", "Sacha Quill", "Hana Brook", "Otis Lane", "Wren Abbot"];
 
 export const firstSwims: Swim[] = [
-  { id: "breakfast", name: "Breakfast swim", day: 0, time: 7, place: "North pier", metres: 1000, beginners: false, lead: "Maren Holt", going: crew.slice(0, 9), places: 12, note: "Twice round the near buoy, then in for tea. The sun is low on the way out, so follow the floats." },
-  { id: "first-swim", name: "First swim", day: 0, time: 10, place: "North pier", metres: 200, beginners: true, lead: "Idris Vale", going: crew.slice(1, 6), places: 8, note: "Ladder in, along the pier and back. We stay where you can touch the rail." },
-  { id: "evening-loop", name: "Evening loop", day: 0, time: 19, place: "North pier", metres: 1500, beginners: false, lead: "Priya Nand", going: crew.slice(2, 7), places: 12, note: "Out to the far buoy with the tide behind us, back along the pier." },
-  { id: "before-work", name: "Before work", day: 2, time: 6.5, place: "Seal cove", metres: 800, beginners: false, lead: "Tomasz Lind", going: crew.slice(3, 11), places: 8, note: "Out to the cove buoy and back. Changed and gone by quarter past seven." },
-  { id: "lunch-dip", name: "Lunch dip", day: 4, time: 12.25, place: "North pier", metres: 400, beginners: true, lead: "Bea Oakley", going: crew.slice(4, 8), places: 10, note: "Along the pier and back, then lunch on the hut steps." },
-  { id: "long-one", name: "The long one", day: 6, time: 10, place: "Seal cove", metres: 3000, beginners: false, lead: "Maren Holt", going: crew.slice(0, 7), places: 10, note: "From the cove steps, round the far buoy and in at the pier ladder. The kayak stays with the last swimmer." },
+  { id: "breakfast", name: "Breakfast swim", day: 0, time: 7, place: "North pier", metres: 700, beginners: false, lead: "Maren Holt", going: crew.slice(0, 9), places: 12, note: "Once round the near buoy, then in for tea. The sun is low on the way out, so follow the floats." },
+  { id: "first-swim", name: "First swim", day: 0, time: 10, place: "North pier", metres: 250, beginners: true, lead: "Idris Vale", going: crew.slice(1, 6), places: 8, note: "In at the ladder, along to the blue hut and back. We stay where you can touch the rail." },
+  { id: "evening-loop", name: "Evening loop", day: 0, time: 19, place: "North pier", metres: 1400, beginners: false, lead: "Priya Nand", going: crew.slice(2, 7), places: 12, note: "Out to the far buoy with the tide behind us, back along the pier." },
+  { id: "before-work", name: "Before work", day: 2, time: 6.5, place: "Seal cove", metres: 900, beginners: false, lead: "Tomasz Lind", going: crew.slice(3, 11), places: 8, note: "Out to the cove buoy and back. Changed and gone by quarter past seven." },
+  { id: "lunch-dip", name: "Lunch dip", day: 4, time: 12.25, place: "North pier", metres: 500, beginners: true, lead: "Bea Oakley", going: crew.slice(4, 8), places: 10, note: "To the blue hut and back, twice, then lunch on the steps." },
+  { id: "long-one", name: "The long one", day: 6, time: 10, place: "Seal cove", metres: 2100, beginners: false, lead: "Maren Holt", going: crew.slice(0, 7), places: 10, note: "From the cove steps, round the far buoy and in at the pier ladder. The kayak stays with the last swimmer." },
 ];
 
 export const firstMessages: Message[] = [

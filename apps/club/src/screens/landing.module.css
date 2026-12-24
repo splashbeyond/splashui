@@ -77,8 +77,7 @@
 
 .visit {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--splash-gap-section);
+  gap: var(--splash-space-12);
   padding: var(--splash-space-24) var(--splash-gutter);
 }
 
@@ -89,12 +88,30 @@
   line-height: var(--splash-text-title-line);
 }
 
-.visit li {
+/* Forty minutes, drawn to scale: each column is as wide as the time it takes. */
+.visit ol {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+}
+
+.visit li {
+  position: relative;
+  display: grid;
+  align-content: start;
   gap: var(--splash-gap-grouped);
-  padding-block: var(--splash-space-6);
-  border-block-start: 1px solid var(--splash-border);
+  padding-block-start: var(--splash-space-6);
+  padding-inline-end: var(--splash-space-6);
+  border-block-start: 2px solid var(--splash-foreground);
+}
+
+.visit li::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 2px;
+  height: 16px;
+  background: var(--splash-foreground);
+  content: "";
 }
 
 .visit time {
@@ -113,7 +130,7 @@
 .visit li p,
 .coldText p,
 .answer p {
-  max-width: 56ch;
+  max-width: 44ch;
   color: var(--splash-muted-foreground);
 }
 
@@ -283,7 +300,7 @@
     min-height: 340px;
   }
 
-  .visit,
+  .visit ol,
   .cold,
   .factsInner {
     grid-template-columns: minmax(0, 1fr);
@@ -295,8 +312,17 @@
     padding-block-start: var(--splash-space-16);
   }
 
+  .visit ol {
+    gap: 0;
+  }
+
+  .visit {
+    gap: var(--splash-gap-separate);
+  }
+
   .visit li {
     grid-template-columns: 72px minmax(0, 1fr);
+    padding-block: var(--splash-space-4) var(--splash-space-6);
   }
 
   .coldText,

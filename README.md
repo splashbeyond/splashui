@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-171717?style=flat-square"></a>
-  <a href="#components"><img alt="25 components" src="https://img.shields.io/badge/components-25-1d4ed8?style=flat-square"></a>
+  <a href="#components"><img alt="36 components" src="https://img.shields.io/badge/components-36-1d4ed8?style=flat-square"></a>
   <img alt="React 19" src="https://img.shields.io/badge/React-19-171717?style=flat-square">
   <img alt="Status: preview" src="https://img.shields.io/badge/status-preview-171717?style=flat-square">
 </p>
@@ -100,14 +100,44 @@ To match your brand, change the accent tokens in `foundation.css`. For dark mode
 | Group | Components |
 |---|---|
 | Actions | `button` `button-group` `split-button` `action-button` `action-swap` `copy-button` `floating-button-group` |
-| Careful actions | `confirm-morph` `hold-to-confirm` `swipe-actions` `dialog` |
+| Careful actions | `confirm-morph` `hold-to-confirm` `swipe-actions` |
+| Forms | `form-field` `input` `textarea` `select` |
+| Layers | `dialog` `drawer` `popover` `toast` |
 | Menus | `dropdown-menu` `context-menu` `user-menu` |
-| Choices | `switch` `toggle` `toggle-group` `theme-switch` `theme-switch-rise` `theme-switch-split` |
-| Feedback | `reactions` `icon-morph` `tooltip` `spinner` `avatar` |
+| Choices | `switch` `tabs` `toggle` `toggle-group` `theme-switch` `theme-switch-rise` `theme-switch-split` |
+| Feedback | `reactions` `icon-morph` `tooltip` `spinner` `progress` `skeleton` `empty-state` `avatar` |
 
 ## Use with AI
 
-Copy [`docs/rules.md`](./docs/rules.md) into your project and point your `AGENTS.md` or `CLAUDE.md` at it. It covers hierarchy, colour, motion and how to choose a gap.
+The MCP server gives your AI tool the components, the design rules, a plan for each screen, and a checker that opens your page in a real browser. For Claude Code:
+
+```bash
+claude mcp add splashui -- npx -y github:splashbeyond/splashui
+```
+
+For other tools:
+
+```json
+{
+  "mcpServers": {
+    "splashui": { "command": "npx", "args": ["-y", "github:splashbeyond/splashui"] }
+  }
+}
+```
+
+| Tool | What it does |
+|---|---|
+| `find_component` | Finds a component by the job it does |
+| `get_component` | Options, examples, when to use something else, and how to install |
+| `get_rules` | How to give a site its own look, plus the spacing and structure rules |
+| `plan_screen` | What people see first, the regions, the gaps, the states and what to avoid |
+| `check_screen` | Opens your page on desktop and phone, in light and dark, and says what to fix |
+
+`check_screen` runs a browser on your computer and only opens the address you give it. It needs Chrome, Edge or Playwright's Chromium. It finds careless design. It can't tell you whether a page is good, so it hands back pictures and questions too.
+
+[`apps/club`](./apps/club) is a whole site made this way. Run `npm run club:dev` and open http://localhost:4600. Its [evolution page](http://localhost:4600/evolution) shows every round and what we learned.
+
+Without the server, copy [`docs/rules.md`](./docs/rules.md) into your project and point your `AGENTS.md` or `CLAUDE.md` at it. It covers hierarchy, colour, motion and how to choose a gap.
 
 ## Run the docs
 

@@ -1,0 +1,30 @@
+[
+  {
+    "version": 0,
+    "title": "First version",
+    "changed": "Built with only what the server gave out. The idea was there from the start: the day's tide is the page, and swims float on it.",
+    "learned": "The checker passed a phone page where text, labels and a button all sat on top of each other. It now compares every line of text with every other, and with the edges of drawings.",
+    "verdict": "I'd believe a good studio had the idea, but not that it signed off this build."
+  },
+  {
+    "version": 1,
+    "title": "Round 1",
+    "changed": "The phone page got its own layout. The headline grew to the full width of the pier, labels moved clear of the water, and the map and poster were redrawn.",
+    "learned": "The checker missed a label printed over its own parent, so it now checks those too. It also stopped mistaking tall type for a collision.",
+    "verdict": null
+  },
+  {
+    "version": 2,
+    "title": "Round 2",
+    "changed": "A real tide is uneven, so ours is too. A painted depth board gives it a scale, you plan a swim by dragging the water, and an empty week shows when the sea is open.",
+    "learned": "get_component now lists every option, because examples alone left a stranger guessing.",
+    "verdict": "K is clearly better, by about a point and a half out of 10."
+  },
+  {
+    "version": 3,
+    "title": "Round 3",
+    "changed": "Every route is drawn to one scale, and its distance comes from the line. The chart marks the time you chose. The first visit is laid out to its real minutes, and the phone menu lost its stock icons.",
+    "learned": "The craft guide now says to check facts against each other, to use a number when a drawing gets too small to read, and to let content set the layout.",
+    "verdict": null
+  }
+]
