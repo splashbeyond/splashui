@@ -9,7 +9,7 @@ import styles from "./landing.module.css";
 
 const visit = [
   ["9:40", "Find the blue hut", "Near the end of the pier. Idris leads first swims and has a spare float for you."],
-  ["10:00", "Watch the ladder", "We show you how to get in, how to breathe through the first minute, and how to say you've had enough."],
+  ["10:00", "Watch the ladder", "We show you how to get in, how to breathe through the first minute, and how to say you’ve had enough."],
   ["10:10", "Get in", "To the hut and back, never out of reach of the rail. Most people last eight minutes."],
   ["10:20", "Get warm", "Dry, dressed, then tea. You keep cooling for ten minutes after you get out."],
 ] as const;
@@ -35,7 +35,7 @@ export function Landing() {
         <div className={styles.hero}>
           <header className={styles.top}>
             <Wordmark href="/" />
-            <Button asChild variant="quiet">
+            <Button asChild variant="quiet" className={styles.members}>
               <Link href="/today">Members</Link>
             </Button>
           </header>
@@ -54,7 +54,9 @@ export function Landing() {
                 <small>{unit}</small>
               </strong>
               <span>
-                at {clock(time)}, {canSwim(0, time) ? "deep enough to get in" : "too shallow for the ladder"}
+                at {clock(time)} today, Sunday 14 June
+                <br />
+                {canSwim(0, time) ? "Deep enough to get in" : "Too shallow for the ladder"}
               </span>
             </p>
             </Tide>
@@ -62,7 +64,7 @@ export function Landing() {
         </div>
 
         <section className={styles.visit}>
-          <h2>Your first Sunday takes forty minutes</h2>
+          <h2>Your first Sunday takes an hour</h2>
           <ol>
             {visit.map(([at, what, detail]) => (
               <li key={at}>
@@ -78,7 +80,7 @@ export function Landing() {
 
         <section className={styles.cold}>
           <div className={styles.coldText}>
-            <h2>Yes, it&apos;s cold</h2>
+            <h2>Yes, it’s cold</h2>
             <p>The water is warmest in September, two months behind the weather. Choose a month to see what to bring.</p>
           </div>
           <div className={styles.answer} aria-live="polite">
@@ -91,9 +93,9 @@ export function Landing() {
           <fieldset className={styles.months}>
             <legend>Month</legend>
             {months.map(([label, value], index) => (
-              <label key={label} style={{ ["--level" as string]: value / 16 }}>
+              <label key={label} style={{ ["--level" as string]: value / 17 }}>
                 <input type="radio" name="month" checked={index === month} onChange={() => setMonth(index)} />
-                <span className={styles.bar} />
+                <span className={styles.bar}>{value}°</span>
                 <span className={styles.month}>
                   {label.slice(0, 3)}
                   <span className={styles.rest}>{label.slice(3)}</span>

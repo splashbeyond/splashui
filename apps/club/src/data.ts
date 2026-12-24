@@ -12,7 +12,7 @@ export type Swim = {
   note: string;
 };
 export type Place = "North pier" | "Seal cove";
-export type Message = { id: string; from: string; subject: string; at: string; body: string[]; unread: boolean; likes: number };
+export type Message = { id: string; from: string; subject: string; at: string; body: string[]; unread: boolean; likes: number; answer?: "yes" | "no"; about?: { swim: string; show: "request" | "map" } };
 
 export const me = "Robin Ash";
 
@@ -28,8 +28,8 @@ export const firstSwims: Swim[] = [
 ];
 
 export const firstMessages: Message[] = [
-  { id: "kayak", from: "Maren Holt", subject: "Can you marshal at 19:00?", at: "6:12", unread: true, likes: 0, body: ["Callum has a cold, so we're one marshal short for the evening loop.", "You'd be in the kayak, not the water. Bring a hat. If you can't, tell me before noon and I'll ask Jo."] },
-  { id: "jellyfish", from: "Idris Vale", subject: "Jellyfish by the far buoy", at: "Yesterday", unread: true, likes: 6, body: ["Four or five moon jellyfish on the seaward side. They don't sting enough to matter, but they are a surprise at seven in the morning.", "I moved the turn ten metres closer in."] },
+  { id: "kayak", from: "Maren Holt", subject: "Can you marshal at 19:00?", at: "6:12", unread: true, likes: 0, about: { swim: "evening-loop", show: "request" }, body: ["Callum has a cold, so we’re one marshal short for the evening loop.", "You’d be in the kayak, not the water. Bring a hat. If you can’t, tell me before noon and I’ll ask Jo."] },
+  { id: "jellyfish", from: "Idris Vale", subject: "Jellyfish by the far buoy", at: "Yesterday", unread: true, likes: 6, about: { swim: "evening-loop", show: "map" }, body: ["Four or five moon jellyfish on the seaward side. They don’t sting enough to matter, but they are a surprise at seven in the morning.", "I moved the turn ten metres closer in."] },
   { id: "hut", from: "Bea Oakley", subject: "The hut has a new lock", at: "Friday", unread: false, likes: 11, body: ["The old one rusted shut. Ask any lead for the code before you come down."] },
   { id: "tea", from: "Tomasz Lind", subject: "Whose flask is this?", at: "Thursday", unread: false, likes: 4, body: ["Green, dented, still half full on Tuesday. It is on the shelf above the towels."] },
 ];
@@ -37,5 +37,5 @@ export const firstMessages: Message[] = [
 /** Average water temperature by month, in degrees. */
 export const months = [
   ["January", 7], ["February", 6], ["March", 7], ["April", 8], ["May", 10], ["June", 12],
-  ["July", 14], ["August", 15], ["September", 15], ["October", 13], ["November", 11], ["December", 9],
+  ["July", 14], ["August", 15], ["September", 16], ["October", 13], ["November", 11], ["December", 9],
 ] as const;

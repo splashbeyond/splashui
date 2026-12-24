@@ -28,7 +28,7 @@ const paints = {
 /** Breaks a headline into lines that fill the sheet, and picks the size that fits the longest. */
 function setHeadline(text: string) {
   const lines: string[] = [];
-  for (const word of (text.trim() || "Come in").split(/\s+/)) {
+  for (const word of (text.trim() || "Come in").replaceAll("'", "’").split(/\s+/)) {
     const last = lines.at(-1);
     if (last !== undefined && `${last} ${word}`.length <= 11) lines[lines.length - 1] = `${last} ${word}`;
     else lines.push(word);
@@ -97,7 +97,7 @@ export function Poster() {
   const sheet = useRef<SVGSVGElement>(null);
   const [past, setPast] = useState<Design[]>([]);
   const [future, setFuture] = useState<Design[]>([]);
-  const [design, setDesign] = useState<Design>({ swim: "evening-loop", headline: "The water is lovely (it isn't)", paint: "chalk", marks: true });
+  const [design, setDesign] = useState<Design>({ swim: "evening-loop", headline: "The water is lovely (it isn’t)", paint: "chalk", marks: true });
   const swim = swims.find((item) => item.id === design.swim) ?? swims[0]!;
 
   const change = (next: Partial<Design>) => {
@@ -133,7 +133,7 @@ export function Poster() {
     link.download = `${swim.id}-poster.svg`;
     link.click();
     URL.revokeObjectURL(link.href);
-    toast({ title: "Poster downloaded", description: "It's an SVG, so it stays sharp at any size." });
+    toast({ title: "Poster downloaded", description: "It’s an SVG, so it stays sharp at any size." });
   }
 
   return (

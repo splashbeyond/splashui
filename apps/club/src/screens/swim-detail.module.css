@@ -41,7 +41,7 @@
 .label {
   position: absolute;
   white-space: nowrap;
-  transform: translate(-50%, calc(-100% - 10px));
+  transform: translate(-50%, calc(-100% - 14px));
 }
 
 .label[data-at="below"] {
@@ -62,8 +62,11 @@
 
 .sounding {
   fill: var(--sea-quiet);
-  font-size: 13px;
-  opacity: 0.7;
+  font-size: 14px;
+  paint-order: stroke;
+  stroke: var(--sea);
+  stroke-width: 10px;
+  text-anchor: middle;
 }
 
 .north {
@@ -116,10 +119,6 @@
 }
 
 .buoy {
-  fill: var(--sea-line);
-}
-
-.buoy[data-turn] {
   fill: var(--buoy);
 }
 

@@ -186,7 +186,8 @@
   }
 
   .row {
-    grid-template-columns: 48px minmax(0, 1fr) 64px;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
     gap: 0 var(--splash-gap-grouped);
     align-items: start;
   }

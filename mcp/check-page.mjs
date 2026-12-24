@@ -82,7 +82,8 @@ function measure({ phone }) {
   probe.remove();
   const sizes = new Map();
   for (const element of texts) {
-    if (element.matches("input, textarea, select, sup, sub") || element.closest("[role=combobox]") || element.closest("[data-poster]")) continue;
+    // Text at zero size is hidden on purpose, such as a name beside a logo.
+    if (px(style.get(element).fontSize) === 0 || element.matches("input, textarea, select, sup, sub") || element.closest("[role=combobox]") || element.closest("[data-poster]")) continue;
     const size = Math.round(px(style.get(element).fontSize) * 10) / 10;
     sizes.set(size, [...(sizes.get(size) ?? []), element]);
   }
@@ -171,6 +172,7 @@ function measure({ phone }) {
     const capitals = style.get(element).textTransform === "uppercase" || (text.length > 3 && text === text.toUpperCase() && /[A-Z]{4}/.test(text));
     return capitals && text.length < 40 && next?.matches("h1, h2, h3");
   }), "Small capitals above a heading.", "Let the heading say it.");
+  reportAll("apostrophe", "warn", texts.filter((element) => px(style.get(element).fontSize) >= 24 && /\w'\w/.test(ownText(element))), "A straight apostrophe in large type.", "Use a curly one: ’.");
   const hype = /\b(supercharge|unlock|seamless(?:ly)?|effortless(?:ly)?|elevate|revolutioni[sz]e|game.?chang\w+|cutting.edge|next.level|unleash|empower|streamline|all.in.one|AI.powered)\b/i;
   reportAll("E6", "warn", texts.filter((element) => hype.test(ownText(element))), "A word any product could use.", "Say exactly what happens.");
   reportAll("E6", "warn", texts.filter((element) => element.matches("h1, h2, h3, button, a") && ownText(element).endsWith("!")), "An exclamation mark on a heading or button.", "Say it plainly.");

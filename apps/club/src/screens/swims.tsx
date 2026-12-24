@@ -156,10 +156,10 @@ function Row({ swim, loading = false }: { swim: Swim; loading?: boolean }) {
       </span>
       <span className={styles.mark}>{!loading && <TideMark day={swim.day} time={swim.time} />}</span>
       <span className={styles.depth}>
-        <Skeleton loading={loading}>{depth(depthAt(swim.day, swim.time)).join(" ")}</Skeleton>
+        <Skeleton loading={loading}>{depth(depthAt(swim.day, swim.time)).join(" ")} deep</Skeleton>
       </span>
       <span className={styles.left}>
-        <Skeleton loading={loading}>{swim.going.includes(me) ? "You're in" : left > 0 ? `${left} left` : "Full"}</Skeleton>
+        <Skeleton loading={loading}>{swim.going.includes(me) ? "You’re in" : left > 0 ? `${left} left` : "Full"}</Skeleton>
       </span>
     </>
   );
@@ -191,8 +191,8 @@ export function Swims() {
         <PlanSwim plan={plan} onPlanChange={setPlan} />
       </div>
       {failed ? (
-        <EmptyState title="The board didn't load" action={<Button onClick={() => setFailed(false)}>Try again</Button>}>
-          Check your signal. It's poor past the hut.
+        <EmptyState title="The board didn’t load" action={<Button onClick={() => setFailed(false)}>Try again</Button>}>
+          Check your signal. It’s poor past the hut.
         </EmptyState>
       ) : all.length === 0 ? (
         <OpenWater onPlan={(day) => setPlan({ open: true, day })} />

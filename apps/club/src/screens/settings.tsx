@@ -63,7 +63,7 @@ export function Settings() {
           <div className={styles.rows}>
             <div>
               <span>Theme</span>
-              <ThemeSwitch value={theme} onValueChange={setTheme} showLabels />
+              <ThemeSwitch size="md" value={theme} onValueChange={setTheme} showLabels />
             </div>
             <div>
               <span>Depth in</span>
@@ -77,8 +77,8 @@ export function Settings() {
         <section>
           <h2>Leave the club</h2>
           <div className={styles.leave}>
-            <p>You come off every swim you've joined, and your messages are deleted. You can come back, but they won't.</p>
-            <HoldToConfirm label="Hold to leave" confirmedLabel="You've left" onConfirm={() => setTimeout(() => go("/"), 900)} />
+            <p>You come off every swim you’ve joined, and your messages are deleted. You can come back, but they won’t.</p>
+            <HoldToConfirm label="Hold to leave" confirmedLabel="You’ve left" onConfirm={() => setTimeout(() => go("/"), 900)} />
           </div>
         </section>
       </div>

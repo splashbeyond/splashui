@@ -17,6 +17,10 @@
   padding: var(--splash-space-3) var(--splash-gutter);
 }
 
+.members {
+  margin-inline-end: calc(-1 * var(--splash-space-4));
+}
+
 .hero h1 {
   padding: var(--splash-space-6) var(--splash-gutter) 0;
   font-size: var(--splash-text-display);
@@ -31,7 +35,7 @@
 }
 
 .sea {
-  --tide-clear: calc(var(--splash-text-display) + 88px);
+  --tide-clear: calc(var(--splash-text-display) + 112px);
   min-height: 500px;
 }
 
@@ -88,7 +92,7 @@
   line-height: var(--splash-text-title-line);
 }
 
-/* Forty minutes, drawn to scale: each column is as wide as the time it takes. */
+/* An hour, drawn to scale: each column is as wide as the time it takes. */
 .visit ol {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 2fr;
@@ -108,6 +112,17 @@
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
+  width: 2px;
+  height: 16px;
+  background: var(--splash-foreground);
+  content: "";
+}
+
+/* Where the hour ends. */
+.visit li:last-child::after {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
   width: 2px;
   height: 16px;
   background: var(--splash-foreground);
@@ -199,8 +214,12 @@
   position: absolute;
   inset-block-end: 0;
   inset-inline: 0;
+  box-sizing: border-box;
   height: calc(var(--level) * 100%);
-  background: color-mix(in srgb, var(--sea) 78%, var(--splash-background));
+  padding: var(--splash-space-3) var(--splash-space-4);
+  color: var(--sea-ink);
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--sea) 82%, var(--splash-background));
 }
 
 .months label:has(:checked) .bar {
@@ -332,6 +351,16 @@
 
   .months {
     height: 200px;
+  }
+
+  .bar {
+    padding: var(--splash-space-2) 0;
+    font-size: var(--splash-text-sm);
+    text-align: center;
+  }
+
+  .visit li:last-child::after {
+    display: none;
   }
 
   .month {

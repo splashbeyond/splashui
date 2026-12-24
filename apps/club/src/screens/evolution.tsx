@@ -17,7 +17,7 @@ export function Evolution() {
       <Wordmark href="/" />
       <div className={styles.intro}>
         <h1>How this site got better</h1>
-        <p>Each round, someone who hadn&apos;t seen the code judged it from pictures. Then we fixed the worst of it, and taught the lesson to the MCP server.</p>
+        <p>Each round, someone who hadn’t seen the code judged it from pictures. Then we fixed the worst of it, and taught the lesson to the MCP server.</p>
       </div>
       {rounds.toReversed().map((round) => (
         <section key={round.version} className={styles.round} aria-labelledby={`v${round.version}`}>

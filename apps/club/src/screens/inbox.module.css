@@ -80,14 +80,48 @@
   line-height: var(--splash-text-xl-line);
 }
 
-.sender {
-  display: flex;
-  align-items: center;
-  gap: var(--splash-gap-related);
+.heading {
+  display: grid;
+  gap: var(--splash-gap-attached);
 }
 
-.sender > span:last-child {
+.open > figure,
+.request {
+  width: min(100%, 60ch);
+}
+
+.request {
   display: grid;
+  gap: var(--splash-gap-grouped);
+}
+
+.swim {
+  --mark-height: 96px;
+  display: grid;
+  gap: var(--splash-gap-related);
+  text-decoration: none;
+}
+
+.facts {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+}
+
+.facts strong {
+  font-weight: var(--splash-weight-medium);
+}
+
+.facts > span {
+  color: var(--splash-muted-foreground);
+}
+
+.answers,
+.answered {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--splash-space-3);
+  min-height: var(--splash-tap-area);
 }
 
 .quiet {
@@ -140,6 +174,7 @@
   }
 
   .back {
+    margin-inline-start: calc(-1 * var(--splash-space-4));
     display: inline-flex;
   }
 }

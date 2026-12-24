@@ -104,6 +104,7 @@
 }
 
 .side .account {
+  margin-inline-start: calc(-1 * var(--splash-space-1));
   margin-block-start: calc(-1 * var(--splash-space-4));
 }
 

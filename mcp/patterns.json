@@ -46,9 +46,9 @@
   "inbox": {
     "for": "Someone clearing what needs them.",
     "first": "What is unread.",
-    "regions": ["Messages", "The open message beside them on wide screens", "Reply at the end of the message"],
+    "regions": ["Messages", "The open message beside them on wide screens", "The thing the message is about, shown in place, with the direct answer beside it", "Reply at the end of the message"],
     "gaps": { "sender to subject": "attached", "messages": "a hairline instead of a gap", "message to reply": "separate" },
-    "primary": "Reply, once a message is open.",
+    "primary": "The direct answer if the message asks for one, such as I can do it. Otherwise Reply.",
     "states": ["All done", "Nothing selected", "A reply that failed to send keeps its text"],
     "components": ["swipe-actions", "reactions", "textarea", "action-button", "toast", "avatar", "empty-state"],
     "avoid": ["Opening messages in a dialog", "Asking before archiving instead of offering undo"],

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Archive, ArrowLeft, Heart, MailOpen, ThumbsUp } from "lucide-react";
 import { ActionButton } from "@/components/splashui/action-button/action-button";
-import { Avatar } from "@/components/splashui/avatar/avatar";
 import { Button } from "@/components/splashui/button/button";
 import { EmptyState } from "@/components/splashui/empty-state/empty-state";
 import { FormField } from "@/components/splashui/form-field/form-field";
@@ -11,10 +10,50 @@ import { Textarea } from "@/components/splashui/textarea/textarea";
 import { useToast } from "@/components/splashui/toast/toast";
 import shell from "../app.module.css";
 import type { Message } from "../data";
-import { pause, testState, useClub } from "../store";
+import { Link, pause, testState, useClub } from "../store";
+import { clock, depthAt } from "../tide";
+import { TideMark } from "../tide-view";
+import { Chart } from "./swim-detail";
 import styles from "./inbox.module.css";
 
-function Reply({ to }: { to: string }) {
+/** What a message is about, so nobody has to go and look it up before answering. */
+function About({ message }: { message: Message }) {
+  const { swims, depth, setMessages } = useClub();
+  const swim = swims.find((item) => item.id === message.about?.swim);
+  if (!swim) return null;
+  if (message.about!.show === "map") return <Chart swim={swim} />;
+  const answer = (value?: "yes" | "no") => setMessages((all) => all.map((other) => (other.id === message.id ? { ...other, answer: value } : other)));
+  return (
+    <div className={styles.request}>
+      <Link href={`/swims/${swim.id}`} className={styles.swim}>
+        <TideMark day={swim.day} time={swim.time} />
+        <span className={styles.facts}>
+          <strong>
+            {swim.name}, {clock(swim.time)}
+          </strong>
+          <span>
+            {swim.going.length} swimming, {depth(depthAt(swim.day, swim.time)).join(" ")} deep, {message.answer === "yes" ? "2 of 2 marshals" : "1 of 2 marshals"}
+          </span>
+        </span>
+      </Link>
+      {message.answer ? (
+        <p className={styles.answered}>
+          {message.answer === "yes" ? "You’re in the kayak at 19:00. Maren knows." : "You said you can’t. Maren will ask Jo."}
+          <Button variant="link" onClick={() => answer()}>
+            Change
+          </Button>
+        </p>
+      ) : (
+        <div className={styles.answers}>
+          <ActionButton variant="primary" label="I’ll take the kayak" pendingLabel="Telling Maren" successLabel="Done" onAction={() => pause().then(() => answer("yes"))} />
+          <Button onClick={() => answer("no")}>I can’t</Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Reply({ to, secondary }: { to: string; secondary: boolean }) {
   const toast = useToast();
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -43,7 +82,7 @@ function Reply({ to }: { to: string }) {
           }}
         />
       </FormField>
-      <ActionButton variant="primary" label="Send reply" pendingLabel="Sending" successLabel="Sent" errorLabel="Not sent" onAction={send} />
+      <ActionButton variant={secondary ? "secondary" : "primary"} label="Send reply" pendingLabel="Sending" successLabel="Sent" errorLabel="Not sent" onAction={send} />
     </div>
   );
 }
@@ -118,19 +157,18 @@ export function Inbox() {
             Archive
           </Button>
         </div>
-        <h2>{open.subject}</h2>
-        <div className={styles.sender}>
-          <Avatar name={open.from} decorative />
-          <span>
-            {open.from}
-            <span className={styles.quiet}>{open.at}</span>
-          </span>
+        <div className={styles.heading}>
+          <h2>{open.subject}</h2>
+          <p className={styles.quiet}>
+            {open.from}, {open.at === "Yesterday" ? "yesterday" : open.at}
+          </p>
         </div>
         <div className={styles.body}>
           {open.body.map((line) => (
             <p key={line}>{line}</p>
           ))}
         </div>
+        <About message={open} />
         <Reactions
           key={`r-${open.id}`}
           label={`Reactions to ${open.subject}`}
@@ -140,7 +178,7 @@ export function Inbox() {
           ]}
           defaultValue={open.likes ? [{ id: "like", count: open.likes, reacted: false }] : []}
         />
-        <Reply key={open.id} to={open.from} />
+        <Reply key={open.id} to={open.from} secondary={open.about?.show === "request" && !open.answer} />
       </article>
     </div>
   );

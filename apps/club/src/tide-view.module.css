@@ -224,7 +224,7 @@
   position: relative;
   display: block;
   width: 100%;
-  height: 40px;
+  height: var(--mark-height, 40px);
 }
 
 .mark i {

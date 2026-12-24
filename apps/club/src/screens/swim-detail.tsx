@@ -44,7 +44,7 @@ function routeFor(swim: Swim): { start: Mark; turn: Mark; end?: Mark; line: stri
     : { start: "ladder", turn: "far", line: "M478 306C580 214 850 236 894 304C908 366 620 380 478 318" };
 }
 
-function Chart({ swim }: { swim: Swim }) {
+export function Chart({ swim }: { swim: Swim }) {
   const route = routeFor(swim);
   const place = (mark: Mark) => ({ insetInlineStart: `${marks[mark].x / 10}%`, top: `${marks[mark].y / 4.6}%` });
   return (
@@ -53,8 +53,8 @@ function Chart({ swim }: { swim: Swim }) {
         {contours.map((line) => (
           <path key={line} className={styles.contour} d={line} />
         ))}
-        {/* Depths at low water, in metres. */}
-        {([[250, 90, 1], [300, 410, 2], [420, 200, 2], [560, 400, 3], [590, 80, 4], [740, 170, 5], [760, 420, 6], [930, 120, 8], [950, 400, 9]] as const).map(([x, y, metres]) => (
+        {/* Depth at low water, in metres, set into its own line. */}
+        {([[196, 176, 1], [300, 344, 2], [412, 356, 3], [540, 150, 5], [738, 304, 8]] as const).map(([x, y, metres]) => (
           <text key={x} className={styles.sounding} x={x} y={y}>
             {metres}
           </text>
@@ -63,14 +63,12 @@ function Chart({ swim }: { swim: Swim }) {
         <path className={styles.land} d={`${coast}H0V0Z`} />
         <path className={styles.posts} d="M160 300H440M160 324H440" />
         <path className={styles.pier} d="M150 304H470V320H150ZM446 292H474V332H446Z" />
-        <path className={styles.hut} d="M390 298H414V316H390Z" />
+        <path className={styles.hut} d="M391 303H413V321H391Z" />
         <path className={styles.route} d={route.line} />
-        {(["near", "far", "cove"] as const).map((mark) => (
-          <circle key={mark} className={styles.buoy} data-turn={mark === route.turn || undefined} cx={marks[mark].x} cy={marks[mark].y} r="9" />
-        ))}
+        {route.turn !== "hut" && <circle className={styles.buoy} cx={marks[route.turn].x} cy={marks[route.turn].y} r="9" />}
         <circle className={styles.start} cx={marks[route.start].x + 6} cy={marks[route.start].y} r="9" />
       </svg>
-      {[route.start, route.turn, route.end].filter((mark) => mark !== undefined).map((mark) => (
+      {[...new Set([route.start, route.turn, route.end ?? route.start, "hut" as const])].map((mark) => (
         <span key={mark} className={styles.label} data-at={marks[mark].at} style={place(mark)} aria-hidden="true">
           {marks[mark].label}
         </span>
@@ -88,7 +86,7 @@ export function SwimDetail({ id }: { id: string }) {
   if (!swim) {
     return (
       <div className={shell.page}>
-        <EmptyState title="This swim isn't on the board" action={<Button onClick={() => go("/swims")}>See this week&apos;s swims</Button>}>
+        <EmptyState title="This swim isn’t on the board" action={<Button onClick={() => go("/swims")}>See this week’s swims</Button>}>
           It may have been cancelled.
         </EmptyState>
       </div>
