@@ -128,3 +128,41 @@ Then write `docs/unslop/README.md`. Rank the changes by how much difference they
 - Work on a branch and open a pull request. Don't push to `main`.
 - If you can't use GitHub, return the finished Markdown files instead.
 - End with three things: the change you would make first, the one you are least sure about, and what you couldn't find.
+
+---
+
+## Agent handoff (December 24, 2026)
+
+### What this PR added
+
+- [`docs/unslop/mcp-structure-rules.md`](./docs/unslop/mcp-structure-rules.md): a draft **structure and organization** ruleset for a future SplashUI MCP — **41 rules** across five categories:
+  - **A** Page and screen structure (9)
+  - **B** Information organization and grouping (8)
+  - **C** Flows, navigation and overlays (8)
+  - **D** State architecture and layout stability (7)
+  - **E** Surface and chrome subtraction (9)
+- The same file also includes **F** MCP enforcement schema (resources, tools, prompts, finding format, pre-flight sequence), **G** mapping to the eight GROKBOT research topics, **H** where external sources disagree with SplashUI (SplashUI wins), and **I** verified source links.
+- [`docs/unslop/README.md`](./docs/unslop/README.md): index, proposed ranking for future per-topic notes, and how this folder ties back to this brief.
+
+This pass did **not** add the ten per-change notes (`docs/unslop/<short-name>.md`) with real before/after evidence. Those remain the next research deliverable per the template above.
+
+### Alignment with `docs/rules.md` and `AGENTS.md`
+
+- The ruleset treats [`docs/rules.md`](./docs/rules.md) as authoritative for principles, spacing relationships, tokens, weights, motion cap, and blur-test grouping.
+- It adds **screen-level** guidance (landmarks, overlays, empty/error architecture, chrome subtraction) that [`AGENTS.md`](./AGENTS.md) implies but does not spell out: cover loading, empty and error; remove what the job does not need; reuse components; never claim unchecked audits.
+- MCP checks reuse the existing `splashui-ignore <rule-id>: <reason>` exception pattern from `scripts/check-registry.mjs`.
+- Documented disagreements with third-party guidance (Hobday line-height gaps, Emil longer motion/springs, Damir weight 600) keep **SplashUI’s** choices: relationship gaps 4/8/16/32/64, motion ≤250ms, weights 400 and 500 only, no bounce. gokhan’s clarification that **row** borders are fine but **card** left stripes are slop is reflected in rule E1.
+
+### What the next agent should do
+
+1. **Evidence notes:** For the ranked backlog in [`docs/unslop/README.md`](./docs/unslop/README.md), write up to ten `docs/unslop/<short-name>.md` files using the template in this brief — each with working before/after links, not guidance-only sources.
+2. **Type research:** Topic 3 (type) is barely covered beyond token scale (rule E7). Research hierarchy through size, weight and measure with the same evidence bar.
+3. **Screenshots and examples:** Gather live before/after redesign screenshots or archive pairs where links alone are not enough for maintainers to judge.
+4. **MCP server:** Implement section F (resources, `audit_*` tools, rendered/flow checks against a running app) in a separate effort; nothing in this PR registers MCP tools yet.
+5. **Optional:** Promote individual rules into `docs/rules.md` or component contracts only after maintainers accept them and, where needed, checker support exists.
+
+### Handoff answers (this run)
+
+- **Make first:** Choose every gap by relationship (A7, B8) — highest leverage for hierarchy without new chrome; already a repo rule; good first `docs/unslop/choose-gap-by-relationship.md` note plus playground/docs example.
+- **Least sure:** Rules that need human/agent judgement at scale (A6 equal card grids, A8 centred text, C7 conventions vs novelty, E6 copy “fits another product”) — automate as `review`, not `error`, until we have measured false-positive rates.
+- **Couldn't find:** Real before-and-after redesign write-ups for most structure tells (this ruleset is designer guidance plus research, per its honesty note); uxdesign.cc de-slop article (403); primary Derek Briggs or Paco Coursey structure sources; watched playback of gokhan’s video (points taken from post and replies only).
