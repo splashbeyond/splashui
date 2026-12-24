@@ -11,7 +11,7 @@ import styles from "./landing.module.css";
 const visit = [
   ["9:40", "Find the blue hut", "Near the end of the pier. Idris leads the swim and has a spare float for you."],
   ["10:00", "Watch the ladder", "We show you how to get in, how to breathe through the first minute, and how to say you’ve had enough."],
-  ["10:10", "Get in", "To the hut and back, never out of reach of the rail. Most people last eight minutes."],
+  ["10:10", "Get in", "To the hut and back, always beside the pier. Most people last eight minutes."],
   ["10:20", "Get warm", "Dry, dressed, then tea. You keep cooling for ten minutes after you get out."],
 ] as const;
 

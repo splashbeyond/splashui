@@ -98,7 +98,7 @@ export function Tide({ day = 0, from = 5, to = 23, swims = [], time, onTimeChang
         >
           <span>
             <strong>{clock(swim.time)}</strong>
-            <span className={styles.swimName}>{swim.going.includes(me) ? "You’re in" : swim.name}</span>
+            <span className={styles.swimName}>{swim.name}</span>
           </span>
         </Link>
       ))}

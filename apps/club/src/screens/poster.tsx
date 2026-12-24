@@ -77,7 +77,7 @@ function Sheet({ design, swim, ref }: { design: Design; swim: Swim; ref: React.R
         </text>
         <g fontSize="22" textAnchor="end">
           <text x="566" y="744">
-            {weekday(swim.day)}
+            {weekday(swim.day)} {14 + swim.day} June
           </text>
           <text x="566" y="772">
             {swim.place}

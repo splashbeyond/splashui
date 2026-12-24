@@ -64,8 +64,6 @@ export function Chart({ swim, close = false }: { swim: Swim; close?: boolean }) 
           </text>
         ))}
         <path className={styles.north} d="M960 28V70M950 42L960 26L970 42" />
-        {/* Rocks off the point, dry at low water. */}
-        <path className={styles.land} d="M112 66L126 58L138 66L132 78L116 80ZM146 84L154 80L160 88L150 94ZM196 262L208 258L214 268L204 276Z" />
         <path className={styles.land} d={`${coast}H0V0Z`} />
         <path className={styles.posts} d={close ? "M160 300H380M424 300H440M160 324H440" : "M160 300H440M160 324H440"} />
         <path className={styles.pier} d="M150 304H470V320H150ZM446 292H474V332H446Z" />
