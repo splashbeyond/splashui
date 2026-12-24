@@ -21,22 +21,64 @@
 }
 
 .chart {
+  position: relative;
   margin: 0;
   overflow: hidden;
   border-radius: var(--splash-radius-lg);
   corner-shape: var(--splash-corner);
   background: var(--sea);
+  color: var(--sea-ink);
+  font-size: var(--splash-text-sm);
+  line-height: var(--splash-text-sm-line);
+  direction: ltr;
 }
 
 .chart svg {
   display: block;
   width: 100%;
-  min-height: 240px;
 }
 
-.chart text {
-  fill: var(--sea-ink);
-  font-size: 15px;
+.label {
+  position: absolute;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 10px));
+}
+
+.label[data-at="below"] {
+  transform: translate(12px, 16px);
+}
+
+/* Outside the bend of the route. */
+.label[data-at="right"] {
+  margin-inline-start: 3%;
+  transform: translateY(-50%);
+}
+
+/* Inside the loop, where there is room. */
+.label[data-at="left"] {
+  margin-inline-start: -2%;
+  transform: translate(-100%, -50%);
+}
+
+.sounding {
+  fill: var(--sea-quiet);
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.north {
+  fill: none;
+  stroke: var(--sea-quiet);
+  stroke-width: 2;
+}
+
+/* As wide as 200 metres on the map. */
+.scale {
+  position: absolute;
+  inset-block-end: var(--splash-space-4);
+  inset-inline-end: var(--splash-space-4);
+  width: 17%;
+  border-block-end: 2px solid var(--sea-ink);
 }
 
 .contour {
@@ -62,9 +104,14 @@
   stroke-dasharray: 2 8;
   stroke-linecap: round;
   stroke-width: 3;
+  vector-effect: non-scaling-stroke;
 }
 
 .buoy {
+  fill: var(--sea-line);
+}
+
+.buoy[data-turn] {
   fill: #f4c430;
 }
 
@@ -131,5 +178,18 @@
   .columns {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--splash-gap-separate);
+  }
+
+  .plan {
+    gap: var(--splash-gap-grouped);
+  }
+
+  .buoy,
+  .start {
+    r: 15px;
+  }
+
+  .sounding {
+    display: none;
   }
 }

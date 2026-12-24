@@ -63,9 +63,9 @@ it("finds the usual slop on a page, and returns pictures", async () => {
     .stripe{border-left:4px solid #2563eb} .eyebrow{text-transform:uppercase}
     h1{font-weight:800} </style><main><p class="eyebrow">Features</p><h1>Supercharge your workflow</h1>
     <button data-variant="primary">Go</button><button data-variant="primary">Start</button>
-    <div class="card stripe"><div class="card">Nested</div></div><p style="width:600px">wide</p></main>`;
+    <div class="card stripe"><div class="card">Nested</div></div><p style="width:600px">wide</p><p style="position:relative">Below<span style="position:absolute;left:0;top:0">Above</span></p></main>`;
   const { text, content } = await call("check_screen", { url: url() });
-  for (const rule of ["A1", "A3", "A4", "D7", "E1", "E5", "E6"]) expect(text).toMatch(new RegExp(`\\*\\* ${rule}:`));
+  for (const rule of ["A1", "A3", "A4", "D7", "E1", "E5", "E6", "overlap"]) expect(text).toMatch(new RegExp(`\\*\\* ${rule}:`));
   expect(content.filter(({ type }) => type === "image")).toHaveLength(2);
 }, 30_000);
 

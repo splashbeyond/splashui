@@ -23,12 +23,47 @@
 }
 
 /* Sits in the gap where the tide is out. */
-.rung span {
+.rung > span {
   position: absolute;
   inset-block-end: var(--splash-space-1);
   inset-inline-start: 50%;
   white-space: nowrap;
   transform: translateX(-50%);
+}
+
+.tide[data-compact] {
+  height: 176px;
+  min-height: 0;
+}
+
+.tide[data-compact] .rung > span {
+  display: none;
+}
+
+/* A tide board: white paint, black blocks, a number at each metre. */
+.board {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 32px;
+  background:
+    repeating-linear-gradient(to top, transparent 0 2%, #10211e 2% 4%) 0 0 / 8px 100% no-repeat,
+    #f4f7f5;
+  color: #10211e;
+  pointer-events: none;
+}
+
+.board span {
+  position: absolute;
+  inset-inline-end: 0;
+  width: 20px;
+  border-block-end: 2px solid #10211e;
+  font-size: var(--splash-text-lg);
+  font-stretch: 68%;
+  font-weight: var(--splash-weight-medium);
+  line-height: 1;
+  text-align: center;
+  transform: translateY(-100%);
 }
 
 .hours span {
@@ -54,11 +89,16 @@
 
 .line {
   position: absolute;
-  inset-block-end: 0;
+  inset-block-end: var(--splash-space-12);
   width: 2px;
   margin-inline-start: -1px;
   background: var(--sea-ink);
   pointer-events: none;
+}
+
+/* Stops above the depth, which is written in the bottom corner. */
+.line[data-clear] {
+  inset-block-end: var(--tide-clear, 128px);
 }
 
 .scrub:focus-visible + .line {
@@ -84,17 +124,24 @@
   content: "";
 }
 
-.float span {
+.float > span {
   position: absolute;
-  inset-block-end: calc(100% + var(--splash-space-2));
-  inset-inline-start: 50%;
+  inset-block-end: calc(100% + var(--splash-space-1));
   display: grid;
   color: var(--splash-foreground);
   font-size: var(--splash-text-sm);
   line-height: var(--splash-text-sm-line);
-  text-align: center;
   white-space: nowrap;
-  transform: translateX(-50%);
+}
+
+/* The label leans away from the water, whichever way the slope goes. */
+.float[data-side="start"] > span {
+  inset-inline-end: 0;
+  text-align: end;
+}
+
+.float[data-side="end"] > span {
+  inset-inline-start: 0;
 }
 
 .float strong {
@@ -104,17 +151,44 @@
 }
 
 @media (hover: hover) {
-  .float:hover span {
+  .float:hover > span {
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+}
+
+/* The gap at low tide is too narrow for words here, so they go in the water. */
+@media (max-width: 860px) {
+  .rung > span {
+    inset-inline: auto var(--splash-space-12);
+    inset-block: var(--splash-space-1) auto;
+    color: var(--sea-quiet);
+    transform: none;
+  }
+
+  /* The slopes are too steep here for names. The list below has them. */
+  .swimName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .hours span:last-child {
+    display: none;
+  }
+
+  .rung .long {
+    display: none;
   }
 }
 
 .mark {
   position: relative;
   display: block;
-  width: 96px;
-  height: 32px;
+  width: 100%;
+  height: 40px;
 }
 
 .mark svg {

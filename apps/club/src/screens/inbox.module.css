@@ -121,6 +121,10 @@
     min-height: 0;
   }
 
+  .list li[data-current] strong {
+    text-decoration: none;
+  }
+
   .open,
   .inbox[data-open] .list {
     display: none;

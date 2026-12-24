@@ -23,7 +23,7 @@ export function Settings() {
   const error = draft.trim() ? null : "Leads need a name to call out at the ladder.";
 
   return (
-    <div className={shell.page}>
+    <div className={`${shell.page} ${styles.page}`}>
       <div className={styles.intro}>
         <h1 className={shell.title}>Settings</h1>
         <p>Changes save as you make them.</p>

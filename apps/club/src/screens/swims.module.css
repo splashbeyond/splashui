@@ -28,7 +28,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) 96px 72px;
+  grid-template-columns: 56px minmax(0, 1fr) minmax(120px, 240px) 72px;
   gap: var(--splash-gap-grouped);
   align-items: center;
   padding-block: var(--splash-space-3);
@@ -72,23 +72,72 @@
   gap: var(--splash-gap-grouped);
 }
 
-.when {
+.start {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--splash-gap-related);
 }
 
-.advice {
+.startTime {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.startTime > :first-child {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: var(--splash-gap-grouped);
-  align-items: center;
-  min-height: 48px;
+}
+
+.label,
+.openWater strong {
+  font-weight: var(--splash-weight-medium);
+}
+
+.startTime strong {
+  font-size: var(--splash-text-xl);
+  font-stretch: 75%;
+  font-weight: var(--splash-weight-medium);
+  line-height: var(--splash-text-xl-line);
+}
+
+/* Runs to both edges of the drawer, like the sea does everywhere else. */
+.pick {
+  margin-inline: calc(-1 * var(--splash-space-6));
+}
+
+.advice {
+  min-height: calc(2 * var(--splash-text-sm-line));
   color: var(--splash-muted-foreground);
+  font-size: var(--splash-text-sm);
+  line-height: var(--splash-text-sm-line);
 }
 
 .advice[data-dry] {
   color: var(--splash-danger);
+}
+
+.muted {
+  color: var(--splash-muted-foreground);
+}
+
+.openWater {
+  display: grid;
+  gap: var(--splash-gap-separate);
+}
+
+.openWater > :first-child {
+  min-height: 0;
+}
+
+.openWater li {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr) 248px auto;
+  gap: var(--splash-gap-grouped);
+  align-items: center;
+  padding-block: var(--splash-space-3);
+  border-block-start: 1px solid var(--splash-border);
+  font-variant-numeric: tabular-nums;
 }
 
 .setting {
@@ -105,10 +154,35 @@
   }
 
   .row {
-    grid-template-columns: 48px minmax(0, 1fr) auto;
+    grid-template-columns: 48px minmax(0, 1fr) 64px;
+    gap: var(--splash-gap-attached) var(--splash-gap-grouped);
   }
 
-  .mark {
-    display: none;
+  .name {
+    grid-row: span 2;
+  }
+
+  .name strong {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .left {
+    grid-column: 3;
+  }
+
+  .openWater li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .openWater .wide {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .openWater li > .muted {
+    grid-row: 2;
   }
 }

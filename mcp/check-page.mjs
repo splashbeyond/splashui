@@ -63,7 +63,9 @@ function measure({ phone }) {
   const headings = seen.filter((element) => element.matches("h1"));
   if (headings.length !== 1) report("A1", "error", headings[1] ?? null, `${headings.length} main headings.`, "Give the screen one h1 that names its job.");
   const primaries = inMain.filter((element) => element.matches('[data-variant="primary"], .btn-primary') && !element.closest('[role="dialog"]'));
-  if (primaries.length > 1) report("A1", "error", primaries[1], `${primaries.length} primary buttons in one view.`, "Keep the main one and make the others secondary.");
+  // The two halves of a split button are one action.
+  const groups = new Set(primaries.map((element) => element.closest('[role="group"]') ?? element));
+  if (groups.size > 1) report("A1", "error", [...groups][1], `${groups.size} primary buttons in one view.`, "Keep the main one and make the others secondary.");
 
   // A3 and E7 Type
   reportAll("A3", "error", texts.filter((element) => px(style.get(element).fontWeight) > 500), "Text heavier than 500.", "Rank it with size and space.");
@@ -80,7 +82,7 @@ function measure({ phone }) {
   probe.remove();
   const sizes = new Map();
   for (const element of texts) {
-    if (element.matches("input, textarea, select, sup, sub") || element.closest("[data-poster]")) continue;
+    if (element.matches("input, textarea, select, sup, sub") || element.closest("[role=combobox]") || element.closest("[data-poster]")) continue;
     const size = Math.round(px(style.get(element).fontSize) * 10) / 10;
     sizes.set(size, [...(sizes.get(size) ?? []), element]);
   }
@@ -174,6 +176,41 @@ function measure({ phone }) {
   reportAll("E6", "warn", texts.filter((element) => element.matches("h1, h2, h3, button, a") && ownText(element).endsWith("!")), "An exclamation mark on a heading or button.", "Say it plainly.");
   reportAll("E8", "error", texts.filter((element) => /lorem ipsum|\[(?:name|x|placeholder|your [^\]]+)\]/i.test(ownText(element))), "Filler text.", "Write the real words.");
   reportAll("hidden-content", "warn", inMain.filter((element) => Number(style.get(element).opacity) < 0.05 && ownText(element).length > 3 && !element.closest("[aria-hidden]")), "Text that can't be seen until something animates it in.", "Show it from the start.");
+
+  // Legibility. Compares the lines of text themselves, not the boxes around them.
+  const lineBoxes = texts.flatMap((element) => {
+    const range = document.createRange();
+    return [...element.childNodes].filter((node) => node.nodeType === 3 && node.textContent.trim()).flatMap((node) => {
+      range.selectNodeContents(node);
+      // A line's box is taller than its letters, most of all in large tight type.
+      return [...range.getClientRects()].filter((box) => box.width > 4 && box.height > 4).map(({ left, right, top, height }) => ({ element, box: { left, right, width: right - left, top: top + height * 0.2, bottom: top + height * 0.82, height: height * 0.62 } }));
+    });
+  });
+  const crossing = (a, b) => {
+    const across = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    const down = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    return across > 3 && down > Math.min(a.height, b.height) * 0.35;
+  };
+  const layer = (element) => element.closest('[role="dialog"], [role="menu"], header, nav, [data-radix-popper-content-wrapper]');
+  const collisions = new Set();
+  for (let i = 0; i < lineBoxes.length; i += 1) {
+    for (let j = i + 1; j < lineBoxes.length; j += 1) {
+      const [a, b] = [lineBoxes[i], lineBoxes[j]];
+      if (a.element === b.element || layer(a.element) !== layer(b.element) || !crossing(a.box, b.box)) continue;
+      collisions.add(b.element);
+    }
+  }
+  reportAll("overlap", "error", [...collisions], "Text on top of other text.", "Give each its own space at this width.");
+  const drawing = (under) => {
+    const svg = under.closest("svg");
+    return svg && svg.clientWidth > 48 && under.matches("path, rect, circle, ellipse, polygon");
+  };
+  const inkOver = lineBoxes.filter(({ element, box }) => {
+    if (element.closest("svg") || box.bottom < 0 || box.top > innerHeight) return false;
+    const points = [0.03, 0.2, 0.4, 0.6, 0.8, 0.97].map((part) => document.elementsFromPoint(box.left + box.width * part, box.top + box.height / 2).find(drawing));
+    return points.some(Boolean) && !points.every(Boolean);
+  }).map(({ element }) => element);
+  reportAll("edge", "review", inkOver, "Text that runs across the edge of a drawing.", "Move it fully onto one side, so it reads the same all the way along.");
 
   // Size and reach
   // A phone zooms out to fit a page that is too wide, so innerWidth would hide the problem.

@@ -44,7 +44,7 @@ export function Today() {
   const next = today.find((swim) => swim.time > NOW);
   const until = openWindows(0).find(([from, to]) => from <= NOW && to > NOW)?.[1];
   const [amount, unit] = depth(depthAt(0, time));
-  const ask = messages.find((message) => message.id === "kayak" && message.unread);
+  const ask = messages.find((message) => message.id === "kayak" && message.unread && today.some((swim) => swim.id === "evening-loop"));
 
   return (
     <>
@@ -69,7 +69,7 @@ export function Today() {
       <div className={`${shell.page} ${styles.below}`}>
         <section className={styles.group}>
           <h2>Later today</h2>
-          {today.length === 0 && <p className={styles.quiet}>Nothing planned. The ladder is usable until {until ? clock(until) : "the tide turns"} if you have a friend to go with.</p>}
+          {today.length === 0 && <p className={styles.quiet}>Nobody has planned a swim today.</p>}
           <ul>
             {today.filter((swim) => swim !== next).map((swim) => (
               <li key={swim.id}>
@@ -89,9 +89,14 @@ export function Today() {
           <section className={styles.group}>
             <h2>Needs an answer</h2>
             <div className={styles.ask}>
-              <p>
-                {ask.from} is a marshal short for the evening loop. {ask.body[1]}
-              </p>
+              <blockquote>
+                {ask.body.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+                <footer className={styles.quiet}>
+                  {ask.from}, {ask.at}
+                </footer>
+              </blockquote>
               <Button asChild>
                 <Link href="/inbox">Reply to Maren</Link>
               </Button>

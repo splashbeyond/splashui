@@ -87,6 +87,12 @@
   }
 }
 
+.ask blockquote {
+  display: grid;
+  gap: var(--splash-gap-related);
+  margin: 0;
+}
+
 .ask {
   display: grid;
   justify-items: start;

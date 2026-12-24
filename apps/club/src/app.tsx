@@ -12,6 +12,7 @@ import { Settings } from "./screens/settings";
 import { SwimDetail } from "./screens/swim-detail";
 import { Swims } from "./screens/swims";
 import { Today } from "./screens/today";
+import { NOW, depthAt } from "./tide";
 import { Link, go, usePath, useClub } from "./store";
 
 const pages = [
@@ -24,6 +25,11 @@ const pages = [
 export function Wordmark({ href }: { href: string }) {
   return (
     <Link href={href} className={styles.wordmark}>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" className={styles.markAir} />
+        <path className={styles.markSea} d="M1 17c5 0 6-5 11-5s6 6 11 6 5-2 8-2a15 15 0 0 1-30 1z" />
+        <circle cx="21" cy="12.5" r="3.5" className={styles.markFloat} />
+      </svg>
       North Pier Swimmers
     </Link>
   );
@@ -45,7 +51,8 @@ function Account() {
 
 export function App() {
   const path = usePath();
-  const { messages } = useClub();
+  const { messages, depth } = useClub();
+  const now = depthAt(0, NOW);
   const unread = messages.filter((message) => message.unread).length;
   const title = path === "/" ? "" : (pages.find(([href]) => path.startsWith(href))?.[1] ?? "Settings");
 
@@ -82,6 +89,9 @@ export function App() {
             </Link>
           ))}
         </nav>
+        <p className={styles.now}>
+          {depth(now).join(" ")} at the ladder, {depthAt(0, NOW + 0.1) > now ? "rising" : "falling"}
+        </p>
         <div className={styles.account}>
           <Account />
         </div>

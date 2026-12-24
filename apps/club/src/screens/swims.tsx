@@ -15,25 +15,26 @@ import { Toggle } from "@/components/splashui/toggle/toggle";
 import shell from "../app.module.css";
 import { me, type Place, type Swim } from "../data";
 import { Link, pause, testState, useClub } from "../store";
-import { canSwim, clock, dayName, openWindows, parseClock } from "../tide";
-import { TideMark } from "../tide-view";
+import { canSwim, clock, dayName, depthAt, openWindows } from "../tide";
+import { Tide, TideMark } from "../tide-view";
 import styles from "./swims.module.css";
 
-const between = (day: number) => openWindows(day).map(([from, to]) => `${clock(Math.max(from, 5))} and ${to >= 24 ? "midnight" : clock(to)}`).join(", or ");
+const hours = (day: number) => openWindows(day).map(([from, to]) => `${clock(from)} to ${clock(to)}`).join(", and ");
 
-function PlanSwim() {
-  const { addSwim, removeSwim } = useClub();
+type Plan = { open: boolean; day: number };
+
+function PlanSwim({ plan, onPlanChange }: { plan: Plan; onPlanChange: (plan: Plan) => void }) {
+  const { addSwim, removeSwim, depth } = useClub();
   const toast = useToast();
-  const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
-  const [day, setDay] = useState("1");
-  const [time, setTime] = useState("08:30");
+  const [time, setTime] = useState(10);
   const [place, setPlace] = useState<Place>("North pier");
   const [beginners, setBeginners] = useState(false);
   const [note, setNote] = useState("");
   const [tried, setTried] = useState(false);
 
-  const dry = !canSwim(Number(day), parseClock(time));
+  const { day } = plan;
+  const dry = !canSwim(day, time);
   const nameError = tried && !name.trim() ? "Give it a name people will recognise." : null;
 
   async function publish() {
@@ -41,8 +42,8 @@ function PlanSwim() {
     if (!name.trim() || dry) throw new Error("Not ready");
     await pause();
     const id = `${name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now()}`;
-    addSwim({ id, name: name.trim(), day: Number(day), time: parseClock(time), place, metres: 1000, beginners, lead: me, going: [me], places: 12, note });
-    setOpen(false);
+    addSwim({ id, name: name.trim(), day, time, place, metres: beginners ? 400 : 1000, beginners, lead: me, going: [me], places: 12, note });
+    onPlanChange({ ...plan, open: false });
     setName("");
     setNote("");
     setTried(false);
@@ -50,7 +51,7 @@ function PlanSwim() {
   }
 
   return (
-    <Drawer open={open} onOpenChange={setOpen}>
+    <Drawer open={plan.open} onOpenChange={(open) => onPlanChange({ ...plan, open })}>
       <DrawerTrigger>
         <Button variant="primary" startIcon={<Plus />}>
           Plan a swim
@@ -63,7 +64,7 @@ function PlanSwim() {
             <DrawerClose>
               <Button variant="quiet">Cancel</Button>
             </DrawerClose>
-            <ActionButton variant="primary" label="Put it on the board" pendingLabel="Adding" successLabel="Added" errorLabel="Check the fields" onAction={publish} />
+            <ActionButton variant="primary" label="Plan swim" pendingLabel="Adding" successLabel="Added" errorLabel="Not added yet" onAction={publish} />
           </>
         }
       >
@@ -71,17 +72,21 @@ function PlanSwim() {
           <FormField label="Name" error={nameError}>
             <Input value={name} onChange={(event) => setName(event.target.value)} placeholder="Slack water social" />
           </FormField>
-          <div className={styles.when}>
-            <FormField label="Day">
-              <Select options={[0, 1, 2, 3, 4, 5, 6].map((value) => ({ value: String(value), label: dayName(value) }))} value={day} onValueChange={setDay} />
-            </FormField>
-            <FormField label="Start">
-              <Input type="time" value={time} onChange={(event) => setTime(event.target.value)} aria-invalid={dry || undefined} aria-describedby="tide-advice" />
-            </FormField>
-          </div>
-          <div className={styles.advice} id="tide-advice" data-dry={dry || undefined} aria-live="polite">
-            <TideMark day={Number(day)} time={Math.min(Math.max(parseClock(time), 5), 23)} />
-            <p>{dry ? `The ladder won't reach the water. Choose a time between ${between(Number(day))}.` : "Deep enough to use the ladder."}</p>
+          <FormField label="Day">
+            <Select options={[0, 1, 2, 3, 4, 5, 6].map((value) => ({ value: String(value), label: dayName(value) }))} value={String(day)} onValueChange={(value) => onPlanChange({ ...plan, day: Number(value) })} />
+          </FormField>
+          <div className={styles.start}>
+            <div className={styles.startTime}>
+              <span>
+                <span className={styles.label}>Start</span>
+                <strong>{clock(time)}</strong>
+              </span>
+              <span className={styles.muted}>{depth(depthAt(day, time)).join(" ")} at the ladder</span>
+            </div>
+            <Tide compact label="Start time" day={day} time={time} onTimeChange={setTime} className={styles.pick} />
+            <p className={styles.advice} data-dry={dry || undefined} aria-live="polite">
+              {dry ? `Too shallow for the ladder. Open ${hours(day)}.` : `Drag the water to choose. Open ${hours(day)}.`}
+            </p>
           </div>
           <FormField label="Meet at">
             <Select options={[{ value: "North pier", label: "North pier" }, { value: "Seal cove", label: "Seal cove" }]} value={place} onValueChange={(value) => setPlace(value as Place)} />
@@ -96,6 +101,29 @@ function PlanSwim() {
         </div>
       </DrawerContent>
     </Drawer>
+  );
+}
+
+/** An empty week still has a tide, so it shows when there is water to swim in. */
+function OpenWater({ onPlan }: { onPlan: (day: number) => void }) {
+  return (
+    <div className={styles.openWater}>
+      <EmptyState title="Nothing on the board this week">These are the hours the ladder reaches the water. Take one, and everyone in the club can join.</EmptyState>
+      <ul>
+        {[0, 1, 2, 3, 4, 5, 6].map((day) => (
+          <li key={day}>
+            <strong>{dayName(day)}</strong>
+            <span className={styles.wide}>
+              <TideMark day={day} />
+            </span>
+            <span className={styles.muted}>{hours(day)}</span>
+            <Button size="sm" aria-label={`Plan a swim, ${dayName(day)}`} onClick={() => onPlan(day)}>
+              Plan
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -128,6 +156,7 @@ function Row({ swim, loading = false }: { swim: Swim; loading?: boolean }) {
 export function Swims() {
   const club = useClub();
   const state = testState();
+  const [plan, setPlan] = useState<Plan>({ open: false, day: 1 });
   const [query, setQuery] = useState("");
   const [beginners, setBeginners] = useState(false);
   const [failed, setFailed] = useState(state === "failed");
@@ -146,14 +175,14 @@ export function Swims() {
     <div className={shell.page}>
       <div className={shell.head}>
         <h1 className={shell.title}>Swims this week</h1>
-        <PlanSwim />
+        <PlanSwim plan={plan} onPlanChange={setPlan} />
       </div>
       {failed ? (
         <EmptyState title="The board didn't load" action={<Button onClick={() => setFailed(false)}>Try again</Button>}>
           Check your signal. It's poor past the hut.
         </EmptyState>
       ) : all.length === 0 ? (
-        <EmptyState title="Nothing on the board this week">Plan a swim and everyone in the club can join it.</EmptyState>
+        <OpenWater onPlan={(day) => setPlan({ open: true, day })} />
       ) : (
         <div className={styles.board} aria-busy={state === "loading"}>
           <div className={styles.controls}>

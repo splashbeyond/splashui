@@ -17,6 +17,10 @@
   --splash-accent-soft: #fbe6dc;
   --splash-focus: #b93a08;
 
+  /* The opening line runs the full width of the pier. */
+  --splash-text-display: clamp(3.5rem, 10vw, 12rem);
+  --splash-text-display-line: 0.92;
+
   /* The sea is a place, not an accent. It never marks something to press. */
   --sea: #104a44;
   --sea-ink: #eef7f4;

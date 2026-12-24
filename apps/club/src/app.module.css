@@ -1,14 +1,42 @@
 .wordmark {
+  display: flex;
+  align-items: center;
+  gap: var(--splash-gap-related);
+  min-height: 40px;
   font-size: var(--splash-text-lg);
   font-stretch: 75%;
   font-weight: var(--splash-weight-medium);
   line-height: var(--splash-text-lg-line);
   text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark svg {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.side .markAir {
+  stroke: var(--sea-quiet);
+}
+
+.markAir {
+  fill: var(--sea-ink);
+  stroke: var(--sea);
+}
+
+.markSea {
+  fill: var(--sea);
+}
+
+.markFloat {
+  fill: var(--float);
 }
 
 .shell {
   display: grid;
-  grid-template-columns: 216px minmax(0, 1fr);
+  grid-template-columns: 236px minmax(0, 1fr);
   min-height: 100dvh;
 }
 
@@ -20,7 +48,10 @@
   gap: var(--splash-gap-separate);
   box-sizing: border-box;
   height: 100dvh;
-  padding: var(--splash-space-6) var(--splash-space-4) var(--splash-space-4) var(--splash-space-6);
+  background: var(--sea);
+  color: var(--sea-ink);
+  --splash-focus: var(--float);
+  padding: var(--splash-space-4) var(--splash-space-4) var(--splash-space-4) var(--splash-space-6);
 }
 
 .nav {
@@ -37,25 +68,31 @@
   padding-inline: var(--splash-space-3);
   border-radius: var(--splash-radius-md);
   corner-shape: var(--splash-corner);
-  color: var(--splash-muted-foreground);
+  color: var(--sea-quiet);
   text-decoration: none;
 }
 
 .nav a[aria-current] {
-  background: var(--splash-surface);
-  color: var(--splash-foreground);
+  background: color-mix(in srgb, var(--sea-ink) 12%, transparent);
+  color: var(--sea-ink);
   font-weight: var(--splash-weight-medium);
 }
 
 @media (hover: hover) {
   .nav a:hover {
-    color: var(--splash-foreground);
+    color: var(--sea-ink);
   }
 }
 
+/* Words are enough where there is room for them. */
 .nav svg {
-  width: 18px;
-  height: 18px;
+  display: none;
+}
+
+.now {
+  margin-block-start: auto;
+  color: var(--sea-quiet);
+  font-variant-numeric: tabular-nums;
 }
 
 .count {
@@ -71,8 +108,8 @@
   clip-path: inset(50%);
 }
 
-.account {
-  margin-block-start: auto;
+.side .account {
+  margin-block-start: calc(-1 * var(--splash-space-4));
 }
 
 .main {
@@ -85,7 +122,7 @@
   align-content: start;
   gap: var(--splash-gap-separate);
   box-sizing: border-box;
-  max-width: 1040px;
+  max-width: 1240px;
   padding: var(--splash-space-6) var(--splash-gutter) var(--splash-space-16);
 }
 
@@ -116,9 +153,15 @@
     align-items: center;
     height: auto;
     padding: var(--splash-space-2) var(--splash-gutter);
+    background: none;
+    color: inherit;
   }
 
-  .account {
+  .now {
+    display: none;
+  }
+
+  .side .account {
     margin-block: 0;
     margin-inline-start: auto;
   }
@@ -142,15 +185,18 @@
     gap: 2px;
     min-height: 56px;
     padding: 0;
+    color: var(--splash-muted-foreground);
     font-size: var(--splash-text-sm);
     line-height: var(--splash-text-sm-line);
   }
 
   .nav a[aria-current] {
     background: none;
+    color: var(--splash-foreground);
   }
 
   .nav svg {
+    display: block;
     width: 20px;
     height: 20px;
   }

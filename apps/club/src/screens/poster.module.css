@@ -59,8 +59,9 @@
   /* The poster stays in view above the controls. */
   .canvas {
     z-index: 10;
+    justify-items: start;
     height: 46dvh;
-    padding: var(--splash-space-4);
+    padding: var(--splash-space-4) var(--splash-gutter);
   }
 
   .sheet {

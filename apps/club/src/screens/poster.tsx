@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { Printer, Redo2, Undo2 } from "lucide-react";
 import fontUrl from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import { DropdownMenuItem } from "@/components/splashui/dropdown-menu/dropdown-menu";
@@ -15,6 +15,13 @@ import type { Swim } from "../data";
 import { useClub } from "../store";
 import { clock, depthAt, heightOf, surface, weekday } from "../tide";
 import styles from "./poster.module.css";
+
+const phone = matchMedia("(max-width: 860px)");
+const listen = (change: () => void) => {
+  phone.addEventListener("change", change);
+  return () => phone.removeEventListener("change", change);
+};
+const useNarrow = () => useSyncExternalStore(listen, () => phone.matches);
 
 type Design = { swim: string; headline: string; paint: keyof typeof paints; marks: boolean };
 
@@ -34,7 +41,7 @@ function setHeadline(text: string) {
     else lines.push(word);
   }
   const longest = Math.max(...lines.map((line) => line.length));
-  return { lines, size: Math.min(1180 / longest, 330 / lines.length, 150) };
+  return { lines, size: Math.min(1230 / longest, 350 / lines.length, 168) };
 }
 
 function Sheet({ design, swim, ref }: { design: Design; swim: Swim; ref: React.Ref<SVGSVGElement> }) {
@@ -42,7 +49,7 @@ function Sheet({ design, swim, ref }: { design: Design; swim: Swim; ref: React.R
   const { lines, size } = setHeadline(design.headline);
   const y = heightOf(depthAt(swim.day, swim.time));
   const x = ((swim.time - 5) / 18) * 600;
-  const place = (percent: number) => 380 + percent * 4.6;
+  const place = (percent: number) => 372 + percent * 3.1;
   return (
     <svg ref={ref} className={styles.sheet} viewBox="0 0 600 840" data-poster role="img" aria-label={`Poster: ${design.headline}. ${weekday(swim.day)} at ${clock(swim.time)}, ${swim.place}.`} fontFamily="Archivo Variable, sans-serif" fontWeight="500">
       <rect width="600" height="840" fill={paint.paper} />
@@ -53,9 +60,11 @@ function Sheet({ design, swim, ref }: { design: Design; swim: Swim; ref: React.R
           </text>
         ))}
       </g>
-      <svg x="0" y="380" width="600" height="460" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <svg x="0" y="372" width="600" height="310" viewBox="0 0 100 100" preserveAspectRatio="none">
         <path d={`${surface(swim.day, 5, 23)}L100 100L0 100Z`} fill={paint.sea} />
       </svg>
+      {/* The sea carries on below the lowest tide, so the time always sits in deep water. */}
+      <rect y="680" width="600" height="160" fill={paint.sea} />
       {design.marks && (
         <g fill={paint.foam} fontSize="13">
           {[1, 2, 3].map((metre) => (
@@ -70,15 +79,20 @@ function Sheet({ design, swim, ref }: { design: Design; swim: Swim; ref: React.R
       )}
       <circle cx={x} cy={place(y)} r="17" fill={paint.float} />
       <g fill={paint.foam}>
-        <text x="34" y="738" fontSize="118" style={{ fontStretch: "68%" }}>
+        <text x="32" y="800" fontSize="150" style={{ fontStretch: "68%" }}>
           {clock(swim.time)}
         </text>
-        <text x="36" y="776" fontSize="24">
-          {weekday(swim.day)}, {swim.place}
-        </text>
-        <text x="36" y="804" fontSize="17">
-          North Pier Swimmers
-        </text>
+        <g fontSize="22" textAnchor="end">
+          <text x="566" y="744">
+            {weekday(swim.day)}
+          </text>
+          <text x="566" y="772">
+            {swim.place}
+          </text>
+          <text x="566" y="800">
+            North Pier Swimmers
+          </text>
+        </g>
       </g>
     </svg>
   );
@@ -92,6 +106,8 @@ export function Poster() {
   const [future, setFuture] = useState<Design[]>([]);
   const [design, setDesign] = useState<Design>({ swim: "evening-loop", headline: "The water is lovely (it isn't)", paint: "chalk", marks: true });
   const swim = swims.find((item) => item.id === design.swim) ?? swims[0]!;
+
+  const narrow = useNarrow();
 
   const change = (next: Partial<Design>) => {
     // Typing one word is one step back, not one step for each letter.
@@ -133,7 +149,7 @@ export function Poster() {
     <div className={styles.editor}>
       <div className={styles.canvas}>
         <Sheet ref={sheet} design={design} swim={swim} />
-        <FloatingButtonGroup aria-label="History" variant="floating" className={styles.history}>
+        <FloatingButtonGroup aria-label="History" variant="floating" orientation={narrow ? "vertical" : "horizontal"} className={styles.history}>
           <FloatingButton label="Undo" icon={<Undo2 />} disabled={!past.length} onClick={undo} />
           <FloatingButton label="Redo" icon={<Redo2 />} disabled={!future.length} onClick={redo} />
         </FloatingButtonGroup>

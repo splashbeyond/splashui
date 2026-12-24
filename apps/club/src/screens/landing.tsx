@@ -8,16 +8,16 @@ import { Tide } from "../tide-view";
 import styles from "./landing.module.css";
 
 const visit = [
-  ["9:40", "Find the blue hut", "Halfway along the pier. Idris will have the kettle on and a spare float for you."],
+  ["9:40", "Find the blue hut", "Halfway along the pier. Idris leads first swims and has a spare float for you."],
   ["10:00", "Watch the ladder", "We show you how to get in, how to breathe through the first minute, and how to say you've had enough."],
   ["10:10", "Get in", "Along the pier and back, never out of reach of the rail. Most people last eight minutes."],
-  ["10:20", "Get warm", "Dry, dressed, tea. In that order, and quickly. This part matters more than the swim."],
+  ["10:20", "Get warm", "Dry, dressed, then tea. You keep cooling for ten minutes after you get out."],
 ] as const;
 
 const wear = (degrees: number) => {
   if (degrees < 9) return ["Wetsuit, gloves, boots", "Five minutes is a proper swim. Your hands go first."];
-  if (degrees < 13) return ["Wetsuit or a brave face", "Ten minutes is plenty. Bring a hat for afterwards."];
-  return ["A costume will do", "Stay in for twenty minutes if you're happy. Still bring the hat."];
+  if (degrees < 13) return ["Wetsuit if you have one", "Ten minutes is plenty. Bring a hat for afterwards."];
+  return ["A costume will do", "Twenty minutes is comfortable for most people."];
 };
 
 export function Landing() {
@@ -25,7 +25,7 @@ export function Landing() {
   const [time, setTime] = useState(7);
   const [month, setMonth] = useState(5);
   const [amount, unit] = depth(depthAt(0, time));
-  const [name, degrees] = months[month]!;
+  const [, degrees] = months[month]!;
   const [kit, advice] = wear(degrees);
   const today = swims.filter((swim) => swim.day === 0);
 
@@ -40,13 +40,14 @@ export function Landing() {
             </Button>
           </header>
           <h1>We swim when the tide lets us</h1>
-          <Tide className={styles.sea} swims={today} time={time} onTimeChange={setTime}>
+          <div className={styles.shore}>
             <div className={styles.pitch}>
               <p>A sea swimming club on the north pier. High water moves every day, so our start times do too.</p>
               <Button asChild variant="primary" size="lg">
                 <Link href="/swims/first-swim">Come for a first swim</Link>
               </Button>
             </div>
+            <Tide className={styles.sea} swims={today} time={time} onTimeChange={setTime}>
             <p className={styles.reading} aria-live="polite">
               <strong>
                 {amount}
@@ -56,7 +57,8 @@ export function Landing() {
                 at {clock(time)}, {canSwim(0, time) ? "deep enough to get in" : "too shallow for the ladder"}
               </span>
             </p>
-          </Tide>
+            </Tide>
+          </div>
         </div>
 
         <section className={styles.visit}>
@@ -77,7 +79,7 @@ export function Landing() {
         <section className={styles.cold}>
           <div className={styles.coldText}>
             <h2>Yes, it&apos;s cold</h2>
-            <p>The water is warmest in September, a long time after the weather is. Choose a month to see what to bring.</p>
+            <p>The water is warmest in September, two months behind the weather. Choose a month to see what to bring.</p>
           </div>
           <div className={styles.answer} aria-live="polite">
             <p className={styles.degrees}>{degrees}°</p>
@@ -99,7 +101,6 @@ export function Landing() {
               </label>
             ))}
           </fieldset>
-          <span className={styles.hidden}>{name}</span>
         </section>
       </main>
 
@@ -109,7 +110,7 @@ export function Landing() {
           <dl>
             <div>
               <dt>First swim</dt>
-              <dd>Free, and nobody asks twice</dd>
+              <dd>Free</dd>
             </div>
             <div>
               <dt>After that</dt>
@@ -121,7 +122,7 @@ export function Landing() {
             </div>
             <div>
               <dt>You need</dt>
-              <dd>To be over 16 and able to swim 100 metres in a pool</dd>
+              <dd>To be over 16 and able to swim 200 metres in a pool</dd>
             </div>
           </dl>
           <Button asChild size="lg">

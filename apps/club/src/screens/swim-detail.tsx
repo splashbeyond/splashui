@@ -11,36 +11,64 @@ import { clock, dayName, depthAt } from "../tide";
 import styles from "./swim-detail.module.css";
 import { JoinButton } from "./today";
 
-/** The route, drawn from above. Longer swims go further out. */
+// One map of the club's water, 1000 by 460. Every route is drawn on the same one.
+const coast = "C150 40 58 56 66 112C74 170 172 168 184 236C194 310 138 370 156 460";
+const marks = {
+  steps: { x: 70, y: 112, label: "Cove steps", at: "below" },
+  ladder: { x: 470, y: 312, label: "Ladder", at: "below" },
+  hut: { x: 318, y: 312, label: "Blue hut", at: "above" },
+  cove: { x: 322, y: 118, label: "Cove buoy", at: "right" },
+  near: { x: 640, y: 262, label: "Near buoy", at: "right" },
+  far: { x: 872, y: 318, label: "Far buoy", at: "left" },
+};
+type Mark = keyof typeof marks;
+
+/** Where a swim starts, what it turns at, and the line between. */
+function routeFor(swim: Swim): { start: Mark; turn: Mark; end?: Mark; line: string } {
+  if (swim.place === "Seal cove") {
+    return swim.metres > 1500
+      ? { start: "steps", turn: "far", end: "ladder", line: "M76 110C260 60 780 90 880 296C900 350 620 380 478 318" }
+      : { start: "steps", turn: "cove", line: "M76 108C160 74 300 72 338 108C352 146 180 158 76 118" };
+  }
+  if (swim.metres <= 400) return { start: "ladder", turn: "hut", line: "M474 322C440 350 350 346 322 336C344 372 456 374 480 322" };
+  return swim.metres <= 1000
+    ? { start: "ladder", turn: "near", line: "M478 306C530 236 640 214 660 250C674 296 560 340 478 318" }
+    : { start: "ladder", turn: "far", line: "M478 306C580 214 850 236 894 304C908 366 620 380 478 318" };
+}
+
 function Chart({ swim }: { swim: Swim }) {
-  const far = Math.min(200 + swim.metres * 0.19, 700);
-  const cove = swim.place === "Seal cove";
+  const route = routeFor(swim);
+  const place = (mark: Mark) => ({ insetInlineStart: `${marks[mark].x / 10}%`, top: `${marks[mark].y / 4.6}%` });
   return (
-    <figure className={styles.chart}>
-      <svg viewBox="0 0 800 420" role="img" aria-label={`The route: from the ladder to the buoy and back, ${swim.metres.toLocaleString("en")} metres in all.`}>
-        {[1, 2, 3, 4].map((ring) => (
-          <path key={ring} className={styles.contour} d={`M0 ${420 - ring * 26}C${130 + ring * 40} ${400 - ring * 40} ${120 + ring * 90} ${230 - ring * 20} ${190 + ring * 130} 0`} />
+    <figure className={styles.chart} role="img" aria-label={`Map of the route: from the ${marks[route.start].label.toLowerCase()} round the ${marks[route.turn].label.toLowerCase()}, ${swim.metres.toLocaleString("en")} metres in all.`}>
+      <svg viewBox="0 0 1000 460" aria-hidden="true">
+        {[1, 2, 3, 4, 5, 6].map((line) => (
+          <path key={line} className={styles.contour} d={`M150 0${coast}`} transform={`translate(${line * 40 + line * line * 14} 0)`} />
         ))}
-        <path className={styles.land} d={cove ? "M0 0H120C90 90 40 120 60 210S140 330 90 420H0Z" : "M0 0H70C80 120 50 240 84 420H0Z"} />
-        {!cove && (
-          <>
-            <path className={styles.pier} d="M60 196H330V224H60ZM318 184H350V236H318Z" />
-            <path className={styles.hut} d="M190 200H214V220H190Z" />
-            <text x="202" y="186">
-              Blue hut
-            </text>
-          </>
-        )}
-        <path className={styles.route} d={`M${cove ? 110 : 352} ${cove ? 240 : 210}C${far * 0.6} 120 ${far - 60} 90 ${far} 120S${far - 20} 280 ${far - 120} 300S${cove ? 200 : 420} 290 ${cove ? 114 : 354} ${cove ? 248 : 226}`} />
-        <circle className={styles.buoy} cx={far + 4} cy="136" r="9" />
-        <text x={far + 24} y="142">
-          Buoy
-        </text>
-        <circle className={styles.start} cx={cove ? 110 : 352} cy={cove ? 244 : 218} r="7" />
-        <text x={cove ? 128 : 366} y={cove ? 262 : 252}>
-          {cove ? "Steps" : "Ladder"}
-        </text>
+        {/* Depths at low water, in metres. */}
+        {([[250, 90, 1], [300, 410, 2], [420, 200, 2], [560, 400, 3], [590, 80, 4], [740, 170, 5], [760, 420, 6], [930, 120, 8], [950, 400, 9]] as const).map(([x, y, metres]) => (
+          <text key={x} className={styles.sounding} x={x} y={y}>
+            {metres}
+          </text>
+        ))}
+        <path className={styles.north} d="M960 28V70M950 42L960 26L970 42" />
+        <path className={styles.land} d={`M150 0${coast}H0V0Z`} />
+        <path className={styles.pier} d="M150 304H470V320H150ZM446 292H474V332H446Z" />
+        <path className={styles.hut} d="M306 300H330V318H306Z" />
+        <path className={styles.route} d={route.line} />
+        {(["near", "far", "cove"] as const).map((mark) => (
+          <circle key={mark} className={styles.buoy} data-turn={mark === route.turn || undefined} cx={marks[mark].x} cy={marks[mark].y} r="9" />
+        ))}
+        <circle className={styles.start} cx={marks[route.start].x + 6} cy={marks[route.start].y} r="9" />
       </svg>
+      {[route.start, route.turn, route.end].filter((mark) => mark !== undefined).map((mark) => (
+        <span key={mark} className={styles.label} data-at={marks[mark].at} style={place(mark)} aria-hidden="true">
+          {marks[mark].label}
+        </span>
+      ))}
+      <span className={styles.scale} aria-hidden="true">
+        200 m
+      </span>
     </figure>
   );
 }
@@ -81,7 +109,7 @@ export function SwimDetail({ id }: { id: string }) {
               <dd>{swim.metres.toLocaleString("en")} m</dd>
             </div>
             <div>
-              <dt>At the ladder</dt>
+              <dt>{swim.place === "North pier" ? "At the ladder" : "At the steps"}</dt>
               <dd>{depth(depthAt(swim.day, swim.time)).join(" ")}</dd>
             </div>
             <div>

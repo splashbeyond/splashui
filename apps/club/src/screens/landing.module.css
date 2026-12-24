@@ -25,14 +25,21 @@
   line-height: var(--splash-text-display-line);
 }
 
+.shore {
+  position: relative;
+  display: grid;
+}
+
 .sea {
-  min-height: 480px;
+  --tide-clear: calc(var(--splash-text-display) + 88px);
+  min-height: 500px;
 }
 
 /* The words stand on the sand, in the gap where the tide is out. */
 .pitch {
   position: absolute;
-  inset-block-start: 12%;
+  z-index: 1;
+  inset-block-start: 10%;
   inset-inline-start: 50%;
   display: grid;
   justify-items: start;
@@ -154,7 +161,6 @@
 }
 
 .months legend,
-.hidden,
 .months input {
   position: absolute;
   width: 1px;
@@ -253,27 +259,28 @@
 }
 
 @media (max-width: 860px) {
-  .hero {
-    grid-template-rows: auto auto auto;
-  }
-
   .hero h1 {
     padding-block-start: var(--splash-space-4);
   }
 
-  .sea {
-    display: grid;
-    min-height: 0;
-    padding-block-start: var(--splash-space-6);
+  .hero {
+    min-height: 100svh;
+  }
+
+  .shore {
+    grid-template-rows: auto minmax(340px, 1fr);
   }
 
   .pitch {
     position: static;
     gap: var(--splash-gap-grouped);
     width: auto;
-    margin-block-end: 420px;
-    padding-inline: var(--splash-gutter);
+    padding: var(--splash-space-6) var(--splash-gutter) 0;
     transform: none;
+  }
+
+  .sea {
+    min-height: 340px;
   }
 
   .visit,
