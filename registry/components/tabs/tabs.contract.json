@@ -1,0 +1,37 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "tabs",
+  "title": "Tabs",
+  "status": "preview",
+  "set": "core",
+  "job": "Switch between related sections.",
+  "notFor": [
+    {
+      "case": "Going to another page",
+      "use": "breadcrumb"
+    },
+    {
+      "case": "Changing how one thing is shown",
+      "use": "toggle-group"
+    }
+  ],
+  "accent": "This is the section you are looking at.",
+  "motion": {
+    "purpose": "change",
+    "explains": "The line moved to the section you chose.",
+    "maxMs": 180,
+    "reduced": "The line jumps to the new section."
+  },
+  "states": [
+    "default",
+    "hover",
+    "selected",
+    "focus",
+    "disabled"
+  ],
+  "keyboard": {
+    "Left / Right": "Move between tabs",
+    "Home / End": "First or last tab",
+    "Tab": "Move into the section"
+  }
+}

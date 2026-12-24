@@ -1,0 +1,43 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "select",
+  "title": "Select",
+  "status": "preview",
+  "set": "core",
+  "job": "Choose one from a known list.",
+  "notFor": [
+    {
+      "case": "Running an action",
+      "use": "dropdown-menu"
+    },
+    {
+      "case": "Two or three short options",
+      "use": "toggle-group"
+    },
+    {
+      "case": "A long list people search",
+      "use": "combobox"
+    }
+  ],
+  "accent": "Nothing. A tick marks the chosen option.",
+  "motion": {
+    "purpose": "origin",
+    "explains": "The list opened from this control.",
+    "maxMs": 180,
+    "reduced": "The list appears instantly."
+  },
+  "states": [
+    "default",
+    "open",
+    "focus",
+    "error",
+    "disabled"
+  ],
+  "keyboard": {
+    "Space": "Open, or choose",
+    "Enter": "Open, or choose",
+    "Up / Down": "Move through the options",
+    "Type a letter": "Jump to an option",
+    "Escape": "Close without changing"
+  }
+}

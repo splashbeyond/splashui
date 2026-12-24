@@ -1,5 +1,7 @@
 .button {
   --button-ink: var(--splash-foreground);
+  /* How far it goes in. Important actions go further, so you feel them more. */
+  --button-depth: 1px;
 
   position: relative;
   display: inline-flex;
@@ -28,7 +30,8 @@
   -webkit-tap-highlight-color: transparent;
   transition:
     background-color var(--splash-duration-instant) var(--splash-ease-out),
-    transform var(--splash-duration-instant) var(--splash-ease-out);
+    box-shadow var(--splash-duration-standard) var(--splash-ease-out),
+    transform var(--splash-duration-standard) var(--splash-ease-out);
 }
 
 .button svg {
@@ -86,6 +89,9 @@
 
 .button[data-variant="primary"] {
   --button-ink: var(--splash-accent-foreground);
+  --button-depth: 2px;
+  /* Inside shadows start at the border, so a border here would show as a bright rim. */
+  border-width: 0;
   background: var(--splash-accent);
 }
 
@@ -96,6 +102,7 @@
 
 .button[data-variant="danger"] {
   --button-ink: var(--splash-danger);
+  --button-depth: 2px;
   border-color: var(--splash-danger);
   background: var(--splash-background);
 }
@@ -139,14 +146,41 @@
   }
 }
 
-.button:active {
-  transform: scale(0.98);
+/*
+ * The press. At rest a button sits just above the page. Pressed, the shadow under it closes up
+ * and the light on its top edge turns to shade. It goes in fast and comes back a little slower.
+ * Both lists hold the same shadows in the same order, so each one can ease into the other.
+ */
+.button:not([data-variant="quiet"], [data-variant="link"], :disabled) {
+  box-shadow:
+    0 1px 1px var(--splash-press-edge),
+    0 var(--button-depth) calc(var(--button-depth) * 2) color-mix(in srgb, var(--splash-press-edge) 60%, transparent),
+    inset 0 1px 0 var(--splash-press-light),
+    inset 0 0 0 transparent;
+}
+
+.button[data-pressed]:not([data-variant="link"], :disabled, [aria-disabled="true"]) {
+  box-shadow:
+    0 0 0 transparent,
+    0 0 0 transparent,
+    inset 0 1px 0 color-mix(in srgb, var(--splash-press-shade) 30%, transparent),
+    inset 0 var(--button-depth) calc(var(--button-depth) * 2) color-mix(in srgb, var(--splash-press-shade) var(--button-shade, 45%), transparent);
+  /* Joined buttons shade but don't travel, or the group would come apart. */
+  transform: translateY(var(--button-travel, var(--button-depth)));
+  transition-duration: 40ms;
+}
+
+.button[data-variant="primary"] {
+  --button-shade: 100%;
+}
+
+.button[data-variant="link"][data-pressed] {
+  opacity: 0.7;
 }
 
 .button:disabled,
 .button[aria-disabled="true"] {
   cursor: not-allowed;
-  transform: none;
 }
 
 .button:disabled {
@@ -199,8 +233,9 @@
     transition: none;
   }
 
-  .button:active {
+  .button[data-pressed]:not([data-variant="link"], :disabled, [aria-disabled="true"]) {
     transform: none;
+    transition: none;
   }
 }
 

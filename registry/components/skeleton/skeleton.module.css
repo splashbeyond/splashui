@@ -1,0 +1,25 @@
+.skeleton {
+  border-radius: var(--splash-radius-sm);
+  corner-shape: var(--splash-corner);
+  background: color-mix(in srgb, var(--splash-foreground) 10%, transparent);
+  box-decoration-break: clone;
+  color: transparent;
+  user-select: none;
+  animation: wait 1600ms var(--splash-ease-in-out) infinite alternate;
+}
+
+.skeleton * {
+  visibility: hidden;
+}
+
+@keyframes wait {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

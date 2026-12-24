@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "Empty state",
+  "description": "Explain why nothing is here and what to do next.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/empty-state/empty-state.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport styles from \"./empty-state.module.css\";\n\nexport type EmptyStateProps = {\n  /** Says why it is empty, such as \"No sessions this week\". */\n  title: string;\n  /** Says what will appear here, or how to get it. */\n  children?: ReactNode;\n  /** The way forward. */\n  action?: ReactNode;\n  /** Match the heading level around it. */\n  headingLevel?: 2 | 3 | 4;\n  className?: string;\n};\n\n/** Takes the place of the list or table, including its headings. Never show it while loading. */\nexport function EmptyState({ title, children, action, headingLevel = 2, className }: EmptyStateProps) {\n  const Heading = `h${headingLevel}` as const;\n  return (\n    <div className={[styles.empty, className].filter(Boolean).join(\" \")}>\n      <div className={styles.text}>\n        <Heading className={styles.title}>{title}</Heading>\n        {children && <div className={styles.detail}>{children}</div>}\n      </div>\n      {action}\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/empty-state/empty-state.tsx"
+    },
+    {
+      "path": "registry/components/empty-state/empty-state.module.css",
+      "content": ".empty {\n  display: grid;\n  align-content: center;\n  justify-items: start;\n  gap: var(--splash-gap-grouped);\n  min-height: 200px;\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-base);\n  line-height: var(--splash-text-base-line);\n}\n\n.text {\n  display: grid;\n  gap: var(--splash-gap-attached);\n}\n\n.title {\n  margin: 0;\n  font-size: var(--splash-text-lg);\n  font-weight: var(--splash-weight-medium);\n  line-height: var(--splash-text-lg-line);\n}\n\n.detail {\n  max-width: 48ch;\n  color: var(--splash-muted-foreground);\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/empty-state/empty-state.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "empty-state",
+      "title": "Empty state",
+      "status": "preview",
+      "set": "core",
+      "job": "Explain why nothing is here and what to do next.",
+      "notFor": [
+        {
+          "case": "Content that is still loading",
+          "use": "skeleton"
+        },
+        {
+          "case": "Something that went wrong in a form",
+          "use": "form-field"
+        }
+      ],
+      "accent": "Nothing by itself. Its action can be the primary one in the view.",
+      "motion": null,
+      "states": [
+        "first use",
+        "no results",
+        "error"
+      ],
+      "keyboard": {}
+    }
+  },
+  "type": "registry:ui"
+}

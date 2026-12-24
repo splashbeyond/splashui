@@ -1,0 +1,87 @@
+// @vitest-environment node
+import { Client } from "@modelcontextprotocol/client";
+import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { createServer, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
+import path from "node:path";
+import { afterAll, beforeAll, expect, it } from "vitest";
+
+const client = new Client({ name: "test", version: "1.0.0" });
+let site: Server;
+let html = "";
+
+beforeAll(async () => {
+  await client.connect(new StdioClientTransport({ command: "node", args: ["mcp/server.mjs"] }));
+  site = createServer((_, response) => response.setHeader("content-type", "text/html").end(html));
+  await new Promise<void>((resolve) => site.listen(0, "127.0.0.1", resolve));
+});
+afterAll(async () => {
+  await client.close();
+  site.close();
+});
+
+const call = async (name: string, args: Record<string, unknown>) => {
+  const result = await client.callTool({ name, arguments: args });
+  const content = result.content as { type: string; text?: string }[];
+  return { isError: result.isError, content, text: content.map((part) => part.text ?? "").join("\n") };
+};
+const url = () => `http://127.0.0.1:${(site.address() as AddressInfo).port}/`;
+
+it("offers five tools and tells the agent the order to use them", async () => {
+  const { tools } = await client.listTools();
+  expect(tools.map(({ name }) => name).sort()).toEqual(["check_screen", "find_component", "get_component", "get_rules", "plan_screen"]);
+  expect(client.getInstructions()).toContain("Work in this order");
+});
+
+it.each([
+  ["confirm deleting something", "confirm-morph"],
+  ["turn a setting on or off", "switch"],
+  ["choose a place from a known list", "select"],
+  ["work with the page still visible", "drawer"],
+])("finds a component for: %s", async (job, name) => {
+  expect((await call("find_component", { job })).text).toContain(name);
+});
+
+it("gives examples people can paste, and every structure rule", async () => {
+  const button = await call("get_component", { names: ["button"] });
+  expect(button.text).toContain("npx shadcn@latest add splashbeyond/splashui/button");
+  expect(button.text).toContain('from "@/components/splashui/button/button"');
+  const rules = await call("get_rules", { topic: "structure" });
+  expect(rules.text.match(/^## [A-E]\d+ /gm)).toHaveLength(41);
+});
+
+it("asks about a screen with two jobs", async () => {
+  expect((await call("plan_screen", { kind: "list", job: "Find a swim and pay for it" })).text).toContain("make two screens");
+});
+
+it("finds the usual slop on a page, and returns pictures", async () => {
+  html = `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Slop</title><style>
+    body{margin:0;font:16px/1.5 sans-serif} main{display:grid;gap:16px;padding:16px}
+    .card{border:1px solid #ccc;border-radius:12px;padding:16px;min-width:200px;min-height:100px}
+    .stripe{border-left:4px solid #2563eb} .eyebrow{text-transform:uppercase}
+    h1{font-weight:800} </style><main><p class="eyebrow">Features</p><h1>Supercharge your workflow</h1>
+    <button data-variant="primary">Go</button><button data-variant="primary">Start</button>
+    <div class="card stripe"><div class="card">Nested</div></div><p style="width:600px">wide</p></main>`;
+  const { text, content } = await call("check_screen", { url: url() });
+  for (const rule of ["A1", "A3", "A4", "D7", "E1", "E5", "E6"]) expect(text).toMatch(new RegExp(`\\*\\* ${rule}:`));
+  expect(content.filter(({ type }) => type === "image")).toHaveLength(2);
+}, 30_000);
+
+it("stays quiet on a careful page, and respects a reason", async () => {
+  html = `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quiet</title><style>:root{color-scheme:light}body{margin:0;font:16px/1.5 sans-serif;background:#fff;color:#111}
+    main{padding:16px} h1{font-weight:500}</style><main><h1>Sunday swim</h1><p>7:00 at the north pier.</p>
+    <p data-splashui-ignore="A3: the club's name is set this way" style="font-weight:700">North Pier</p></main>`;
+  const { text } = await call("check_screen", { url: url(), pictures: false });
+  expect(text).toContain("0 errors, 0 warnings");
+}, 30_000);
+
+it("checks code in the project, and refuses to look outside it", async () => {
+  const dir = mkdtempSync(path.join(process.cwd(), "node_modules/.mcp-test-"));
+  writeFileSync(path.join(dir, "a.css"), ".a { font-weight: 700; padding: 13px; }\n/* splashui-ignore token-colour: brand print colour */\n.b { color: #123456; }\n.a {\n  padding: 13px;\n}\n");
+  const found = await call("check_screen", { paths: [path.relative(process.cwd(), dir)] });
+  expect(found.text).toContain("A3");
+  expect(found.text).toContain("token-space");
+  expect(found.text).not.toContain("token-colour:");
+  expect((await call("check_screen", { paths: ["../"] })).isError).toBe(true);
+});

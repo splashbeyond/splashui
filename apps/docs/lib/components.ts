@@ -15,10 +15,12 @@ const all = contracts as unknown as Contract[];
 
 const order = [
   ["actions", "Actions", ["button", "button-group", "split-button", "action-button", "action-swap", "copy-button", "floating-button-group"]],
-  ["careful", "Careful actions", ["confirm-morph", "hold-to-confirm", "swipe-actions", "dialog"]],
+  ["careful", "Careful actions", ["confirm-morph", "hold-to-confirm", "swipe-actions"]],
+  ["forms", "Forms", ["form-field", "input", "textarea", "select"]],
+  ["layers", "Layers", ["dialog", "drawer", "popover", "toast"]],
   ["menus", "Menus", ["dropdown-menu", "context-menu", "user-menu"]],
-  ["choices", "Choices", ["switch", "toggle", "toggle-group", "theme-switch", "theme-switch-rise", "theme-switch-split"]],
-  ["feedback", "Feedback", ["reactions", "icon-morph", "tooltip", "spinner", "avatar"]],
+  ["choices", "Choices", ["switch", "tabs", "toggle", "toggle-group", "theme-switch", "theme-switch-rise", "theme-switch-split"]],
+  ["feedback", "Feedback", ["reactions", "icon-morph", "tooltip", "spinner", "progress", "skeleton", "empty-state", "avatar"]],
 ] as const;
 
 export const groups = order.map(([id, title, names]) => ({

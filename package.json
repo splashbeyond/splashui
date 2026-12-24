@@ -12,23 +12,28 @@
     "docs:dev": "npm run docs:prepare && next dev apps/docs --port 4500",
     "docs:build": "npm run docs:prepare && next build apps/docs",
     "typecheck": "tsc --noEmit && npm run docs:prepare && tsc --noEmit -p apps/docs",
-    "lint": "oxlint --deny-warnings registry scripts playground tests apps/docs/app apps/docs/ui apps/docs/lib",
+    "lint": "oxlint --deny-warnings registry scripts mcp playground tests apps/docs/app apps/docs/ui apps/docs/lib",
     "test": "vitest run",
     "test:browser": "npm run docs:build && playwright test",
     "test:install": "node scripts/test-install.mjs",
     "registry:build": "node scripts/build-registry.mjs",
     "registry:check": "node scripts/check-registry.mjs",
-    "check": "npm run typecheck && npm run lint && npm run registry:check && npm test && npm run test:browser"
+    "check": "npm run typecheck && npm run lint && npm run registry:check && npm test && npm run test:browser",
+    "mcp": "node mcp/server.mjs"
   },
   "dependencies": {
+    "axe-core": "4.14.1",
     "lucide-react": "1.96.0",
     "motion": "15.0.3",
+    "playwright-core": "1.66.1",
     "radix-ui": "1.9.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0",
     "@playwright/test": "1.66.1",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
@@ -45,6 +50,10 @@
     "shiki": "4.8.2",
     "typescript": "7.1.2",
     "vite": "8.4.5",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
+  },
+  "bin": {
+    "splashui-mcp": "mcp/server.mjs"
   }
 }

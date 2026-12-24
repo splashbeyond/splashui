@@ -1,0 +1,34 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "skeleton",
+  "title": "Skeleton",
+  "status": "preview",
+  "set": "core",
+  "job": "Hold space while content loads.",
+  "notFor": [
+    {
+      "case": "A short wait after a press",
+      "use": "spinner"
+    },
+    {
+      "case": "Work with a known length",
+      "use": "progress"
+    },
+    {
+      "case": "Nothing to show",
+      "use": "empty-state"
+    }
+  ],
+  "accent": "Nothing.",
+  "motion": {
+    "purpose": "progress",
+    "explains": "Something is on its way to this exact spot.",
+    "maxMs": 1600,
+    "reduced": "The bars stay still."
+  },
+  "states": [
+    "loading",
+    "loaded"
+  ],
+  "keyboard": {}
+}

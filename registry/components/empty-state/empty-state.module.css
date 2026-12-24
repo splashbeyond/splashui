@@ -1,0 +1,28 @@
+.empty {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--splash-gap-grouped);
+  min-height: 200px;
+  color: var(--splash-foreground);
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-base);
+  line-height: var(--splash-text-base-line);
+}
+
+.text {
+  display: grid;
+  gap: var(--splash-gap-attached);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--splash-text-lg);
+  font-weight: var(--splash-weight-medium);
+  line-height: var(--splash-text-lg-line);
+}
+
+.detail {
+  max-width: 48ch;
+  color: var(--splash-muted-foreground);
+}

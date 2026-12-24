@@ -1,4 +1,5 @@
 .group {
+  --button-travel: 0px;
   display: inline-flex;
   align-items: stretch;
   max-width: 100%;
@@ -43,11 +44,6 @@
 
 .group > :focus-visible {
   z-index: 2;
-}
-
-/* A press that shrinks one button would open a gap in the group. */
-.group.group > :active {
-  transform: none;
 }
 
 .text {

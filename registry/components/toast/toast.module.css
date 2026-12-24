@@ -1,0 +1,74 @@
+.viewport {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  z-index: 70;
+  box-sizing: border-box;
+  width: min(100%, 420px);
+  margin: 0;
+  padding: var(--splash-space-4);
+  list-style: none;
+  outline: none;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--splash-space-2);
+  padding: var(--splash-space-3) var(--splash-space-2) var(--splash-space-3) var(--splash-space-4);
+  border: 1px solid var(--splash-border);
+  border-radius: var(--splash-radius-lg);
+  corner-shape: var(--splash-corner);
+  background: var(--splash-surface-raised);
+  box-shadow: var(--splash-shadow-float);
+  color: var(--splash-foreground);
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-base);
+  line-height: var(--splash-text-base-line);
+  pointer-events: auto;
+  touch-action: pan-y;
+  animation: arrive var(--splash-duration-slow) var(--splash-ease-out);
+}
+
+.toast[data-state="closed"] {
+  animation: leave var(--splash-duration-fast) var(--splash-ease-out) forwards;
+}
+
+.toast[data-swipe="move"] {
+  transform: translateX(var(--radix-toast-swipe-move-x));
+}
+
+.toast:focus-visible {
+  outline: 2px solid var(--splash-focus);
+  outline-offset: 2px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-weight: var(--splash-weight-medium);
+}
+
+.description {
+  color: var(--splash-muted-foreground);
+  font-size: var(--splash-text-sm);
+  line-height: var(--splash-text-sm-line);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}

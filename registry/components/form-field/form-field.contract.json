@@ -1,0 +1,26 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "form-field",
+  "title": "Form field",
+  "status": "preview",
+  "set": "core",
+  "job": "Give a control its label, hint and error.",
+  "notFor": [
+    {
+      "case": "A setting that turns on or off",
+      "use": "switch"
+    },
+    {
+      "case": "A label for an icon",
+      "use": "tooltip"
+    }
+  ],
+  "accent": "Nothing. An error uses the danger colour, and always says what to do.",
+  "motion": null,
+  "states": [
+    "default",
+    "error",
+    "optional"
+  ],
+  "keyboard": {}
+}

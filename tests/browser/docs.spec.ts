@@ -76,22 +76,19 @@ test("a chosen heart is red and a chosen thumb is blue", async ({ page }) => {
   await expect(page.getByRole("button", { name: /^Like/ })).toHaveCSS("color", "rgb(29, 78, 216)");
 });
 
-test("the test button goes in when pressed and comes back out", async ({ page }) => {
-  await page.goto("/");
-  const button = page.getByRole("button", { name: "The test button" });
-  await button.scrollIntoViewIfNeeded();
-  const box = (await button.boundingBox())!;
-  await page.mouse.move(box.x + 20, box.y + 20);
-  await page.mouse.down();
-  await expect(button).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 1)");
-  await page.mouse.up();
-  await expect(button).toHaveCSS("transform", "none");
-  await button.focus();
-  await page.keyboard.down("Enter");
-  await expect(button).toHaveAttribute("data-pressed", "true");
-  await page.keyboard.up("Enter");
-  await expect(button).not.toHaveAttribute("data-pressed");
-  await expect(page.getByText("pressed 2")).toBeVisible();
+test("a main button goes in further than an everyday one, and comes back out", async ({ page }) => {
+  await page.goto("/components/button");
+  const press = async (name: string, travel: string) => {
+    const button = page.getByRole("button", { name, exact: true }).first();
+    const box = (await button.boundingBox())!;
+    await page.mouse.move(box.x + 20, box.y + 20);
+    await page.mouse.down();
+    await expect(button).toHaveCSS("transform", `matrix(1, 0, 0, 1, 0, ${travel})`);
+    await page.mouse.up();
+    await expect(button).toHaveCSS("transform", "none");
+  };
+  await press("Send invite", "2");
+  await press("Copy link", "1");
 });
 
 test("plain text files are served for AI tools", async ({ request }) => {

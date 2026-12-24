@@ -1,0 +1,30 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "progress",
+  "title": "Progress",
+  "status": "preview",
+  "set": "core",
+  "job": "Show how much is done.",
+  "notFor": [
+    {
+      "case": "A wait with no known length",
+      "use": "spinner"
+    },
+    {
+      "case": "A score or level",
+      "use": "gauge"
+    }
+  ],
+  "accent": "This much is done.",
+  "motion": {
+    "purpose": "progress",
+    "explains": "The bar grows as work is done.",
+    "maxMs": 240,
+    "reduced": "The bar jumps to its new length."
+  },
+  "states": [
+    "default",
+    "complete"
+  ],
+  "keyboard": {}
+}

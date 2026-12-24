@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-field",
+  "title": "Form field",
+  "description": "Give a control its label, hint and error.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/form-field/form-field.tsx",
+      "content": "\"use client\";\n\nimport { createContext, use, useId, type ReactNode } from \"react\";\nimport styles from \"./form-field.module.css\";\n\ntype FieldProps = { id?: string; \"aria-describedby\"?: string; \"aria-invalid\"?: boolean };\nconst FieldContext = createContext<FieldProps>({});\n\n/** For controls. Fills in whatever the surrounding field knows, and lets the control's own props win. */\nexport function useFieldProps<Props extends object>(props: Props): Props & FieldProps {\n  return { ...use(FieldContext), ...props };\n}\n\nexport type FormFieldProps = {\n  label: ReactNode;\n  /** Only for a format, a limit or a consequence. Don't repeat the label. */\n  hint?: ReactNode;\n  /** Takes the place of the hint. Pass `null` when there is no error yet, to keep a line free for one. */\n  error?: ReactNode;\n  optional?: boolean;\n  optionalLabel?: string;\n  className?: string;\n  /** One control, such as an Input. */\n  children: ReactNode;\n};\n\nexport function FormField({ label, hint, error, optional, optionalLabel = \"Optional\", className, children }: FormFieldProps) {\n  const id = useId();\n  const message = error || hint;\n  const reserved = error !== undefined || Boolean(hint);\n  return (\n    <div className={[styles.field, className].filter(Boolean).join(\" \")}>\n      <label className={styles.label} htmlFor={id}>\n        {label}\n        {optional && <span className={styles.optional}>{optionalLabel}</span>}\n      </label>\n      <FieldContext value={{ id, \"aria-describedby\": message ? `${id}-message` : undefined, \"aria-invalid\": error ? true : undefined }}>\n        {children}\n      </FieldContext>\n      {reserved && (\n        <p id={`${id}-message`} className={styles.message} data-error={error ? true : undefined} aria-live=\"polite\">\n          {message}\n        </p>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/form-field/form-field.tsx"
+    },
+    {
+      "path": "registry/components/form-field/form-field.module.css",
+      "content": ".field {\n  display: grid;\n  gap: var(--splash-gap-attached);\n  min-width: 0;\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-base);\n  line-height: var(--splash-text-base-line);\n}\n\n.label {\n  display: flex;\n  justify-content: space-between;\n  gap: var(--splash-gap-related);\n  font-weight: var(--splash-weight-medium);\n}\n\n.optional {\n  color: var(--splash-muted-foreground);\n  font-weight: var(--splash-weight-regular);\n}\n\n/* A line is always there, so an error never pushes the page down. */\n.message {\n  min-height: var(--splash-text-sm-line);\n  margin: 0;\n  color: var(--splash-muted-foreground);\n  font-size: var(--splash-text-sm);\n  line-height: var(--splash-text-sm-line);\n}\n\n.message[data-error] {\n  color: var(--splash-danger);\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/form-field/form-field.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "form-field",
+      "title": "Form field",
+      "status": "preview",
+      "set": "core",
+      "job": "Give a control its label, hint and error.",
+      "notFor": [
+        {
+          "case": "A setting that turns on or off",
+          "use": "switch"
+        },
+        {
+          "case": "A label for an icon",
+          "use": "tooltip"
+        }
+      ],
+      "accent": "Nothing. An error uses the danger colour, and always says what to do.",
+      "motion": null,
+      "states": [
+        "default",
+        "error",
+        "optional"
+      ],
+      "keyboard": {}
+    }
+  },
+  "type": "registry:ui"
+}

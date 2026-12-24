@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Switch between related sections.",
+  "dependencies": [
+    "motion@^15.0.3",
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/tabs/tabs.tsx",
+      "content": "\"use client\";\n\nimport { createContext, use, useId, useState, type ComponentProps } from \"react\";\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { Tabs as TabsPrimitive } from \"radix-ui\";\nimport { motionTokens } from \"../motion-tokens\";\nimport styles from \"./tabs.module.css\";\n\nconst TabsContext = createContext({ value: \"\", line: \"\" });\n\nexport type TabsProps = Omit<ComponentProps<typeof TabsPrimitive.Root>, \"value\" | \"defaultValue\" | \"onValueChange\" | \"asChild\"> & {\n  value?: string;\n  /** The first tab people see. */\n  defaultValue: string;\n  onValueChange?: (value: string) => void;\n};\n\nexport function Tabs({ value, defaultValue, onValueChange, className, ...props }: TabsProps) {\n  const [own, setOwn] = useState(defaultValue);\n  const current = value ?? own;\n  const line = useId();\n  return (\n    <TabsContext value={{ value: current, line }}>\n      <TabsPrimitive.Root\n        {...props}\n        className={[styles.tabs, className].filter(Boolean).join(\" \")}\n        value={current}\n        onValueChange={(next) => {\n          setOwn(next);\n          onValueChange?.(next);\n        }}\n      />\n    </TabsContext>\n  );\n}\n\nexport function TabsList({ className, ...props }: Omit<ComponentProps<typeof TabsPrimitive.List>, \"asChild\"> & { \"aria-label\": string }) {\n  return <TabsPrimitive.List {...props} className={[styles.list, className].filter(Boolean).join(\" \")} />;\n}\n\nexport function Tab({ className, children, value, ...props }: Omit<ComponentProps<typeof TabsPrimitive.Trigger>, \"asChild\">) {\n  const tabs = use(TabsContext);\n  const reduced = useReducedMotion();\n  return (\n    <TabsPrimitive.Trigger {...props} value={value} className={[styles.tab, className].filter(Boolean).join(\" \")}>\n      {children}\n      {tabs.value === value && (\n        <motion.span\n          className={styles.line}\n          layoutId={tabs.line}\n          transition={reduced ? { duration: 0 } : { duration: motionTokens.duration.standard, ease: motionTokens.ease.out }}\n        />\n      )}\n    </TabsPrimitive.Trigger>\n  );\n}\n\nexport function TabPanel({ className, ...props }: Omit<ComponentProps<typeof TabsPrimitive.Content>, \"asChild\">) {\n  return <TabsPrimitive.Content {...props} className={[styles.panel, className].filter(Boolean).join(\" \")} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/tabs/tabs.tsx"
+    },
+    {
+      "path": "registry/components/tabs/tabs.module.css",
+      "content": ".tabs {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: var(--splash-gap-grouped);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-base);\n  line-height: var(--splash-text-base-line);\n}\n\n.list {\n  display: flex;\n  gap: var(--splash-space-6);\n  overflow-x: auto;\n  border-block-end: 1px solid var(--splash-border);\n  scrollbar-width: none;\n}\n\n.tab {\n  position: relative;\n  flex: none;\n  min-height: var(--splash-tap-area);\n  margin: 0;\n  padding: 0;\n  border: 0;\n  background: none;\n  color: var(--splash-muted-foreground);\n  font: inherit;\n  font-weight: var(--splash-weight-medium);\n  cursor: pointer;\n}\n\n.tab[data-state=\"active\"] {\n  color: var(--splash-foreground);\n}\n\n.tab:disabled {\n  opacity: 0.6;\n  cursor: not-allowed;\n}\n\n.tab:focus-visible {\n  border-radius: var(--splash-radius-sm);\n  corner-shape: var(--splash-corner);\n  outline: 2px solid var(--splash-focus);\n  outline-offset: -2px;\n}\n\n@media (hover: hover) {\n  .tab:hover:not(:disabled) {\n    color: var(--splash-foreground);\n  }\n}\n\n.line {\n  position: absolute;\n  inset-block-end: 0;\n  inset-inline: 0;\n  height: 2px;\n  background: var(--splash-accent);\n}\n\n.panel {\n  min-width: 0;\n}\n\n.panel:focus-visible {\n  outline: 2px solid var(--splash-focus);\n  outline-offset: 2px;\n}\n\n@media (forced-colors: active) {\n  .line {\n    background: Highlight;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/tabs/tabs.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "tabs",
+      "title": "Tabs",
+      "status": "preview",
+      "set": "core",
+      "job": "Switch between related sections.",
+      "notFor": [
+        {
+          "case": "Going to another page",
+          "use": "breadcrumb"
+        },
+        {
+          "case": "Changing how one thing is shown",
+          "use": "toggle-group"
+        }
+      ],
+      "accent": "This is the section you are looking at.",
+      "motion": {
+        "purpose": "change",
+        "explains": "The line moved to the section you chose.",
+        "maxMs": 180,
+        "reduced": "The line jumps to the new section."
+      },
+      "states": [
+        "default",
+        "hover",
+        "selected",
+        "focus",
+        "disabled"
+      ],
+      "keyboard": {
+        "Left / Right": "Move between tabs",
+        "Home / End": "First or last tab",
+        "Tab": "Move into the section"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

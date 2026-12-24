@@ -1,0 +1,27 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "textarea",
+  "title": "Text area",
+  "status": "preview",
+  "set": "core",
+  "job": "Enter longer text.",
+  "notFor": [
+    {
+      "case": "A single line",
+      "use": "input"
+    },
+    {
+      "case": "Text with formatting",
+      "use": "rich-text-editor"
+    }
+  ],
+  "accent": "Nothing, except the focus ring.",
+  "motion": null,
+  "states": [
+    "default",
+    "focus",
+    "error",
+    "disabled"
+  ],
+  "keyboard": {}
+}

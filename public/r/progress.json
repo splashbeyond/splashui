@@ -1,0 +1,59 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "title": "Progress",
+  "description": "Show how much is done.",
+  "dependencies": [
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/progress/progress.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Progress as ProgressPrimitive } from \"radix-ui\";\nimport styles from \"./progress.module.css\";\n\nexport type ProgressProps = {\n  label: ReactNode;\n  value: number;\n  max?: number;\n  /** How the amount is written, such as \"9 of 12 places\". */\n  valueText?: string;\n  className?: string;\n};\n\nexport function Progress({ label, value, max = 100, valueText, className }: ProgressProps) {\n  const shown = Math.min(Math.max(value, 0), max);\n  const text = valueText ?? `${Math.round((shown / max) * 100)}%`;\n  return (\n    <div className={[styles.progress, className].filter(Boolean).join(\" \")}>\n      <div className={styles.text}>\n        <span>{label}</span>\n        <span className={styles.value}>{text}</span>\n      </div>\n      <ProgressPrimitive.Root\n        className={styles.track}\n        value={shown}\n        max={max}\n        getValueLabel={() => text}\n        aria-label={typeof label === \"string\" ? label : text}\n      >\n        <ProgressPrimitive.Indicator className={styles.bar} style={{ scale: `${shown / max} 1` }} />\n      </ProgressPrimitive.Root>\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/progress/progress.tsx"
+    },
+    {
+      "path": "registry/components/progress/progress.module.css",
+      "content": ".progress {\n  display: grid;\n  gap: var(--splash-gap-related);\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-base);\n  line-height: var(--splash-text-base-line);\n}\n\n.text {\n  display: flex;\n  justify-content: space-between;\n  gap: var(--splash-gap-grouped);\n}\n\n.value {\n  color: var(--splash-muted-foreground);\n  font-variant-numeric: tabular-nums;\n}\n\n.track {\n  height: 4px;\n  overflow: hidden;\n  border-radius: var(--splash-radius-full);\n  background: color-mix(in srgb, var(--splash-foreground) 12%, transparent);\n}\n\n.bar {\n  height: 100%;\n  background: var(--splash-accent);\n  transform-origin: left;\n  transition: scale var(--splash-duration-slow) var(--splash-ease-out);\n}\n\n[dir=\"rtl\"] .bar {\n  transform-origin: right;\n}\n\n@media (forced-colors: active) {\n  .track {\n    border: 1px solid CanvasText;\n  }\n\n  .bar {\n    background: Highlight;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/progress/progress.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "progress",
+      "title": "Progress",
+      "status": "preview",
+      "set": "core",
+      "job": "Show how much is done.",
+      "notFor": [
+        {
+          "case": "A wait with no known length",
+          "use": "spinner"
+        },
+        {
+          "case": "A score or level",
+          "use": "gauge"
+        }
+      ],
+      "accent": "This much is done.",
+      "motion": {
+        "purpose": "progress",
+        "explains": "The bar grows as work is done.",
+        "maxMs": 240,
+        "reduced": "The bar jumps to its new length."
+      },
+      "states": [
+        "default",
+        "complete"
+      ],
+      "keyboard": {}
+    }
+  },
+  "type": "registry:ui"
+}

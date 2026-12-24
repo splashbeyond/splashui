@@ -1,0 +1,27 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "input",
+  "title": "Input",
+  "status": "preview",
+  "set": "core",
+  "job": "Enter a short line of text.",
+  "notFor": [
+    {
+      "case": "Longer text",
+      "use": "textarea"
+    },
+    {
+      "case": "Choosing from a known list",
+      "use": "select"
+    }
+  ],
+  "accent": "Nothing, except the focus ring.",
+  "motion": null,
+  "states": [
+    "default",
+    "focus",
+    "error",
+    "disabled"
+  ],
+  "keyboard": {}
+}

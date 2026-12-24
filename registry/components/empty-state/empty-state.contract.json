@@ -1,0 +1,26 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "empty-state",
+  "title": "Empty state",
+  "status": "preview",
+  "set": "core",
+  "job": "Explain why nothing is here and what to do next.",
+  "notFor": [
+    {
+      "case": "Content that is still loading",
+      "use": "skeleton"
+    },
+    {
+      "case": "Something that went wrong in a form",
+      "use": "form-field"
+    }
+  ],
+  "accent": "Nothing by itself. Its action can be the primary one in the view.",
+  "motion": null,
+  "states": [
+    "first use",
+    "no results",
+    "error"
+  ],
+  "keyboard": {}
+}

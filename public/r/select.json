@@ -1,0 +1,75 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "title": "Select",
+  "description": "Choose one from a known list.",
+  "dependencies": [
+    "lucide-react@^1.96.0",
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/form-field",
+    "@splashui/input"
+  ],
+  "files": [
+    {
+      "path": "registry/components/select/select.tsx",
+      "content": "\"use client\";\n\nimport { Check, ChevronDown } from \"lucide-react\";\nimport { Select as SelectPrimitive } from \"radix-ui\";\nimport { useFieldProps } from \"../form-field/form-field\";\nimport inputStyles from \"../input/input.module.css\";\nimport styles from \"./select.module.css\";\n\nexport type SelectOption = { value: string; label: string; disabled?: boolean };\n\nexport type SelectProps = {\n  options: SelectOption[];\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  placeholder?: string;\n  name?: string;\n  required?: boolean;\n  disabled?: boolean;\n  size?: \"sm\" | \"md\";\n  className?: string;\n  /** Needed when it isn't in a FormField. */\n  \"aria-label\"?: string;\n};\n\nexport function Select({ options, placeholder = \"Choose one\", size = \"md\", className, \"aria-label\": label, ...root }: SelectProps) {\n  const field = useFieldProps(label ? { \"aria-label\": label } : {});\n  return (\n    <SelectPrimitive.Root {...root}>\n      <SelectPrimitive.Trigger\n        {...field}\n        data-size={size}\n        className={[inputStyles.control, styles.trigger, className].filter(Boolean).join(\" \")}\n      >\n        <span className={styles.value}>\n          <SelectPrimitive.Value placeholder={placeholder} />\n        </span>\n        <SelectPrimitive.Icon asChild>\n          <ChevronDown className={styles.icon} />\n        </SelectPrimitive.Icon>\n      </SelectPrimitive.Trigger>\n      <SelectPrimitive.Portal>\n        <SelectPrimitive.Content position=\"popper\" sideOffset={6} collisionPadding={8} className={styles.list}>\n          <SelectPrimitive.Viewport>\n            {options.map((option) => (\n              <SelectPrimitive.Item key={option.value} value={option.value} disabled={option.disabled} className={styles.option}>\n                <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>\n                <SelectPrimitive.ItemIndicator className={styles.tick}>\n                  <Check className={styles.icon} />\n                </SelectPrimitive.ItemIndicator>\n              </SelectPrimitive.Item>\n            ))}\n          </SelectPrimitive.Viewport>\n        </SelectPrimitive.Content>\n      </SelectPrimitive.Portal>\n    </SelectPrimitive.Root>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/select/select.tsx"
+    },
+    {
+      "path": "registry/components/select/select.module.css",
+      "content": ".trigger {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--splash-space-2);\n  text-align: start;\n  cursor: pointer;\n}\n\n.value {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.icon {\n  display: block;\n  flex: none;\n  width: 16px;\n  height: 16px;\n  color: var(--splash-muted-foreground);\n}\n\n.list {\n  z-index: 60;\n  box-sizing: border-box;\n  min-width: var(--radix-select-trigger-width);\n  max-width: calc(100vw - var(--splash-space-4));\n  max-height: min(360px, var(--radix-select-content-available-height));\n  padding: var(--splash-space-1);\n  overflow: hidden auto;\n  border: 1px solid var(--splash-border);\n  border-radius: var(--splash-radius-md);\n  corner-shape: var(--splash-corner);\n  background: var(--splash-surface-raised);\n  box-shadow: var(--splash-shadow-float);\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-base);\n  line-height: var(--splash-text-base-line);\n  transform-origin: var(--radix-select-content-transform-origin);\n  transition:\n    opacity var(--splash-duration-standard) var(--splash-ease-out),\n    scale var(--splash-duration-standard) var(--splash-ease-out);\n}\n\n@starting-style {\n  .list {\n    opacity: 0;\n    scale: 0.97;\n  }\n}\n\n.option {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--splash-space-4);\n  box-sizing: border-box;\n  min-height: var(--splash-control-sm);\n  padding: var(--splash-space-1) var(--splash-space-2);\n  border-radius: var(--splash-radius-sm);\n  corner-shape: var(--splash-corner);\n  outline: none;\n  cursor: default;\n  user-select: none;\n}\n\n.option[data-highlighted] {\n  background: color-mix(in srgb, var(--splash-foreground) 8%, transparent);\n}\n\n.option[data-disabled] {\n  color: var(--splash-muted-foreground);\n  opacity: 0.6;\n}\n\n@media (pointer: coarse) {\n  .option {\n    min-height: var(--splash-tap-area);\n  }\n}\n\n@media (forced-colors: active) {\n  .option[data-highlighted] {\n    background: Highlight;\n    color: HighlightText;\n    forced-color-adjust: none;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/select/select.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "select",
+      "title": "Select",
+      "status": "preview",
+      "set": "core",
+      "job": "Choose one from a known list.",
+      "notFor": [
+        {
+          "case": "Running an action",
+          "use": "dropdown-menu"
+        },
+        {
+          "case": "Two or three short options",
+          "use": "toggle-group"
+        },
+        {
+          "case": "A long list people search",
+          "use": "combobox"
+        }
+      ],
+      "accent": "Nothing. A tick marks the chosen option.",
+      "motion": {
+        "purpose": "origin",
+        "explains": "The list opened from this control.",
+        "maxMs": 180,
+        "reduced": "The list appears instantly."
+      },
+      "states": [
+        "default",
+        "open",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "keyboard": {
+        "Space": "Open, or choose",
+        "Enter": "Open, or choose",
+        "Up / Down": "Move through the options",
+        "Type a letter": "Jump to an option",
+        "Escape": "Close without changing"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

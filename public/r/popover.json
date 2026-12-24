@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "title": "Popover",
+  "description": "Show a small set of controls.",
+  "dependencies": [
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/popover/popover.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport { Popover as PopoverPrimitive } from \"radix-ui\";\nimport styles from \"./popover.module.css\";\n\nexport const Popover = PopoverPrimitive.Root;\n\n/** Wraps your own button. */\nexport function PopoverTrigger(props: Omit<ComponentProps<typeof PopoverPrimitive.Trigger>, \"asChild\">) {\n  return <PopoverPrimitive.Trigger {...props} asChild />;\n}\n\n/** Wraps your own button. */\nexport function PopoverClose(props: Omit<ComponentProps<typeof PopoverPrimitive.Close>, \"asChild\">) {\n  return <PopoverPrimitive.Close {...props} asChild />;\n}\n\nexport type PopoverContentProps = Omit<ComponentProps<typeof PopoverPrimitive.Content>, \"asChild\"> & {\n  /** Says what the controls are for. */\n  \"aria-label\": string;\n};\n\nexport function PopoverContent({ className, ...props }: PopoverContentProps) {\n  return (\n    <PopoverPrimitive.Portal>\n      <PopoverPrimitive.Content\n        sideOffset={6}\n        collisionPadding={8}\n        {...props}\n        className={[styles.popover, className].filter(Boolean).join(\" \")}\n      />\n    </PopoverPrimitive.Portal>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/popover/popover.tsx"
+    },
+    {
+      "path": "registry/components/popover/popover.module.css",
+      "content": ".popover {\n  z-index: 50;\n  display: grid;\n  gap: var(--splash-gap-grouped);\n  box-sizing: border-box;\n  width: min(288px, calc(100vw - var(--splash-space-4)));\n  max-height: var(--radix-popover-content-available-height);\n  padding: var(--splash-space-4);\n  overflow-y: auto;\n  border: 1px solid var(--splash-border);\n  border-radius: var(--splash-radius-lg);\n  corner-shape: var(--splash-corner);\n  background: var(--splash-surface-raised);\n  box-shadow: var(--splash-shadow-float);\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-base);\n  line-height: var(--splash-text-base-line);\n  outline: none;\n  transform-origin: var(--radix-popover-content-transform-origin);\n  transition:\n    opacity var(--splash-duration-standard) var(--splash-ease-out),\n    scale var(--splash-duration-standard) var(--splash-ease-out);\n}\n\n@starting-style {\n  .popover {\n    opacity: 0;\n    scale: 0.97;\n  }\n}\n\n.popover:focus-visible {\n  outline: 2px solid var(--splash-focus);\n  outline-offset: 2px;\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/popover/popover.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "popover",
+      "title": "Popover",
+      "status": "preview",
+      "set": "core",
+      "job": "Show a small set of controls.",
+      "notFor": [
+        {
+          "case": "A list of actions",
+          "use": "dropdown-menu"
+        },
+        {
+          "case": "A few words about a control",
+          "use": "tooltip"
+        },
+        {
+          "case": "A task with several fields",
+          "use": "drawer"
+        }
+      ],
+      "accent": "Nothing by itself.",
+      "motion": {
+        "purpose": "origin",
+        "explains": "It opened from the control you pressed.",
+        "maxMs": 180,
+        "reduced": "It appears instantly."
+      },
+      "states": [
+        "open",
+        "closed",
+        "focus"
+      ],
+      "keyboard": {
+        "Escape": "Close and return to the trigger",
+        "Tab": "Move through the controls"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

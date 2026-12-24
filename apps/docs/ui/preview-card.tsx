@@ -20,8 +20,10 @@ import { DropdownMenuItem } from "../../../registry/components/dropdown-menu/dro
 import {
   FloatingButton, FloatingButtonGroup, FloatingButtonSeparator,
 } from "../../../registry/components/floating-button-group/floating-button-group";
+import { FormField } from "../../../registry/components/form-field/form-field";
 import { HoldToConfirm } from "../../../registry/components/hold-to-confirm/hold-to-confirm";
 import * as iconMorph from "../../../registry/components/icon-morph/icon-morph.examples";
+import { Input } from "../../../registry/components/input/input";
 import { Reactions } from "../../../registry/components/reactions/reactions";
 import { Spinner } from "../../../registry/components/spinner/spinner";
 import { SplitButton } from "../../../registry/components/split-button/split-button";
@@ -34,6 +36,15 @@ import { ToggleGroup, ToggleGroupItem } from "../../../registry/components/toggl
 import { Toggle } from "../../../registry/components/toggle/toggle";
 import { Tooltip } from "../../../registry/components/tooltip/tooltip";
 import { UserMenu } from "../../../registry/components/user-menu/user-menu";
+import * as drawer from "../../../registry/components/drawer/drawer.examples";
+import * as emptyState from "../../../registry/components/empty-state/empty-state.examples";
+import * as popover from "../../../registry/components/popover/popover.examples";
+import * as progressExample from "../../../registry/components/progress/progress.examples";
+import * as selectExample from "../../../registry/components/select/select.examples";
+import * as skeleton from "../../../registry/components/skeleton/skeleton.examples";
+import * as tabs from "../../../registry/components/tabs/tabs.examples";
+import * as textareaExample from "../../../registry/components/textarea/textarea.examples";
+import * as toast from "../../../registry/components/toast/toast.examples";
 import styles from "./gallery.module.css";
 import { useSiteTheme } from "./theme";
 
@@ -258,6 +269,51 @@ const scenes: Record<string, () => ReactNode> = {
         </Button>
       </Tooltip>
       <span className={styles.quiet}>Point at it, or press Tab</span>
+    </div>
+  ),
+  "form-field": () => (
+    <div className={styles.sheet}>
+      <FormField label="Distance" error="Enter a distance, such as 2 km.">
+        <Input defaultValue="far" />
+      </FormField>
+    </div>
+  ),
+  input: () => (
+    <div className={styles.sheet}>
+      <Input aria-label="Find a session" type="search" placeholder="Place or swimmer" />
+    </div>
+  ),
+  textarea: () => (
+    <div className={styles.sheet}>
+      <textareaExample.InAField />
+    </div>
+  ),
+  select: () => (
+    <div className={styles.sheet}>
+      <selectExample.InAField />
+    </div>
+  ),
+  tabs: () => (
+    <div className={styles.sheet}>
+      <tabs.Sections />
+    </div>
+  ),
+  drawer: () => <drawer.EditBesideThePage />,
+  popover: () => <popover.Filters />,
+  toast: () => <toast.WithUndo />,
+  progress: () => (
+    <div className={styles.sheet}>
+      <progressExample.PlacesTaken />
+    </div>
+  ),
+  skeleton: () => (
+    <div className={styles.sheet}>
+      <skeleton.SameSizeAsTheContent />
+    </div>
+  ),
+  "empty-state": () => (
+    <div className={styles.sheet}>
+      <emptyState.FirstUse />
     </div>
   ),
   spinner: () => (

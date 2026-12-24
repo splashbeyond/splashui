@@ -1,0 +1,61 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "Hold space while content loads.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@splashui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/skeleton/skeleton.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport styles from \"./skeleton.module.css\";\n\nexport type SkeletonProps = {\n  loading: boolean;\n  /** The real content, or text of a likely length. The bar takes its exact size, so nothing jumps. */\n  children: ReactNode;\n  className?: string;\n};\n\n/** Goes around each piece of text. Put `aria-busy` on the region that is loading. */\nexport function Skeleton({ loading, children, className }: SkeletonProps) {\n  if (!loading) return children;\n  return (\n    <span className={[styles.skeleton, className].filter(Boolean).join(\" \")} aria-hidden=\"true\" inert>\n      {children}\n    </span>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/skeleton/skeleton.tsx"
+    },
+    {
+      "path": "registry/components/skeleton/skeleton.module.css",
+      "content": ".skeleton {\n  border-radius: var(--splash-radius-sm);\n  corner-shape: var(--splash-corner);\n  background: color-mix(in srgb, var(--splash-foreground) 10%, transparent);\n  box-decoration-break: clone;\n  color: transparent;\n  user-select: none;\n  animation: wait 1600ms var(--splash-ease-in-out) infinite alternate;\n}\n\n.skeleton * {\n  visibility: hidden;\n}\n\n@keyframes wait {\n  to {\n    opacity: 0.45;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .skeleton {\n    animation: none;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/skeleton/skeleton.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "skeleton",
+      "title": "Skeleton",
+      "status": "preview",
+      "set": "core",
+      "job": "Hold space while content loads.",
+      "notFor": [
+        {
+          "case": "A short wait after a press",
+          "use": "spinner"
+        },
+        {
+          "case": "Work with a known length",
+          "use": "progress"
+        },
+        {
+          "case": "Nothing to show",
+          "use": "empty-state"
+        }
+      ],
+      "accent": "Nothing.",
+      "motion": {
+        "purpose": "progress",
+        "explains": "Something is on its way to this exact spot.",
+        "maxMs": 1600,
+        "reduced": "The bars stay still."
+      },
+      "states": [
+        "loading",
+        "loaded"
+      ],
+      "keyboard": {}
+    }
+  },
+  "type": "registry:ui"
+}

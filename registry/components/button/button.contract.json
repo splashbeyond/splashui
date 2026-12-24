@@ -22,9 +22,9 @@
   "accent": "This is the main action in the view.",
   "motion": {
     "purpose": "response",
-    "explains": "The button gives slightly, so you know the press was received.",
-    "maxMs": 80,
-    "reduced": "Nothing moves. The background still changes, and the loading ring stands still."
+    "explains": "The button goes in as you press and comes back out. Important buttons go in further.",
+    "maxMs": 180,
+    "reduced": "Nothing moves. The shade still appears, and the loading ring stands still."
   },
   "states": [
     "default",

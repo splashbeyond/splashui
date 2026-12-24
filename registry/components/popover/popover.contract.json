@@ -1,0 +1,38 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "popover",
+  "title": "Popover",
+  "status": "preview",
+  "set": "core",
+  "job": "Show a small set of controls.",
+  "notFor": [
+    {
+      "case": "A list of actions",
+      "use": "dropdown-menu"
+    },
+    {
+      "case": "A few words about a control",
+      "use": "tooltip"
+    },
+    {
+      "case": "A task with several fields",
+      "use": "drawer"
+    }
+  ],
+  "accent": "Nothing by itself.",
+  "motion": {
+    "purpose": "origin",
+    "explains": "It opened from the control you pressed.",
+    "maxMs": 180,
+    "reduced": "It appears instantly."
+  },
+  "states": [
+    "open",
+    "closed",
+    "focus"
+  ],
+  "keyboard": {
+    "Escape": "Close and return to the trigger",
+    "Tab": "Move through the controls"
+  }
+}

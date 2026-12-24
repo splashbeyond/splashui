@@ -1,0 +1,15 @@
+.textarea {
+  display: block;
+  max-height: 320px;
+  padding-block: var(--splash-space-2);
+  field-sizing: content;
+  resize: vertical;
+}
+
+/* Sizing to content ignores rows, so three lines are held open here. */
+@supports (field-sizing: content) {
+  .textarea {
+    min-height: calc(3lh + 2 * var(--splash-space-2) + 2px);
+    resize: none;
+  }
+}

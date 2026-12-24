@@ -1,0 +1,38 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "toast",
+  "title": "Toast",
+  "status": "preview",
+  "set": "core",
+  "job": "Confirm something that just happened.",
+  "notFor": [
+    {
+      "case": "A decision people must make",
+      "use": "dialog"
+    },
+    {
+      "case": "An error in a form",
+      "use": "form-field"
+    },
+    {
+      "case": "Several messages to work through",
+      "use": "toast-stack"
+    }
+  ],
+  "accent": "Nothing.",
+  "motion": {
+    "purpose": "origin",
+    "explains": "A message arrived from the edge of the screen.",
+    "maxMs": 240,
+    "reduced": "The message appears instantly."
+  },
+  "states": [
+    "open",
+    "closed",
+    "focus"
+  ],
+  "keyboard": {
+    "F8": "Jump to the message",
+    "Escape": "Close it"
+  }
+}

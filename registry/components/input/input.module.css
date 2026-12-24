@@ -1,0 +1,75 @@
+.control {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--splash-control-md);
+  margin: 0;
+  padding: var(--splash-space-1) var(--splash-space-3);
+  border: 1px solid var(--splash-control-border);
+  border-radius: var(--splash-radius-md);
+  corner-shape: var(--splash-corner);
+  background: var(--splash-background);
+  color: var(--splash-foreground);
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-base);
+  line-height: var(--splash-text-base-line);
+}
+
+.control[data-size="sm"] {
+  min-height: var(--splash-control-sm);
+}
+
+.control::placeholder,
+.control[data-placeholder] {
+  color: var(--splash-muted-foreground);
+  opacity: 1;
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--splash-danger);
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--splash-focus);
+  outline-offset: 1px;
+}
+
+.control:disabled {
+  border-color: var(--splash-border);
+  background: var(--splash-surface);
+  color: var(--splash-muted-foreground);
+  cursor: not-allowed;
+}
+
+.withIcon {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.withIcon .control {
+  padding-inline-start: var(--splash-space-8);
+}
+
+.icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--splash-space-3);
+  display: grid;
+  place-items: center;
+  color: var(--splash-muted-foreground);
+  pointer-events: none;
+}
+
+.icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Phones zoom in on anything smaller than this when you tap it. */
+@media (pointer: coarse) {
+  .control {
+    min-height: var(--splash-tap-area);
+    font-size: 1rem;
+  }
+}

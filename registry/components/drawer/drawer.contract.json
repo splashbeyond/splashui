@@ -1,0 +1,34 @@
+{
+  "$schema": "../../contract.schema.json",
+  "name": "drawer",
+  "title": "Drawer",
+  "status": "preview",
+  "set": "core",
+  "job": "Work beside the current page.",
+  "notFor": [
+    {
+      "case": "A decision that stops everything else",
+      "use": "dialog"
+    },
+    {
+      "case": "A few controls for one item",
+      "use": "popover"
+    }
+  ],
+  "accent": "Nothing by itself. The primary button inside it carries the accent.",
+  "motion": {
+    "purpose": "origin",
+    "explains": "The panel came from the edge it is attached to.",
+    "maxMs": 240,
+    "reduced": "The panel appears instantly."
+  },
+  "states": [
+    "open",
+    "closed",
+    "focus"
+  ],
+  "keyboard": {
+    "Escape": "Close and return to the trigger",
+    "Tab": "Move through the panel, then the page"
+  }
+}

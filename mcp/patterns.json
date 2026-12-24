@@ -1,0 +1,90 @@
+{
+  "landing": {
+    "for": "Someone who hasn't decided yet.",
+    "first": "One specific claim or a live fact, with the thing itself beside or beneath it.",
+    "regions": ["Quiet header with one button at most", "Opening with the claim, one primary action and the real product or subject", "Two to four sections that each answer one doubt, each with a different composition", "The practical facts: when, where, how much", "One closing action, then a footer"],
+    "gaps": { "claim to its text": "grouped", "text to the action": "separate", "one section to the next": "section, or larger on wide screens" },
+    "primary": "The one step that starts things. Repeat it at the end as a secondary button.",
+    "states": ["Text still fits when the headline is twice as long", "Live facts that failed to load"],
+    "components": ["button", "tabs", "progress"],
+    "avoid": ["Three equal boxes with icons", "Invented logos, numbers or reviews", "Every section centred", "Small capitals above every heading"],
+    "phone": "The claim, the action and the first real detail all fit before scrolling."
+  },
+  "today": {
+    "for": "Someone checking what matters now, often in a hurry.",
+    "first": "The answer to the question they opened the app to ask, in the largest type on the screen.",
+    "regions": ["Navigation", "The answer, with the one action it leads to", "What happens next, in order of time", "Anything that needs a decision"],
+    "gaps": { "a figure to its unit": "attached", "rows": "grouped", "one group to the next": "separate" },
+    "primary": "The action that follows from the answer. On a quiet day there may be none.",
+    "states": ["Nothing on today", "The figure is out of date: say when it was measured", "Loading in the same space"],
+    "components": ["button", "progress", "avatar", "toast", "skeleton"],
+    "avoid": ["A row of equal number cards", "A greeting as the heading", "Charts nobody acts on"],
+    "phone": "The answer comes first. Navigation moves to the bottom."
+  },
+  "list": {
+    "for": "Someone finding one thing among many.",
+    "first": "The items. Controls stay smaller than what they control.",
+    "regions": ["Page name and the action that adds an item", "Search and filters in one row beside the list", "Rows with the same order of parts, grouped by something useful such as the day"],
+    "gaps": { "a title to its detail": "attached", "controls": "related", "controls to the list": "grouped", "one group to the next": "separate" },
+    "primary": "Adding an item, if this person can. Otherwise none.",
+    "states": ["Nothing yet, with a way to start", "No results, with a way to clear", "Loading rows of the same height", "Very long names", "A failed load, with a retry"],
+    "components": ["input", "select", "toggle-group", "popover", "empty-state", "skeleton", "swipe-actions", "context-menu"],
+    "avoid": ["A card around every item", "A badge on every row", "Only the title being clickable", "Clearing the list while it refreshes"],
+    "phone": "Whole rows are at least 44px tall and open the item."
+  },
+  "detail": {
+    "for": "Someone deciding about one thing.",
+    "first": "What it is, then the fact that decides it.",
+    "regions": ["A way back that keeps their place in the list", "Name and deciding facts", "One primary action close to those facts", "Supporting sections, in the order people ask"],
+    "gaps": { "a label to its value": "attached", "facts": "grouped", "sections": "separate" },
+    "primary": "The decision, such as Join. After it is made, show the result and offer the way out quietly.",
+    "states": ["Full or closed", "Already decided", "Cancelled", "Missing optional facts"],
+    "components": ["button", "action-swap", "action-button", "tabs", "progress", "confirm-morph", "avatar", "drawer"],
+    "avoid": ["Every fact in its own box", "The action far below the facts", "A dialog for something that can be undone"],
+    "phone": "The primary action stays in reach at the bottom."
+  },
+  "inbox": {
+    "for": "Someone clearing what needs them.",
+    "first": "What is unread.",
+    "regions": ["Messages", "The open message beside them on wide screens", "Reply at the end of the message"],
+    "gaps": { "sender to subject": "attached", "messages": "a hairline instead of a gap", "message to reply": "separate" },
+    "primary": "Reply, once a message is open.",
+    "states": ["All done", "Nothing selected", "A reply that failed to send keeps its text"],
+    "components": ["swipe-actions", "reactions", "textarea", "action-button", "toast", "avatar", "empty-state"],
+    "avoid": ["Opening messages in a dialog", "Asking before archiving instead of offering undo"],
+    "phone": "The list, then the message as its own screen with a way back."
+  },
+  "form": {
+    "for": "Someone giving information to get something done.",
+    "first": "What they get at the end.",
+    "regions": ["Name of the task", "Fields in the order people think, grouped by topic", "One primary action after the last field"],
+    "gaps": { "a label to its field": "attached", "fields": "grouped", "groups": "separate" },
+    "primary": "The result, in its own words, such as Publish session.",
+    "states": ["Errors beside their fields, in space already kept for them", "Saving", "Saved", "Leaving with unsaved changes"],
+    "components": ["form-field", "input", "textarea", "select", "switch", "action-button"],
+    "avoid": ["Two columns of unrelated fields", "Hints that repeat the label", "Turning the button off without saying why"],
+    "phone": "One column, and the right keyboard for each field."
+  },
+  "settings": {
+    "for": "Someone changing one thing and leaving.",
+    "first": "Group names they can scan.",
+    "regions": ["Group names down one side, with their settings beside them", "Risky actions last, on their own"],
+    "gaps": { "a setting to its explanation": "attached", "settings": "grouped", "groups": "section" },
+    "primary": "None when changes save by themselves. Say that they do.",
+    "states": ["Saving one setting", "A change that failed goes back and says why"],
+    "components": ["switch", "select", "form-field", "input", "theme-switch", "hold-to-confirm", "toast"],
+    "avoid": ["A box around every group", "A Save button far from the change", "Explaining the obvious"],
+    "phone": "Group names sit above their settings."
+  },
+  "editor": {
+    "for": "Someone making something and watching it change.",
+    "first": "The thing they are making, as large as it can be.",
+    "regions": ["A slim bar with the name and Publish", "The canvas", "Controls for the selected thing, on one side"],
+    "gaps": { "a control to its label": "related", "controls": "grouped", "control groups": "separate" },
+    "primary": "Publish or save, once.",
+    "states": ["Unsaved changes", "Published, with a link", "Undo and redo with nothing left"],
+    "components": ["floating-button-group", "toggle-group", "split-button", "switch", "tooltip", "input", "copy-button"],
+    "avoid": ["Controls that change nothing yet", "A preview smaller than its controls", "A separate preview step"],
+    "phone": "The canvas stays in view above the controls."
+  }
+}

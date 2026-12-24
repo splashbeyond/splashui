@@ -1,0 +1,34 @@
+.field {
+  display: grid;
+  gap: var(--splash-gap-attached);
+  min-width: 0;
+  color: var(--splash-foreground);
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-base);
+  line-height: var(--splash-text-base-line);
+}
+
+.label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--splash-gap-related);
+  font-weight: var(--splash-weight-medium);
+}
+
+.optional {
+  color: var(--splash-muted-foreground);
+  font-weight: var(--splash-weight-regular);
+}
+
+/* A line is always there, so an error never pushes the page down. */
+.message {
+  min-height: var(--splash-text-sm-line);
+  margin: 0;
+  color: var(--splash-muted-foreground);
+  font-size: var(--splash-text-sm);
+  line-height: var(--splash-text-sm-line);
+}
+
+.message[data-error] {
+  color: var(--splash-danger);
+}

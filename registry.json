@@ -243,9 +243,9 @@
           "accent": "This is the main action in the view.",
           "motion": {
             "purpose": "response",
-            "explains": "The button gives slightly, so you know the press was received.",
-            "maxMs": 80,
-            "reduced": "Nothing moves. The background still changes, and the loading ring stands still."
+            "explains": "The button goes in as you press and comes back out. Important buttons go in further.",
+            "maxMs": 180,
+            "reduced": "Nothing moves. The shade still appears, and the loading ring stands still."
           },
           "states": [
             "default",
@@ -559,6 +559,68 @@
       }
     },
     {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Work beside the current page.",
+      "dependencies": [
+        "lucide-react@^1.96.0",
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/drawer/drawer.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/drawer/drawer.tsx"
+        },
+        {
+          "path": "registry/components/drawer/drawer.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/drawer/drawer.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "drawer",
+          "title": "Drawer",
+          "status": "preview",
+          "set": "core",
+          "job": "Work beside the current page.",
+          "notFor": [
+            {
+              "case": "A decision that stops everything else",
+              "use": "dialog"
+            },
+            {
+              "case": "A few controls for one item",
+              "use": "popover"
+            }
+          ],
+          "accent": "Nothing by itself. The primary button inside it carries the accent.",
+          "motion": {
+            "purpose": "origin",
+            "explains": "The panel came from the edge it is attached to.",
+            "maxMs": 240,
+            "reduced": "The panel appears instantly."
+          },
+          "states": [
+            "open",
+            "closed",
+            "focus"
+          ],
+          "keyboard": {
+            "Escape": "Close and return to the trigger",
+            "Tab": "Move through the panel, then the page"
+          }
+        }
+      }
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown menu",
@@ -620,6 +682,56 @@
             "ArrowUp": "Previous item",
             "Escape": "Close and return to the trigger"
           }
+        }
+      }
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "Explain why nothing is here and what to do next.",
+      "dependencies": [],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/empty-state/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/empty-state/empty-state.tsx"
+        },
+        {
+          "path": "registry/components/empty-state/empty-state.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/empty-state/empty-state.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "empty-state",
+          "title": "Empty state",
+          "status": "preview",
+          "set": "core",
+          "job": "Explain why nothing is here and what to do next.",
+          "notFor": [
+            {
+              "case": "Content that is still loading",
+              "use": "skeleton"
+            },
+            {
+              "case": "Something that went wrong in a form",
+              "use": "form-field"
+            }
+          ],
+          "accent": "Nothing by itself. Its action can be the primary one in the view.",
+          "motion": null,
+          "states": [
+            "first use",
+            "no results",
+            "error"
+          ],
+          "keyboard": {}
         }
       }
     },
@@ -686,6 +798,56 @@
             "Enter": "Press",
             "Space": "Press"
           }
+        }
+      }
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "Form field",
+      "description": "Give a control its label, hint and error.",
+      "dependencies": [],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/form-field/form-field.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/form-field/form-field.tsx"
+        },
+        {
+          "path": "registry/components/form-field/form-field.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/form-field/form-field.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "form-field",
+          "title": "Form field",
+          "status": "preview",
+          "set": "core",
+          "job": "Give a control its label, hint and error.",
+          "notFor": [
+            {
+              "case": "A setting that turns on or off",
+              "use": "switch"
+            },
+            {
+              "case": "A label for an icon",
+              "use": "tooltip"
+            }
+          ],
+          "accent": "Nothing. An error uses the danger colour, and always says what to do.",
+          "motion": null,
+          "states": [
+            "default",
+            "error",
+            "optional"
+          ],
+          "keyboard": {}
         }
       }
     },
@@ -806,6 +968,178 @@
       }
     },
     {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Enter a short line of text.",
+      "dependencies": [],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/form-field"
+      ],
+      "files": [
+        {
+          "path": "registry/components/input/input.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/input/input.tsx"
+        },
+        {
+          "path": "registry/components/input/input.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/input/input.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "input",
+          "title": "Input",
+          "status": "preview",
+          "set": "core",
+          "job": "Enter a short line of text.",
+          "notFor": [
+            {
+              "case": "Longer text",
+              "use": "textarea"
+            },
+            {
+              "case": "Choosing from a known list",
+              "use": "select"
+            }
+          ],
+          "accent": "Nothing, except the focus ring.",
+          "motion": null,
+          "states": [
+            "default",
+            "focus",
+            "error",
+            "disabled"
+          ],
+          "keyboard": {}
+        }
+      }
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Show a small set of controls.",
+      "dependencies": [
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/popover/popover.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/popover/popover.tsx"
+        },
+        {
+          "path": "registry/components/popover/popover.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/popover/popover.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "popover",
+          "title": "Popover",
+          "status": "preview",
+          "set": "core",
+          "job": "Show a small set of controls.",
+          "notFor": [
+            {
+              "case": "A list of actions",
+              "use": "dropdown-menu"
+            },
+            {
+              "case": "A few words about a control",
+              "use": "tooltip"
+            },
+            {
+              "case": "A task with several fields",
+              "use": "drawer"
+            }
+          ],
+          "accent": "Nothing by itself.",
+          "motion": {
+            "purpose": "origin",
+            "explains": "It opened from the control you pressed.",
+            "maxMs": 180,
+            "reduced": "It appears instantly."
+          },
+          "states": [
+            "open",
+            "closed",
+            "focus"
+          ],
+          "keyboard": {
+            "Escape": "Close and return to the trigger",
+            "Tab": "Move through the controls"
+          }
+        }
+      }
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Show how much is done.",
+      "dependencies": [
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/progress/progress.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/progress/progress.tsx"
+        },
+        {
+          "path": "registry/components/progress/progress.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/progress/progress.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "progress",
+          "title": "Progress",
+          "status": "preview",
+          "set": "core",
+          "job": "Show how much is done.",
+          "notFor": [
+            {
+              "case": "A wait with no known length",
+              "use": "spinner"
+            },
+            {
+              "case": "A score or level",
+              "use": "gauge"
+            }
+          ],
+          "accent": "This much is done.",
+          "motion": {
+            "purpose": "progress",
+            "explains": "The bar grows as work is done.",
+            "maxMs": 240,
+            "reduced": "The bar jumps to its new length."
+          },
+          "states": [
+            "default",
+            "complete"
+          ],
+          "keyboard": {}
+        }
+      }
+    },
+    {
       "name": "reactions",
       "type": "registry:ui",
       "title": "Reactions",
@@ -868,6 +1202,136 @@
             "Tab": "Move between reactions",
             "Escape": "Close the picker"
           }
+        }
+      }
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Choose one from a known list.",
+      "dependencies": [
+        "lucide-react@^1.96.0",
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/form-field",
+        "splashbeyond/splashui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/select/select.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/select/select.tsx"
+        },
+        {
+          "path": "registry/components/select/select.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/select/select.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "select",
+          "title": "Select",
+          "status": "preview",
+          "set": "core",
+          "job": "Choose one from a known list.",
+          "notFor": [
+            {
+              "case": "Running an action",
+              "use": "dropdown-menu"
+            },
+            {
+              "case": "Two or three short options",
+              "use": "toggle-group"
+            },
+            {
+              "case": "A long list people search",
+              "use": "combobox"
+            }
+          ],
+          "accent": "Nothing. A tick marks the chosen option.",
+          "motion": {
+            "purpose": "origin",
+            "explains": "The list opened from this control.",
+            "maxMs": 180,
+            "reduced": "The list appears instantly."
+          },
+          "states": [
+            "default",
+            "open",
+            "focus",
+            "error",
+            "disabled"
+          ],
+          "keyboard": {
+            "Space": "Open, or choose",
+            "Enter": "Open, or choose",
+            "Up / Down": "Move through the options",
+            "Type a letter": "Jump to an option",
+            "Escape": "Close without changing"
+          }
+        }
+      }
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Hold space while content loads.",
+      "dependencies": [],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/skeleton/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/skeleton/skeleton.tsx"
+        },
+        {
+          "path": "registry/components/skeleton/skeleton.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/skeleton/skeleton.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "skeleton",
+          "title": "Skeleton",
+          "status": "preview",
+          "set": "core",
+          "job": "Hold space while content loads.",
+          "notFor": [
+            {
+              "case": "A short wait after a press",
+              "use": "spinner"
+            },
+            {
+              "case": "Work with a known length",
+              "use": "progress"
+            },
+            {
+              "case": "Nothing to show",
+              "use": "empty-state"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": {
+            "purpose": "progress",
+            "explains": "Something is on its way to this exact spot.",
+            "maxMs": 1600,
+            "reduced": "The bars stay still."
+          },
+          "states": [
+            "loading",
+            "loaded"
+          ],
+          "keyboard": {}
         }
       }
     },
@@ -1112,6 +1576,123 @@
       }
     },
     {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switch between related sections.",
+      "dependencies": [
+        "motion@^15.0.3",
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/tabs/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/tabs/tabs.tsx"
+        },
+        {
+          "path": "registry/components/tabs/tabs.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/tabs/tabs.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "tabs",
+          "title": "Tabs",
+          "status": "preview",
+          "set": "core",
+          "job": "Switch between related sections.",
+          "notFor": [
+            {
+              "case": "Going to another page",
+              "use": "breadcrumb"
+            },
+            {
+              "case": "Changing how one thing is shown",
+              "use": "toggle-group"
+            }
+          ],
+          "accent": "This is the section you are looking at.",
+          "motion": {
+            "purpose": "change",
+            "explains": "The line moved to the section you chose.",
+            "maxMs": 180,
+            "reduced": "The line jumps to the new section."
+          },
+          "states": [
+            "default",
+            "hover",
+            "selected",
+            "focus",
+            "disabled"
+          ],
+          "keyboard": {
+            "Left / Right": "Move between tabs",
+            "Home / End": "First or last tab",
+            "Tab": "Move into the section"
+          }
+        }
+      }
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Text area",
+      "description": "Enter longer text.",
+      "dependencies": [],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/form-field",
+        "splashbeyond/splashui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/textarea/textarea.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/textarea/textarea.tsx"
+        },
+        {
+          "path": "registry/components/textarea/textarea.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/textarea/textarea.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "textarea",
+          "title": "Text area",
+          "status": "preview",
+          "set": "core",
+          "job": "Enter longer text.",
+          "notFor": [
+            {
+              "case": "A single line",
+              "use": "input"
+            },
+            {
+              "case": "Text with formatting",
+              "use": "rich-text-editor"
+            }
+          ],
+          "accent": "Nothing, except the focus ring.",
+          "motion": null,
+          "states": [
+            "default",
+            "focus",
+            "error",
+            "disabled"
+          ],
+          "keyboard": {}
+        }
+      }
+    },
+    {
       "name": "theme-switch",
       "type": "registry:ui",
       "title": "Theme switch",
@@ -1266,6 +1847,72 @@
           "keyboard": {
             "Enter": "Press",
             "Space": "Press"
+          }
+        }
+      }
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Confirm something that just happened.",
+      "dependencies": [
+        "lucide-react@^1.96.0",
+        "radix-ui@^1.9.1"
+      ],
+      "registryDependencies": [
+        "splashbeyond/splashui/foundation",
+        "splashbeyond/splashui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/toast/toast.tsx",
+          "type": "registry:ui",
+          "target": "@components/splashui/toast/toast.tsx"
+        },
+        {
+          "path": "registry/components/toast/toast.module.css",
+          "type": "registry:ui",
+          "target": "@components/splashui/toast/toast.module.css"
+        }
+      ],
+      "meta": {
+        "contract": {
+          "$schema": "../../contract.schema.json",
+          "name": "toast",
+          "title": "Toast",
+          "status": "preview",
+          "set": "core",
+          "job": "Confirm something that just happened.",
+          "notFor": [
+            {
+              "case": "A decision people must make",
+              "use": "dialog"
+            },
+            {
+              "case": "An error in a form",
+              "use": "form-field"
+            },
+            {
+              "case": "Several messages to work through",
+              "use": "toast-stack"
+            }
+          ],
+          "accent": "Nothing.",
+          "motion": {
+            "purpose": "origin",
+            "explains": "A message arrived from the edge of the screen.",
+            "maxMs": 240,
+            "reduced": "The message appears instantly."
+          },
+          "states": [
+            "open",
+            "closed",
+            "focus"
+          ],
+          "keyboard": {
+            "F8": "Jump to the message",
+            "Escape": "Close it"
           }
         }
       }

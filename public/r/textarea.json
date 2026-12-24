@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "title": "Text area",
+  "description": "Enter longer text.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/form-field",
+    "@splashui/input"
+  ],
+  "files": [
+    {
+      "path": "registry/components/textarea/textarea.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport { useFieldProps } from \"../form-field/form-field\";\nimport inputStyles from \"../input/input.module.css\";\nimport styles from \"./textarea.module.css\";\n\nexport type TextareaProps = ComponentProps<\"textarea\">;\n\n/** Grows with the text where the browser can, so nobody has to drag a corner. */\nexport function Textarea({ rows = 3, className, ...props }: TextareaProps) {\n  return (\n    <textarea\n      {...useFieldProps(props)}\n      rows={rows}\n      className={[inputStyles.control, styles.textarea, className].filter(Boolean).join(\" \")}\n    />\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/textarea/textarea.tsx"
+    },
+    {
+      "path": "registry/components/textarea/textarea.module.css",
+      "content": ".textarea {\n  display: block;\n  max-height: 320px;\n  padding-block: var(--splash-space-2);\n  field-sizing: content;\n  resize: vertical;\n}\n\n/* Sizing to content ignores rows, so three lines are held open here. */\n@supports (field-sizing: content) {\n  .textarea {\n    min-height: calc(3lh + 2 * var(--splash-space-2) + 2px);\n    resize: none;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/textarea/textarea.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "textarea",
+      "title": "Text area",
+      "status": "preview",
+      "set": "core",
+      "job": "Enter longer text.",
+      "notFor": [
+        {
+          "case": "A single line",
+          "use": "input"
+        },
+        {
+          "case": "Text with formatting",
+          "use": "rich-text-editor"
+        }
+      ],
+      "accent": "Nothing, except the focus ring.",
+      "motion": null,
+      "states": [
+        "default",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "keyboard": {}
+    }
+  },
+  "type": "registry:ui"
+}

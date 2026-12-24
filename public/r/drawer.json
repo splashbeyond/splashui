@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "Work beside the current page.",
+  "dependencies": [
+    "lucide-react@^1.96.0",
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/components/drawer/drawer.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport { X } from \"lucide-react\";\nimport { Dialog as DialogPrimitive } from \"radix-ui\";\nimport { Button } from \"../button/button\";\nimport styles from \"./drawer.module.css\";\n\nexport type DrawerProps = Omit<ComponentProps<typeof DialogPrimitive.Root>, \"modal\">;\n\n/** Leaves the page usable, so people can look things up while they work. */\nexport function Drawer(props: DrawerProps) {\n  return <DialogPrimitive.Root {...props} modal={false} />;\n}\n\n/** Wraps your own button. */\nexport function DrawerTrigger(props: Omit<ComponentProps<typeof DialogPrimitive.Trigger>, \"asChild\">) {\n  return <DialogPrimitive.Trigger {...props} asChild />;\n}\n\n/** Wraps your own button. */\nexport function DrawerClose(props: Omit<ComponentProps<typeof DialogPrimitive.Close>, \"asChild\">) {\n  return <DialogPrimitive.Close {...props} asChild />;\n}\n\nexport type DrawerContentProps = Omit<ComponentProps<typeof DialogPrimitive.Content>, \"title\" | \"asChild\"> & {\n  /** Names the job, and the panel for screen readers. */\n  title: ReactNode;\n  description?: ReactNode;\n  /** Stays in view while the content scrolls. The primary action goes last. */\n  footer?: ReactNode;\n  closeLabel?: string;\n};\n\nexport function DrawerContent({ title, description, footer, closeLabel = \"Close\", children, className, ...props }: DrawerContentProps) {\n  return (\n    <DialogPrimitive.Portal>\n      <DialogPrimitive.Content\n        onInteractOutside={(event) => event.preventDefault()}\n        {...(description ? {} : { \"aria-describedby\": undefined })}\n        {...props}\n        className={[styles.drawer, className].filter(Boolean).join(\" \")}\n      >\n        <div className={styles.header}>\n          <div className={styles.text}>\n            <DialogPrimitive.Title className={styles.title}>{title}</DialogPrimitive.Title>\n            {description && <DialogPrimitive.Description className={styles.description}>{description}</DialogPrimitive.Description>}\n          </div>\n          <DialogPrimitive.Close asChild>\n            <Button iconOnly variant=\"quiet\" aria-label={closeLabel}>\n              <X />\n            </Button>\n          </DialogPrimitive.Close>\n        </div>\n        <div className={styles.body}>{children}</div>\n        {footer && <div className={styles.footer}>{footer}</div>}\n      </DialogPrimitive.Content>\n    </DialogPrimitive.Portal>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/drawer/drawer.tsx"
+    },
+    {
+      "path": "registry/components/drawer/drawer.module.css",
+      "content": ".drawer {\n  position: fixed;\n  inset-block: 0;\n  inset-inline-end: 0;\n  z-index: 45;\n  display: flex;\n  flex-direction: column;\n  box-sizing: border-box;\n  width: min(400px, 100%);\n  border-inline-start: 1px solid var(--splash-border);\n  background: var(--splash-surface-raised);\n  box-shadow: var(--splash-shadow-float);\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-base);\n  line-height: var(--splash-text-base-line);\n  outline: none;\n  animation: open var(--splash-duration-slow) var(--splash-ease-out);\n}\n\n.drawer[data-state=\"closed\"] {\n  animation: close var(--splash-duration-standard) var(--splash-ease-out) forwards;\n}\n\n[dir=\"rtl\"] .drawer {\n  --drawer-from: -100%;\n}\n\n.drawer:focus-visible {\n  outline: 2px solid var(--splash-focus);\n  outline-offset: -2px;\n}\n\n.header {\n  display: flex;\n  align-items: start;\n  justify-content: space-between;\n  gap: var(--splash-gap-grouped);\n  padding: var(--splash-space-6) var(--splash-space-4) var(--splash-space-4) var(--splash-space-6);\n}\n\n.text {\n  display: grid;\n  gap: var(--splash-gap-attached);\n  min-width: 0;\n}\n\n.title {\n  margin: 0;\n  font-size: var(--splash-text-lg);\n  font-weight: var(--splash-weight-medium);\n  line-height: var(--splash-text-lg-line);\n}\n\n.description {\n  margin: 0;\n  color: var(--splash-muted-foreground);\n}\n\n.body {\n  flex: 1;\n  min-height: 0;\n  padding: var(--splash-space-2) var(--splash-space-6) var(--splash-space-6);\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.footer {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: var(--splash-space-3);\n  padding: var(--splash-space-4) var(--splash-space-6);\n  border-block-start: 1px solid var(--splash-border);\n}\n\n@keyframes open {\n  from {\n    transform: translateX(var(--drawer-from, 100%));\n  }\n}\n\n@keyframes close {\n  to {\n    transform: translateX(var(--drawer-from, 100%));\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/drawer/drawer.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "drawer",
+      "title": "Drawer",
+      "status": "preview",
+      "set": "core",
+      "job": "Work beside the current page.",
+      "notFor": [
+        {
+          "case": "A decision that stops everything else",
+          "use": "dialog"
+        },
+        {
+          "case": "A few controls for one item",
+          "use": "popover"
+        }
+      ],
+      "accent": "Nothing by itself. The primary button inside it carries the accent.",
+      "motion": {
+        "purpose": "origin",
+        "explains": "The panel came from the edge it is attached to.",
+        "maxMs": 240,
+        "reduced": "The panel appears instantly."
+      },
+      "states": [
+        "open",
+        "closed",
+        "focus"
+      ],
+      "keyboard": {
+        "Escape": "Close and return to the trigger",
+        "Tab": "Move through the panel, then the page"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "title": "Toast",
+  "description": "Confirm something that just happened.",
+  "dependencies": [
+    "lucide-react@^1.96.0",
+    "radix-ui@^1.9.1"
+  ],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/components/toast/toast.tsx",
+      "content": "\"use client\";\n\nimport { createContext, use, useCallback, useState, type ReactNode } from \"react\";\nimport { X } from \"lucide-react\";\nimport { Toast as ToastPrimitive } from \"radix-ui\";\nimport { Button } from \"../button/button\";\nimport styles from \"./toast.module.css\";\n\nexport type ToastMessage = {\n  title: string;\n  description?: string;\n  /** One way to reverse or follow up, such as Undo. */\n  action?: { label: string; onSelect: () => void };\n};\n\nconst ToastContext = createContext<((message: ToastMessage) => void) | null>(null);\n\n/** Returns a function that shows a message. */\nexport function useToast() {\n  const show = use(ToastContext);\n  if (!show) throw new Error(\"Put a ToastProvider around your app before using useToast.\");\n  return show;\n}\n\nexport type ToastProviderProps = { children: ReactNode; closeLabel?: string; label?: string };\n\n/** Goes around the app once. A new message takes the place of the last one. */\nexport function ToastProvider({ children, closeLabel = \"Close\", label = \"Messages\" }: ToastProviderProps) {\n  const [current, setCurrent] = useState<(ToastMessage & { id: number }) | null>(null);\n  const [open, setOpen] = useState(false);\n\n  const show = useCallback((message: ToastMessage) => {\n    setCurrent((last) => ({ ...message, id: (last?.id ?? 0) + 1 }));\n    setOpen(true);\n  }, []);\n\n  return (\n    <ToastContext value={show}>\n      <ToastPrimitive.Provider label={label}>\n        {children}\n        {current && (\n          <ToastPrimitive.Root\n            key={current.id}\n            open={open}\n            onOpenChange={setOpen}\n            // Longer when there is something to press.\n            duration={current.action ? 10_000 : 5_000}\n            className={styles.toast}\n          >\n            <div className={styles.text}>\n              <ToastPrimitive.Title className={styles.title}>{current.title}</ToastPrimitive.Title>\n              {current.description && (\n                <ToastPrimitive.Description className={styles.description}>{current.description}</ToastPrimitive.Description>\n              )}\n            </div>\n            {current.action && (\n              <ToastPrimitive.Action asChild altText={current.action.label}>\n                <Button size=\"sm\" onClick={current.action.onSelect}>\n                  {current.action.label}\n                </Button>\n              </ToastPrimitive.Action>\n            )}\n            <ToastPrimitive.Close asChild>\n              <Button iconOnly size=\"sm\" variant=\"quiet\" aria-label={closeLabel}>\n                <X />\n              </Button>\n            </ToastPrimitive.Close>\n          </ToastPrimitive.Root>\n        )}\n        <ToastPrimitive.Viewport className={styles.viewport} />\n      </ToastPrimitive.Provider>\n    </ToastContext>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/toast/toast.tsx"
+    },
+    {
+      "path": "registry/components/toast/toast.module.css",
+      "content": ".viewport {\n  position: fixed;\n  inset-block-end: 0;\n  inset-inline-end: 0;\n  z-index: 70;\n  box-sizing: border-box;\n  width: min(100%, 420px);\n  margin: 0;\n  padding: var(--splash-space-4);\n  list-style: none;\n  outline: none;\n  pointer-events: none;\n}\n\n.toast {\n  display: flex;\n  align-items: center;\n  gap: var(--splash-space-2);\n  padding: var(--splash-space-3) var(--splash-space-2) var(--splash-space-3) var(--splash-space-4);\n  border: 1px solid var(--splash-border);\n  border-radius: var(--splash-radius-lg);\n  corner-shape: var(--splash-corner);\n  background: var(--splash-surface-raised);\n  box-shadow: var(--splash-shadow-float);\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-base);\n  line-height: var(--splash-text-base-line);\n  pointer-events: auto;\n  touch-action: pan-y;\n  animation: arrive var(--splash-duration-slow) var(--splash-ease-out);\n}\n\n.toast[data-state=\"closed\"] {\n  animation: leave var(--splash-duration-fast) var(--splash-ease-out) forwards;\n}\n\n.toast[data-swipe=\"move\"] {\n  transform: translateX(var(--radix-toast-swipe-move-x));\n}\n\n.toast:focus-visible {\n  outline: 2px solid var(--splash-focus);\n  outline-offset: 2px;\n}\n\n.text {\n  flex: 1;\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n\n.title {\n  font-weight: var(--splash-weight-medium);\n}\n\n.description {\n  color: var(--splash-muted-foreground);\n  font-size: var(--splash-text-sm);\n  line-height: var(--splash-text-sm-line);\n}\n\n@keyframes arrive {\n  from {\n    opacity: 0;\n    transform: translateY(16px);\n  }\n}\n\n@keyframes leave {\n  to {\n    opacity: 0;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/toast/toast.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "toast",
+      "title": "Toast",
+      "status": "preview",
+      "set": "core",
+      "job": "Confirm something that just happened.",
+      "notFor": [
+        {
+          "case": "A decision people must make",
+          "use": "dialog"
+        },
+        {
+          "case": "An error in a form",
+          "use": "form-field"
+        },
+        {
+          "case": "Several messages to work through",
+          "use": "toast-stack"
+        }
+      ],
+      "accent": "Nothing.",
+      "motion": {
+        "purpose": "origin",
+        "explains": "A message arrived from the edge of the screen.",
+        "maxMs": 240,
+        "reduced": "The message appears instantly."
+      },
+      "states": [
+        "open",
+        "closed",
+        "focus"
+      ],
+      "keyboard": {
+        "F8": "Jump to the message",
+        "Escape": "Close it"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

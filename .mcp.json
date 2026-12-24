@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "splashui": { "command": "node", "args": ["mcp/server.mjs"] }
+  }
+}

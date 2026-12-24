@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps, MouseEvent, ReactNode } from "react";
+import { useState, type ComponentProps, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { Slot } from "radix-ui";
 import { Spinner } from "../spinner/spinner";
 import styles from "./button.module.css";
@@ -19,6 +19,9 @@ type BaseProps = ComponentProps<"button"> & {
   asChild?: boolean;
 };
 
+/** A quick tap can be over before the eye sees it, so every press shows for at least this long. */
+const SHORTEST_PRESS = 90;
+
 /** An icon-only button has to say its name. */
 export type ButtonProps = BaseProps & ({ iconOnly?: false } | { iconOnly: true; "aria-label": string });
 
@@ -35,11 +38,38 @@ export function Button({
   type,
   className,
   onClick,
+  onPointerDown,
+  onKeyDown,
   children,
   ...props
 }: ButtonProps) {
   const Component = asChild ? Slot.Root : "button";
   const name = props["aria-label"];
+  const [pressed, setPressed] = useState(false);
+
+  /** Listens on the page, because a menu can open under the pointer and take the release. */
+  function press(button: HTMLElement, releases: string[]) {
+    const started = performance.now();
+    setPressed(true);
+    const listening = new AbortController();
+    const release = () => {
+      listening.abort();
+      setTimeout(() => setPressed(false), SHORTEST_PRESS - (performance.now() - started));
+    };
+    for (const event of releases) document.addEventListener(event, release, { capture: true, signal: listening.signal });
+    button.addEventListener("pointerleave", release, { signal: listening.signal });
+    button.addEventListener("blur", release, { signal: listening.signal });
+  }
+
+  function handlePointerDown(event: PointerEvent<HTMLButtonElement>) {
+    onPointerDown?.(event);
+    if (event.button === 0) press(event.currentTarget, ["pointerup", "pointercancel"]);
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    onKeyDown?.(event);
+    if (!event.repeat && (event.key === "Enter" || event.key === " ")) press(event.currentTarget, ["keyup"]);
+  }
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
     if (loading) {
@@ -61,10 +91,13 @@ export function Button({
       data-shape={shape}
       data-icon-only={iconOnly || undefined}
       data-loading={loading || undefined}
+      data-pressed={pressed || undefined}
       aria-label={loading && name ? `${name} ${loadingLabel}` : name}
       aria-busy={loading || props["aria-busy"]}
       aria-disabled={loading || props["aria-disabled"]}
       onClick={handleClick}
+      onPointerDown={handlePointerDown}
+      onKeyDown={handleKeyDown}
     >
       {startIcon && <span className={styles.icon}>{startIcon}</span>}
       <Slot.Slottable>{children}</Slot.Slottable>

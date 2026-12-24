@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "Enter a short line of text.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@splashui/foundation",
+    "@splashui/form-field"
+  ],
+  "files": [
+    {
+      "path": "registry/components/input/input.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport { useFieldProps } from \"../form-field/form-field\";\nimport styles from \"./input.module.css\";\n\nexport type InputProps = Omit<ComponentProps<\"input\">, \"size\"> & {\n  size?: \"sm\" | \"md\";\n  startIcon?: ReactNode;\n};\n\n/** Needs a name: put it in a FormField, or give it an aria-label. */\nexport function Input({ size = \"md\", startIcon, className, ...props }: InputProps) {\n  const input = (\n    <input {...useFieldProps(props)} className={[styles.control, className].filter(Boolean).join(\" \")} data-size={size} />\n  );\n  if (!startIcon) return input;\n  return (\n    <span className={styles.withIcon}>\n      <span className={styles.icon} aria-hidden=\"true\">\n        {startIcon}\n      </span>\n      {input}\n    </span>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/input/input.tsx"
+    },
+    {
+      "path": "registry/components/input/input.module.css",
+      "content": ".control {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: var(--splash-control-md);\n  margin: 0;\n  padding: var(--splash-space-1) var(--splash-space-3);\n  border: 1px solid var(--splash-control-border);\n  border-radius: var(--splash-radius-md);\n  corner-shape: var(--splash-corner);\n  background: var(--splash-background);\n  color: var(--splash-foreground);\n  font-family: var(--splash-font-sans);\n  font-size: var(--splash-text-base);\n  line-height: var(--splash-text-base-line);\n}\n\n.control[data-size=\"sm\"] {\n  min-height: var(--splash-control-sm);\n}\n\n.control::placeholder,\n.control[data-placeholder] {\n  color: var(--splash-muted-foreground);\n  opacity: 1;\n}\n\n.control[aria-invalid=\"true\"] {\n  border-color: var(--splash-danger);\n}\n\n.control:focus-visible {\n  outline: 2px solid var(--splash-focus);\n  outline-offset: 1px;\n}\n\n.control:disabled {\n  border-color: var(--splash-border);\n  background: var(--splash-surface);\n  color: var(--splash-muted-foreground);\n  cursor: not-allowed;\n}\n\n.withIcon {\n  position: relative;\n  display: block;\n  min-width: 0;\n}\n\n.withIcon .control {\n  padding-inline-start: var(--splash-space-8);\n}\n\n.icon {\n  position: absolute;\n  inset-block: 0;\n  inset-inline-start: var(--splash-space-3);\n  display: grid;\n  place-items: center;\n  color: var(--splash-muted-foreground);\n  pointer-events: none;\n}\n\n.icon svg {\n  width: 16px;\n  height: 16px;\n}\n\n/* Phones zoom in on anything smaller than this when you tap it. */\n@media (pointer: coarse) {\n  .control {\n    min-height: var(--splash-tap-area);\n    font-size: 1rem;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "@components/splashui/input/input.module.css"
+    }
+  ],
+  "meta": {
+    "contract": {
+      "$schema": "../../contract.schema.json",
+      "name": "input",
+      "title": "Input",
+      "status": "preview",
+      "set": "core",
+      "job": "Enter a short line of text.",
+      "notFor": [
+        {
+          "case": "Longer text",
+          "use": "textarea"
+        },
+        {
+          "case": "Choosing from a known list",
+          "use": "select"
+        }
+      ],
+      "accent": "Nothing, except the focus ring.",
+      "motion": null,
+      "states": [
+        "default",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "keyboard": {}
+    }
+  },
+  "type": "registry:ui"
+}
