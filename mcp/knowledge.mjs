@@ -23,7 +23,10 @@ export function componentFiles(name) {
   // Shown with the paths people import from after installing.
   const forProject = (source) =>
     source?.replaceAll('from "./', `from "@/components/${project.name}/${name}/`).replaceAll('from "../', `from "@/components/${project.name}/`);
-  return { source: file(".tsx"), styles: file(".module.css"), examples: forProject(file(".examples.tsx")) };
+  const source = file(".tsx");
+  // Every exported type, from its first line to the line that closes it.
+  const types = [...source.matchAll(/^(?:export )?type [\s\S]*?;$(?=\n(?:\n|$|[a-z/]))/gm)].map(([type]) => type).join("\n\n");
+  return { source, types, styles: file(".module.css"), examples: forProject(file(".examples.tsx")) };
 }
 
 /** The structure rules stay in one Markdown file that people can read. This turns it into data. */

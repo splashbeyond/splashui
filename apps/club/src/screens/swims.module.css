@@ -1,0 +1,114 @@
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--splash-gap-separate);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--splash-gap-related);
+}
+
+.controls > :first-child {
+  flex: 0 1 280px;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: var(--splash-gap-grouped);
+}
+
+.day h2 {
+  padding-block-start: var(--splash-space-3);
+  font-size: var(--splash-text-base);
+  line-height: var(--splash-text-base-line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 96px 72px;
+  gap: var(--splash-gap-grouped);
+  align-items: center;
+  padding-block: var(--splash-space-3);
+  border-block-start: 1px solid var(--splash-border);
+  text-decoration: none;
+}
+
+.row time {
+  align-self: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  display: grid;
+  overflow-wrap: anywhere;
+}
+
+.name strong {
+  font-weight: var(--splash-weight-medium);
+}
+
+.name > span,
+.left {
+  color: var(--splash-muted-foreground);
+}
+
+.left {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+@media (hover: hover) {
+  .row:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.fields {
+  display: grid;
+  gap: var(--splash-gap-grouped);
+}
+
+.when {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--splash-gap-related);
+}
+
+.advice {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--splash-gap-grouped);
+  align-items: center;
+  min-height: 48px;
+  color: var(--splash-muted-foreground);
+}
+
+.advice[data-dry] {
+  color: var(--splash-danger);
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--splash-gap-grouped);
+}
+
+@media (max-width: 860px) {
+  .day {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--splash-gap-related);
+  }
+
+  .row {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+
+  .mark {
+    display: none;
+  }
+}

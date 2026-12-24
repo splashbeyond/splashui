@@ -1,0 +1,93 @@
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 344px;
+  min-height: 100dvh;
+}
+
+.canvas {
+  position: sticky;
+  inset-block-start: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: 100dvh;
+  padding: var(--splash-space-8) var(--splash-space-8) var(--splash-space-24);
+  background: var(--splash-surface);
+}
+
+.sheet {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 128px);
+  box-shadow: var(--splash-shadow-float);
+}
+
+.history {
+  position: absolute;
+  inset-block-end: var(--splash-space-6);
+}
+
+.controls {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--splash-gap-separate);
+  padding: var(--splash-space-6) var(--splash-gutter) var(--splash-space-16) var(--splash-space-8);
+}
+
+.fields {
+  display: grid;
+  gap: var(--splash-gap-grouped);
+  width: 100%;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--splash-gap-grouped);
+  min-height: var(--splash-control-md);
+  font-weight: var(--splash-weight-medium);
+}
+
+@media (max-width: 860px) {
+  .editor {
+    display: block;
+    min-height: 0;
+  }
+
+  /* The poster stays in view above the controls. */
+  .canvas {
+    z-index: 10;
+    height: 46dvh;
+    padding: var(--splash-space-4);
+  }
+
+  .sheet {
+    max-height: calc(46dvh - 32px);
+  }
+
+  .history {
+    inset-block-end: var(--splash-space-4);
+    inset-inline-end: var(--splash-space-4);
+  }
+
+  .controls {
+    padding: var(--splash-space-6) var(--splash-gutter);
+  }
+}
+
+@media print {
+  .controls,
+  .history {
+    display: none;
+  }
+
+  .sheet {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-height: none;
+    box-shadow: none;
+  }
+}

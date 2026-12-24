@@ -55,7 +55,8 @@ server.registerTool(
             `# ${contract.title}\n\n${contract.job}`,
             `Use something else for:\n${bullets(contract.notFor.map(({ case: when, use }) => `${when}: ${use}${names.includes(use) ? "" : " (not built yet)"}`))}`,
             `Accent: ${contract.accent}\nMotion: ${contract.motion?.explains ?? "Nothing moves."}\nStates to design: ${contract.states.join(", ")}`,
-            `\`\`\`tsx\n${files.examples.trim()}\n\`\`\``,
+            files.types && `Options:\n\`\`\`ts\n${files.types}\n\`\`\``,
+            `Examples:\n\`\`\`tsx\n${files.examples.trim()}\n\`\`\``,
             source && `Source:\n\`\`\`tsx\n${files.source.trim()}\n\`\`\`${files.styles ? `\n\`\`\`css\n${files.styles.trim()}\n\`\`\`` : ""}`,
           ]
             .filter(Boolean)

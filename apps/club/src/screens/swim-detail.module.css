@@ -1,0 +1,135 @@
+.back {
+  justify-self: start;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--splash-gap-grouped);
+}
+
+.name {
+  display: grid;
+  gap: var(--splash-gap-related);
+}
+
+.name p {
+  font-size: var(--splash-text-lg);
+  line-height: var(--splash-text-lg-line);
+}
+
+.chart {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--splash-radius-lg);
+  corner-shape: var(--splash-corner);
+  background: var(--sea);
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  min-height: 240px;
+}
+
+.chart text {
+  fill: var(--sea-ink);
+  font-size: 15px;
+}
+
+.contour {
+  fill: none;
+  stroke: var(--sea-line);
+}
+
+.land {
+  fill: var(--splash-surface);
+}
+
+.pier {
+  fill: var(--sea-quiet);
+}
+
+.hut {
+  fill: #2f6fb0;
+}
+
+.route {
+  fill: none;
+  stroke: var(--sea-ink);
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.buoy {
+  fill: #f4c430;
+}
+
+.start {
+  fill: var(--float);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--splash-gap-section);
+}
+
+.plan {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--splash-gap-separate);
+}
+
+.note {
+  max-width: 48ch;
+  font-size: var(--splash-text-lg);
+  line-height: var(--splash-text-lg-line);
+}
+
+.plan dl {
+  display: grid;
+  gap: var(--splash-gap-related);
+}
+
+.plan dl div {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: var(--splash-gap-grouped);
+}
+
+.plan dt {
+  color: var(--splash-muted-foreground);
+}
+
+.plan dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.people,
+.people ul {
+  display: grid;
+  align-content: start;
+  gap: var(--splash-gap-grouped);
+}
+
+.people ul {
+  gap: var(--splash-gap-related);
+}
+
+.people li {
+  display: flex;
+  align-items: center;
+  gap: var(--splash-gap-related);
+}
+
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--splash-gap-separate);
+  }
+}

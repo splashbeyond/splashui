@@ -1,0 +1,104 @@
+import { useState } from "react";
+import { ActionSwap } from "@/components/splashui/action-swap/action-swap";
+import { Button } from "@/components/splashui/button/button";
+import { useToast } from "@/components/splashui/toast/toast";
+import shell from "../app.module.css";
+import { me, type Swim } from "../data";
+import { Link, pause, testState, useClub } from "../store";
+import { NOW, canSwim, clock, depthAt, openWindows } from "../tide";
+import { Tide } from "../tide-view";
+import styles from "./today.module.css";
+
+export function JoinButton({ swim }: { swim: Swim }) {
+  const { setGoing } = useClub();
+  const toast = useToast();
+  const going = swim.going.includes(me);
+  const full = swim.going.length >= swim.places && !going;
+  if (full) return <Button disabled>This swim is full</Button>;
+  return (
+    <ActionSwap
+      variant={going ? "secondary" : "primary"}
+      size="lg"
+      value={going ? "in" : "out"}
+      states={[
+        { id: "out", label: `Join the ${clock(swim.time)} swim`, pendingLabel: "Leaving" },
+        { id: "in", label: "You're in. Leave?", pendingLabel: "Joining" },
+      ]}
+      onAction={() => pause()}
+      onValueChange={(next) => {
+        setGoing(swim.id, next === "in");
+        toast(
+          next === "in"
+            ? { title: `See you at ${clock(swim.time)}`, description: `Meet at the ${swim.place === "North pier" ? "blue hut" : "cove steps"} twenty minutes before.` }
+            : { title: `You've left ${swim.name}`, action: { label: "Undo", onSelect: () => setGoing(swim.id, true) } },
+        );
+      }}
+    />
+  );
+}
+
+export function Today() {
+  const { swims, depth, messages } = useClub();
+  const [time, setTime] = useState(NOW);
+  const today = testState() === "empty" ? [] : swims.filter((swim) => swim.day === 0).sort((a, b) => a.time - b.time);
+  const next = today.find((swim) => swim.time > NOW);
+  const until = openWindows(0).find(([from, to]) => from <= NOW && to > NOW)?.[1];
+  const [amount, unit] = depth(depthAt(0, time));
+  const ask = messages.find((message) => message.id === "kayak" && message.unread);
+
+  return (
+    <>
+      <div className={styles.answer}>
+        <div className={styles.words}>
+          <h1>{until ? `Good to swim until ${clock(until)}` : "The tide is out"}</h1>
+          <p>Water 12.4°, air 9°, a light wind from the north west. Measured at 6:30.</p>
+        </div>
+        {next ? <JoinButton swim={next} /> : <Button asChild><Link href="/swims">See the next swims</Link></Button>}
+      </div>
+      <Tide className={styles.tide} swims={today} time={time} onTimeChange={setTime}>
+        <p className={styles.reading} aria-live="polite">
+          <strong>
+            {amount} {unit}
+          </strong>
+          <span>
+            at {Math.abs(time - NOW) < 0.05 ? "the ladder now" : clock(time)}
+            {!canSwim(0, time) && ", too shallow"}
+          </span>
+        </p>
+      </Tide>
+      <div className={`${shell.page} ${styles.below}`}>
+        <section className={styles.group}>
+          <h2>Later today</h2>
+          {today.length === 0 && <p className={styles.quiet}>Nothing planned. The ladder is usable until {until ? clock(until) : "the tide turns"} if you have a friend to go with.</p>}
+          <ul>
+            {today.filter((swim) => swim !== next).map((swim) => (
+              <li key={swim.id}>
+                <Link href={`/swims/${swim.id}`}>
+                  <time>{clock(swim.time)}</time>
+                  <span>
+                    <strong>{swim.name}</strong>
+                    <span className={styles.quiet}>with {swim.lead}</span>
+                  </span>
+                  <span className={styles.quiet}>{swim.places - swim.going.length} places left</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        {ask && (
+          <section className={styles.group}>
+            <h2>Needs an answer</h2>
+            <div className={styles.ask}>
+              <p>
+                {ask.from} is a marshal short for the evening loop. {ask.body[1]}
+              </p>
+              <Button asChild>
+                <Link href="/inbox">Reply to Maren</Link>
+              </Button>
+            </div>
+          </section>
+        )}
+      </div>
+    </>
+  );
+}

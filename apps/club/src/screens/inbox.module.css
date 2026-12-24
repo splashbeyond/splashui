@@ -1,0 +1,141 @@
+.inbox {
+  display: grid;
+  grid-template-columns: minmax(280px, 2fr) minmax(0, 3fr);
+  min-height: 100dvh;
+}
+
+.list {
+  display: grid;
+  align-content: start;
+  gap: var(--splash-gap-separate);
+  padding: var(--splash-space-6) 0;
+}
+
+.list h1 {
+  padding-inline: var(--splash-gutter);
+}
+
+.list li {
+  padding-inline: calc(var(--splash-gutter) - var(--splash-space-2)) var(--splash-space-2);
+  border-block-start: 1px solid var(--splash-border);
+}
+
+.message {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--splash-muted-foreground);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.message strong {
+  color: var(--splash-foreground);
+  font-weight: var(--splash-weight-regular);
+}
+
+.message[data-unread] strong {
+  font-weight: var(--splash-weight-medium);
+}
+
+.message[data-unread] .from {
+  color: var(--splash-foreground);
+}
+
+.list li[data-current] strong {
+  text-decoration: underline;
+  text-decoration-color: var(--splash-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.from {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--splash-gap-grouped);
+}
+
+.open {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--splash-gap-separate);
+  padding: var(--splash-space-6) var(--splash-gutter) var(--splash-space-16);
+  border-inline-start: 1px solid var(--splash-border);
+}
+
+.bar {
+  display: flex;
+  justify-content: end;
+  width: 100%;
+}
+
+.open h2 {
+  font-size: var(--splash-text-xl);
+  font-stretch: 75%;
+  line-height: var(--splash-text-xl-line);
+}
+
+.sender {
+  display: flex;
+  align-items: center;
+  gap: var(--splash-gap-related);
+}
+
+.sender > span:last-child {
+  display: grid;
+}
+
+.quiet {
+  color: var(--splash-muted-foreground);
+}
+
+.body {
+  display: grid;
+  gap: var(--splash-gap-grouped);
+  max-width: 60ch;
+}
+
+.reply {
+  display: grid;
+  justify-items: start;
+  gap: var(--splash-gap-grouped);
+  width: min(100%, 60ch);
+}
+
+.reply > :first-child {
+  width: 100%;
+}
+
+.back {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .inbox {
+    display: block;
+    min-height: 0;
+  }
+
+  .open,
+  .inbox[data-open] .list {
+    display: none;
+  }
+
+  .inbox[data-open] .open {
+    display: grid;
+    border: 0;
+  }
+
+  .bar {
+    justify-content: space-between;
+  }
+
+  .back {
+    display: inline-flex;
+  }
+}

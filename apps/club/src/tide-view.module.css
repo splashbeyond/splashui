@@ -1,0 +1,135 @@
+.tide {
+  position: relative;
+  min-height: 280px;
+  direction: ltr;
+}
+
+.water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--sea);
+}
+
+.rung {
+  position: absolute;
+  inset-inline: 0;
+  border-block-start: 1px dashed var(--sea-line);
+  color: var(--splash-muted-foreground);
+  font-size: var(--splash-text-sm);
+  line-height: var(--splash-text-sm-line);
+  pointer-events: none;
+}
+
+/* Sits in the gap where the tide is out. */
+.rung span {
+  position: absolute;
+  inset-block-end: var(--splash-space-1);
+  inset-inline-start: 50%;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.hours span {
+  position: absolute;
+  inset-block-end: var(--splash-space-3);
+  color: var(--sea-quiet);
+  font-size: var(--splash-text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--splash-text-sm-line);
+  transform: translateX(-50%);
+}
+
+.scrub {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.line {
+  position: absolute;
+  inset-block-end: 0;
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--sea-ink);
+  pointer-events: none;
+}
+
+.scrub:focus-visible + .line {
+  outline: 2px solid var(--splash-focus);
+  outline-offset: 4px;
+}
+
+.float {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px;
+  border: 2px solid var(--splash-background);
+  border-radius: var(--splash-radius-full);
+  background: var(--float);
+  text-decoration: none;
+}
+
+/* A larger area to tap than the float you can see. */
+.float::after {
+  position: absolute;
+  inset: -14px;
+  content: "";
+}
+
+.float span {
+  position: absolute;
+  inset-block-end: calc(100% + var(--splash-space-2));
+  inset-inline-start: 50%;
+  display: grid;
+  color: var(--splash-foreground);
+  font-size: var(--splash-text-sm);
+  line-height: var(--splash-text-sm-line);
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.float strong {
+  font-size: var(--splash-text-base);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--splash-weight-medium);
+}
+
+@media (hover: hover) {
+  .float:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.mark {
+  position: relative;
+  display: block;
+  width: 96px;
+  height: 32px;
+}
+
+.mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--sea);
+}
+
+.mark i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -5px;
+  border: 1px solid var(--splash-background);
+  border-radius: var(--splash-radius-full);
+  background: var(--float);
+}

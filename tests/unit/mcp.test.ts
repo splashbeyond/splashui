@@ -47,6 +47,7 @@ it("gives examples people can paste, and every structure rule", async () => {
   const button = await call("get_component", { names: ["button"] });
   expect(button.text).toContain("npx shadcn@latest add splashbeyond/splashui/button");
   expect(button.text).toContain('from "@/components/splashui/button/button"');
+  expect(button.text).toContain("export type ButtonProps");
   const rules = await call("get_rules", { topic: "structure" });
   expect(rules.text.match(/^## [A-E]\d+ /gm)).toHaveLength(41);
 });

@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "paths": { "@/components/splashui/*": ["../../registry/components/*"] }, "types": ["vite/client"] },
+  "include": ["src"]
+}

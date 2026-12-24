@@ -1,0 +1,89 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@/components/splashui/foundation.css";
+
+:root {
+  --splash-font-sans: "Archivo Variable", system-ui, sans-serif;
+
+  /* Cold pier paint, wet ink and a tow float. */
+  --splash-background: #eef3f1;
+  --splash-surface: #e1e9e6;
+  --splash-surface-raised: #f9fbfa;
+  --splash-foreground: #10211e;
+  --splash-muted-foreground: #48605a;
+  --splash-border: #cbd7d3;
+  --splash-control-border: #71867f;
+  --splash-accent: #b93a08;
+  --splash-accent-foreground: #ffffff;
+  --splash-accent-soft: #fbe6dc;
+  --splash-focus: #b93a08;
+
+  /* The sea is a place, not an accent. It never marks something to press. */
+  --sea: #104a44;
+  --sea-ink: #eef7f4;
+  --sea-quiet: #a9cbc3;
+  --sea-line: #3a7a71;
+  --float: #ff7a3d;
+}
+
+[data-theme="dark"] {
+  /* The same pier before dawn. */
+  --splash-background: #0b1413;
+  --splash-surface: #13201e;
+  --splash-surface-raised: #182825;
+  --splash-foreground: #e6efec;
+  --splash-muted-foreground: #98afa8;
+  --splash-border: #253734;
+  --splash-control-border: #6b837c;
+  --splash-accent: #ff9a69;
+  --splash-accent-foreground: #1d0c04;
+  --splash-accent-soft: #37200f;
+  --splash-focus: #ff9a69;
+
+  --sea: #123f3b;
+  --sea-ink: #e2f0ec;
+  --sea-quiet: #9cc0b8;
+  --sea-line: #2f6b63;
+}
+
+body {
+  margin: 0;
+  background: var(--splash-background);
+  color: var(--splash-foreground);
+  font-family: var(--splash-font-sans);
+  font-size: var(--splash-text-base);
+  line-height: var(--splash-text-base-line);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: var(--splash-weight-medium);
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--splash-focus);
+  outline-offset: 2px;
+}

@@ -1,0 +1,320 @@
+.landing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  min-height: min(100svh, 940px);
+  overflow: clip;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--splash-space-3) var(--splash-gutter);
+}
+
+.hero h1 {
+  padding: var(--splash-space-6) var(--splash-gutter) 0;
+  font-size: var(--splash-text-display);
+  font-stretch: 68%;
+  letter-spacing: -0.01em;
+  line-height: var(--splash-text-display-line);
+}
+
+.sea {
+  min-height: 480px;
+}
+
+/* The words stand on the sand, in the gap where the tide is out. */
+.pitch {
+  position: absolute;
+  inset-block-start: 12%;
+  inset-inline-start: 50%;
+  display: grid;
+  justify-items: start;
+  gap: var(--splash-gap-separate);
+  width: 320px;
+  transform: translateX(-50%);
+}
+
+.pitch p {
+  font-size: var(--splash-text-lg);
+  line-height: var(--splash-text-lg-line);
+}
+
+.reading {
+  position: absolute;
+  inset-block-end: var(--splash-space-12);
+  inset-inline-start: var(--splash-gutter);
+  display: grid;
+  color: var(--sea-ink);
+  pointer-events: none;
+}
+
+.reading strong {
+  font-size: var(--splash-text-display);
+  font-stretch: 68%;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--splash-weight-medium);
+  line-height: var(--splash-text-display-line);
+}
+
+.reading small {
+  margin-inline-start: var(--splash-space-1);
+  font-size: var(--splash-text-xl);
+}
+
+.visit {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--splash-gap-section);
+  padding: var(--splash-space-24) var(--splash-gutter);
+}
+
+.landing h2,
+.facts h2 {
+  font-size: var(--splash-text-title);
+  font-stretch: 75%;
+  line-height: var(--splash-text-title-line);
+}
+
+.visit li {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--splash-gap-grouped);
+  padding-block: var(--splash-space-6);
+  border-block-start: 1px solid var(--splash-border);
+}
+
+.visit time {
+  font-size: var(--splash-text-xl);
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--splash-weight-medium);
+  line-height: 1;
+}
+
+.landing h3 {
+  font-size: var(--splash-text-lg);
+  line-height: var(--splash-text-lg-line);
+}
+
+.visit li p,
+.coldText p,
+.answer p {
+  max-width: 56ch;
+  color: var(--splash-muted-foreground);
+}
+
+.cold {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--splash-gap-separate) var(--splash-gap-section);
+  align-items: end;
+  padding-block-start: var(--splash-space-12);
+}
+
+.coldText {
+  display: grid;
+  gap: var(--splash-gap-grouped);
+  padding-inline-start: var(--splash-gutter);
+}
+
+.answer {
+  display: flex;
+  align-items: end;
+  gap: var(--splash-gap-separate);
+  min-height: 104px;
+  padding-inline-end: var(--splash-gutter);
+}
+
+.answer .degrees {
+  min-width: 2.1ch;
+  color: var(--splash-foreground);
+  font-size: var(--splash-text-display);
+  font-stretch: 68%;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--splash-weight-medium);
+  line-height: 0.8;
+}
+
+.months {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  height: 280px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.months legend,
+.hidden,
+.months input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+
+.months label {
+  position: relative;
+  display: flex;
+  align-items: end;
+  height: 100%;
+  cursor: pointer;
+}
+
+.bar {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  height: calc(var(--level) * 100%);
+  background: color-mix(in srgb, var(--sea) 78%, var(--splash-background));
+}
+
+.months label:has(:checked) .bar {
+  background: var(--sea);
+}
+
+.months label:has(:focus-visible) .bar {
+  outline: 2px solid var(--splash-focus);
+  outline-offset: -4px;
+}
+
+.month {
+  position: relative;
+  padding: var(--splash-space-4);
+  color: var(--sea-ink);
+}
+
+.months label:has(:checked) .month {
+  font-weight: var(--splash-weight-medium);
+  text-decoration: underline;
+  text-decoration-color: var(--float);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.facts {
+  --splash-focus: var(--float);
+  background: var(--sea);
+  color: var(--sea-ink);
+}
+
+.factsInner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--splash-gap-section);
+  align-items: start;
+  padding: var(--splash-space-24) var(--splash-gutter) var(--splash-space-8);
+}
+
+.facts dl {
+  display: grid;
+  gap: var(--splash-gap-grouped);
+  font-size: var(--splash-text-lg);
+  line-height: var(--splash-text-lg-line);
+}
+
+.facts dl div {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: var(--splash-gap-grouped);
+}
+
+.facts dt,
+.small {
+  color: var(--sea-quiet);
+}
+
+.factsInner > a {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.small {
+  grid-column: 1 / -1;
+  font-size: var(--splash-text-sm);
+  line-height: var(--splash-text-sm-line);
+}
+
+@media (max-width: 1100px) {
+  .rest {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-rows: auto auto auto;
+  }
+
+  .hero h1 {
+    padding-block-start: var(--splash-space-4);
+  }
+
+  .sea {
+    display: grid;
+    min-height: 0;
+    padding-block-start: var(--splash-space-6);
+  }
+
+  .pitch {
+    position: static;
+    gap: var(--splash-gap-grouped);
+    width: auto;
+    margin-block-end: 420px;
+    padding-inline: var(--splash-gutter);
+    transform: none;
+  }
+
+  .visit,
+  .cold,
+  .factsInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--splash-gap-separate);
+  }
+
+  .visit,
+  .factsInner {
+    padding-block-start: var(--splash-space-16);
+  }
+
+  .visit li {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .coldText,
+  .answer {
+    padding-inline: var(--splash-gutter);
+  }
+
+  .months {
+    height: 200px;
+  }
+
+  .month {
+    padding: var(--splash-space-2) 0;
+    width: 100%;
+    overflow: hidden;
+    font-size: var(--splash-text-sm);
+    text-align: center;
+  }
+
+  .factsInner > a {
+    grid-column: 1;
+  }
+
+  .facts dl div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
