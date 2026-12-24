@@ -106,18 +106,25 @@ function PlanSwim({ plan, onPlanChange }: { plan: Plan; onPlanChange: (plan: Pla
   );
 }
 
-/** An empty week still has a tide, so it shows when there is water to swim in. */
-function OpenWater({ onPlan }: { onPlan: (day: number) => void }) {
+/** One clock for every tide below it. */
+function Hours({ className }: { className?: string }) {
   return (
-    <div className={styles.openWater}>
-      <EmptyState title="Nothing on the board this week">These are the hours the ladder reaches the water. Take one, and everyone in the club can join.</EmptyState>
-      <div className={styles.axis} aria-hidden="true">
+      <div className={`${styles.axis} ${className}`} aria-hidden="true">
         {[6, 9, 12, 15, 18, 21].map((hour) => (
           <span key={hour} style={{ insetInlineStart: `${((hour - 5) / 18) * 100}%` }}>
             {clock(hour)}
           </span>
         ))}
       </div>
+  );
+}
+
+/** An empty week still has a tide, so it shows when there is water to swim in. */
+function OpenWater({ onPlan }: { onPlan: (day: number) => void }) {
+  return (
+    <div className={styles.openWater}>
+      <EmptyState title="Nothing on the board this week">These are the hours the ladder reaches the water. Take one, and everyone in the club can join.</EmptyState>
+      <Hours className={styles.weekHours} />
       <ul>
         {[0, 1, 2, 3, 4, 5, 6].map((day) => (
           <li key={day}>
@@ -154,12 +161,12 @@ function Row({ swim, loading = false }: { swim: Swim; loading?: boolean }) {
           </Skeleton>
         </span>
       </span>
-      <span className={styles.mark}>{!loading && <TideMark day={swim.day} time={swim.time} />}</span>
-      <span className={styles.depth}>
-        <Skeleton loading={loading}>{depth(depthAt(swim.day, swim.time)).join(" ")} deep</Skeleton>
-      </span>
+      <span className={styles.mark}><TideMark rung day={swim.day} time={loading ? undefined : swim.time} /></span>
       <span className={styles.left}>
         <Skeleton loading={loading}>{swim.going.includes(me) ? "You’re in" : left > 0 ? `${left} left` : "Full"}</Skeleton>
+      </span>
+      <span className={styles.depth}>
+        <Skeleton loading={loading}>{depth(depthAt(swim.day, swim.time)).join(" ")} deep</Skeleton>
       </span>
     </>
   );
@@ -187,7 +194,7 @@ export function Swims() {
   return (
     <div className={shell.page}>
       <div className={shell.head}>
-        <h1 className={shell.title}>Swims this week</h1>
+        <h1 className={shell.title}>This week</h1>
         <PlanSwim plan={plan} onPlanChange={setPlan} />
       </div>
       {failed ? (
@@ -201,7 +208,7 @@ export function Swims() {
           <div className={styles.controls}>
             <Input aria-label="Search swims" type="search" startIcon={<Search />} placeholder="Name, place or lead" value={query} onChange={(event) => setQuery(event.target.value)} />
             <Toggle variant="outline" pressed={beginners} onPressedChange={setBeginners}>
-              Good for beginners
+              Beginners
             </Toggle>
           </div>
           {shown.length === 0 && (
@@ -209,6 +216,7 @@ export function Swims() {
               Try a place, or the name of whoever is leading.
             </EmptyState>
           )}
+          {days.length > 0 && <Hours className={styles.boardHours} />}
           {days.map((day) => (
             <section key={day} className={styles.day}>
               <h2>{dayName(day)}</h2>

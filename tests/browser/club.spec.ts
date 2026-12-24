@@ -13,11 +13,11 @@ test("dragging the tide changes the depth and what it says", async ({ page }) =>
 test("you can join a swim, leave it and change your mind", async ({ page }) => {
   await page.goto("/swims/breakfast");
   await page.getByRole("button", { name: "Join the 7:00 swim" }).click();
-  await expect(page.getByText("10 of 12")).toBeVisible();
-  await page.getByRole("button", { name: "You’re in. Leave?" }).click();
   await expect(page.getByText("9 of 12")).toBeVisible();
+  await page.getByRole("button", { name: "Leave" }).click();
+  await expect(page.getByText("8 of 12")).toBeVisible();
   await page.getByRole("button", { name: "Undo" }).click();
-  await expect(page.getByText("10 of 12")).toBeVisible();
+  await expect(page.getByText("9 of 12")).toBeVisible();
 });
 
 test("a swim can’t be planned when the ladder doesn’t reach the water", async ({ page }) => {

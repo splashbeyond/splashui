@@ -106,3 +106,19 @@
     gap: var(--splash-gap-separate);
   }
 }
+
+.joined {
+  display: flex;
+  align-items: center;
+  gap: var(--splash-gap-related);
+  min-height: var(--splash-control-lg);
+}
+
+.joined p {
+  display: grid;
+}
+
+.joined strong {
+  font-size: var(--splash-text-lg);
+  font-weight: var(--splash-weight-medium);
+}

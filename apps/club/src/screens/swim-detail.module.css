@@ -118,6 +118,12 @@
   vector-effect: non-scaling-stroke;
 }
 
+.jellyfish {
+  fill: none;
+  stroke: var(--sea-ink);
+  stroke-width: 1.5;
+}
+
 .buoy {
   fill: var(--buoy);
 }

@@ -5,6 +5,7 @@ import { months } from "../data";
 import { Link, useClub } from "../store";
 import { canSwim, clock, depthAt } from "../tide";
 import { Tide } from "../tide-view";
+import { Chart } from "./swim-detail";
 import styles from "./landing.module.css";
 
 const visit = [
@@ -64,7 +65,7 @@ export function Landing() {
         </div>
 
         <section className={styles.visit}>
-          <h2>Your first Sunday takes an hour</h2>
+          <h2>This Sunday’s first swim takes an hour</h2>
           <ol>
             {visit.map(([at, what, detail]) => (
               <li key={at}>
@@ -108,7 +109,12 @@ export function Landing() {
 
       <footer className={styles.facts}>
         <div className={styles.factsInner}>
-          <h2>The blue hut, north pier</h2>
+          <div className={styles.find}>
+            <h2>The blue hut, north pier</h2>
+            <Chart swim={swims.find((swim) => swim.id === "first-swim")!} />
+            <p>Walk out along the pier from the town end. The hut is near the far end, just before the ladder.</p>
+          </div>
+          <div className={styles.practical}>
           <dl>
             <div>
               <dt>First swim</dt>
@@ -130,6 +136,7 @@ export function Landing() {
           <Button asChild size="lg">
             <Link href="/swims/first-swim">See the next first swim</Link>
           </Button>
+          </div>
           <p className={styles.small}>An example site made with SplashUI. The club, its people and its tides are invented. <Link href="/evolution">See how it got here</Link></p>
         </div>
       </footer>

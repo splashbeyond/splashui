@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ActionSwap } from "@/components/splashui/action-swap/action-swap";
+import { ActionButton } from "@/components/splashui/action-button/action-button";
 import { Button } from "@/components/splashui/button/button";
 import { useToast } from "@/components/splashui/toast/toast";
 import shell from "../app.module.css";
@@ -15,23 +15,37 @@ export function JoinButton({ swim }: { swim: Swim }) {
   const going = swim.going.includes(me);
   const full = swim.going.length >= swim.places && !going;
   if (full) return <Button disabled>This swim is full</Button>;
+  if (going) {
+    return (
+      <div className={styles.joined}>
+        <p>
+          <strong>You’re in</strong>
+          <span className={styles.quiet}>
+            Meet at the {swim.place === "North pier" ? "blue hut" : "cove steps"}, {clock(swim.time - 1 / 3)}
+          </span>
+        </p>
+        <Button
+          variant="quiet"
+          onClick={() => {
+            setGoing(swim.id, false);
+            toast({ title: `You’ve left ${swim.name}`, action: { label: "Undo", onSelect: () => setGoing(swim.id, true) } });
+          }}
+        >
+          Leave
+        </Button>
+      </div>
+    );
+  }
   return (
-    <ActionSwap
-      variant={going ? "secondary" : "primary"}
+    <ActionButton
+      variant="primary"
       size="lg"
-      value={going ? "in" : "out"}
-      states={[
-        { id: "out", label: `Join the ${clock(swim.time)} swim`, pendingLabel: "Leaving" },
-        { id: "in", label: "You’re in. Leave?", pendingLabel: "Joining" },
-      ]}
-      onAction={() => pause()}
-      onValueChange={(next) => {
-        setGoing(swim.id, next === "in");
-        toast(
-          next === "in"
-            ? { title: `See you at the ${swim.place === "North pier" ? "blue hut" : "cove steps"}, ${clock(swim.time - 1 / 3)}` }
-            : { title: `You’ve left ${swim.name}`, action: { label: "Undo", onSelect: () => setGoing(swim.id, true) } },
-        );
+      label={`Join the ${clock(swim.time)} swim`}
+      pendingLabel="Joining"
+      successLabel="Joined"
+      onAction={async () => {
+        await pause();
+        setGoing(swim.id, true);
       }}
     />
   );

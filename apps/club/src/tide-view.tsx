@@ -107,10 +107,11 @@ export function Tide({ day = 0, from = 5, to = 23, swims = [], time, onTimeChang
 }
 
 /** A small drawing of one day's tide, with a float at the time of a swim. */
-export function TideMark({ day, time, hours }: { day: number; time?: number; hours?: boolean }) {
+export function TideMark({ day, time, hours, rung }: { day: number; time?: number; hours?: boolean; rung?: boolean }) {
   return (
     <span className={styles.mark} aria-hidden="true">
       <Water day={day} from={5} to={23} hours={hours} />
+      {rung && <span className={styles.markRung} style={{ top: `${heightOf(LADDER)}%` }} />}
       {time !== undefined && <i style={{ insetInlineStart: `${((time - 5) / 18) * 100}%`, top: `${heightOf(depthAt(day, time))}%` }} />}
     </span>
   );

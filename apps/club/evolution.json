@@ -32,6 +32,13 @@
     "title": "Round 4",
     "changed": "Messages now carry what they are about. A request to marshal shows that swim’s tide and can be answered on the spot, and the jellyfish warning shows the map. Depth lines, dates and temperatures now agree with each other.",
     "learned": "The inbox plan asks for the subject of a message to be shown in place, with a direct answer. The checker also spots straight apostrophes in large type and squeezed buttons.",
+    "verdict": "F is better, clearly but modestly. The tide is the brand, the chart and the rule for when you can swim."
+  },
+  {
+    "version": 5,
+    "title": "Round 5",
+    "changed": "The week’s swims share one clock, so you can compare them down the page. The jellyfish are on the map, the turn has moved to avoid them, and Callum, who has a cold, is no longer swimming at 7:00.",
+    "learned": "The craft guide asks for facts to agree across screens, and for drawings in a list to share one axis.",
     "verdict": null
   }
 ]

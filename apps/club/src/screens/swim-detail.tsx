@@ -28,6 +28,8 @@ const marks = {
   cove: { x: 322, y: 118, label: "Cove buoy", at: "right" },
   near: { x: 640, y: 262, label: "Near buoy", at: "right" },
   far: { x: 872, y: 318, label: "Far buoy", at: "left" },
+  moved: { x: 841, y: 312, label: "Far buoy, moved", at: "left" },
+  jellyfish: { x: 915, y: 290, label: "Jellyfish", at: "above" },
 };
 type Mark = keyof typeof marks;
 
@@ -41,7 +43,7 @@ function routeFor(swim: Swim): { start: Mark; turn: Mark; end?: Mark; line: stri
   if (swim.metres <= 500) return { start: "ladder", turn: "hut", line: "M472 334C456 344 420 344 402 336C414 358 456 358 478 332" };
   return swim.metres <= 1000
     ? { start: "ladder", turn: "near", line: "M478 306C530 236 640 214 660 250C674 296 560 340 478 318" }
-    : { start: "ladder", turn: "far", line: "M478 306C580 214 850 236 894 304C908 366 620 380 478 318" };
+    : { start: "ladder", turn: "moved", line: "M478 306C574 214 820 232 862 300C876 362 614 380 478 318" };
 }
 
 export function Chart({ swim }: { swim: Swim }) {
@@ -66,9 +68,16 @@ export function Chart({ swim }: { swim: Swim }) {
         <path className={styles.hut} d="M391 303H413V321H391Z" />
         <path className={styles.route} d={route.line} />
         {route.turn !== "hut" && <circle className={styles.buoy} cx={marks[route.turn].x} cy={marks[route.turn].y} r="9" />}
+        {route.turn === "moved" && (
+          <g className={styles.jellyfish}>
+            {[[902, 306], [920, 298], [914, 322], [936, 314], [928, 336]].map(([x, y]) => (
+              <circle key={x} cx={x} cy={y} r="5" />
+            ))}
+          </g>
+        )}
         <circle className={styles.start} cx={marks[route.start].x + 6} cy={marks[route.start].y} r="9" />
       </svg>
-      {[...new Set([route.start, route.turn, route.end ?? route.start, "hut" as const])].map((mark) => (
+      {[...new Set([route.start, route.turn, route.end ?? route.start, "hut" as const, ...(route.turn === "moved" ? (["jellyfish"] as const) : [])])].map((mark) => (
         <span key={mark} className={styles.label} data-at={marks[mark].at} style={place(mark)} aria-hidden="true">
           {marks[mark].label}
         </span>

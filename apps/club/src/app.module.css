@@ -130,6 +130,10 @@
   gap: var(--splash-gap-grouped);
 }
 
+.head > .title {
+  flex: 1;
+}
+
 .title {
   font-size: var(--splash-text-title);
   font-stretch: 75%;

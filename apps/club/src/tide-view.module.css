@@ -227,11 +227,17 @@
   height: var(--mark-height, 40px);
 }
 
+.markRung {
+  position: absolute;
+  inset-inline: 0;
+  border-block-start: 1px dashed var(--sea-line);
+}
+
 .mark i {
   position: absolute;
-  width: 8px;
-  height: 8px;
-  margin: -5px;
+  width: 10px;
+  height: 10px;
+  margin: -6px;
   border: 1px solid var(--splash-background);
   border-radius: var(--splash-radius-full);
   background: var(--float);

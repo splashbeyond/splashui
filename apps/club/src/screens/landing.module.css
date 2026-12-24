@@ -277,9 +277,28 @@
   color: var(--sea-quiet);
 }
 
-.factsInner > a {
-  grid-column: 2;
-  justify-self: start;
+.find,
+.practical {
+  display: grid;
+  align-content: start;
+  gap: var(--splash-gap-separate);
+}
+
+.practical {
+  justify-items: start;
+}
+
+.find figure {
+  outline: 1px solid var(--sea-line);
+}
+
+/* Too small to read at this size. */
+.find svg text[class*="sounding"] {
+  display: none;
+}
+
+.find p {
+  max-width: 44ch;
 }
 
 .small {
@@ -369,10 +388,6 @@
     overflow: hidden;
     font-size: var(--splash-text-sm);
     text-align: center;
-  }
-
-  .factsInner > a {
-    grid-column: 1;
   }
 
   .facts dl div {

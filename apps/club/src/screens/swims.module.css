@@ -11,7 +11,7 @@
 }
 
 .controls > :first-child {
-  flex: 0 1 280px;
+  flex: 0 1 320px;
 }
 
 .day {
@@ -28,8 +28,9 @@
 
 .row {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) minmax(120px, 240px) 72px;
-  gap: var(--splash-gap-grouped);
+  row-gap: 0;
+  grid-template-columns: 56px 264px minmax(0, 1fr) 80px;
+  column-gap: var(--splash-gap-grouped);
   align-items: center;
   padding-block: var(--splash-space-3);
   border-block-start: 1px solid var(--splash-border);
@@ -43,7 +44,11 @@
 
 .name {
   display: grid;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+.name > * {
+  min-width: 0;
 }
 
 .name strong {
@@ -60,7 +65,19 @@
 }
 
 .depth {
-  display: none;
+  color: var(--splash-muted-foreground);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.mark,
+.row time,
+.name {
+  grid-row: span 2;
+}
+
+.mark {
+  --mark-height: 48px;
 }
 
 .left {
@@ -149,13 +166,17 @@
   position: relative;
   height: var(--splash-text-sm-line);
   margin-block-end: calc(-1 * var(--splash-space-6));
-  /* splashui-ignore token-space: the widths of the columns beside it, so the hours line up with the tides */
-  margin-inline: 160px 344px;
   color: var(--splash-muted-foreground);
   font-size: var(--splash-text-sm);
   font-variant-numeric: tabular-nums;
   line-height: var(--splash-text-sm-line);
 }
+
+/* splashui-ignore token-space: the widths of the columns beside it, so the hours line up with the tides */
+.weekHours { margin-inline: 160px 344px; }
+
+/* splashui-ignore token-space: the same, for the list of swims */
+.boardHours { margin-inline: 528px 96px; }
 
 .axis span {
   position: absolute;
@@ -197,19 +218,25 @@
     display: none;
   }
 
-  .depth {
-    display: block;
-    font-variant-numeric: tabular-nums;
-    text-align: end;
-  }
-
   .lead {
     display: block;
     white-space: normal;
   }
 
-  .axis {
+  .weekHours {
     margin-inline: 0;
+  }
+
+  .boardHours {
+    display: none;
+  }
+
+  .controls {
+    flex-wrap: nowrap;
+  }
+
+  .controls > :first-child {
+    flex: 1;
   }
 
   .name {

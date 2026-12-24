@@ -58,6 +58,7 @@ function Reply({ to, secondary }: { to: string; secondary: boolean }) {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const first = to.split(" ")[0];
+  const [writing, setWriting] = useState(!secondary);
   async function send() {
     if (!text.trim()) {
       setError("Write something first.");
@@ -70,6 +71,13 @@ function Reply({ to, secondary }: { to: string; secondary: boolean }) {
     }
     setText("");
     toast({ title: `Sent to ${first}` });
+  }
+  if (!writing) {
+    return (
+      <Button variant="link" onClick={() => setWriting(true)}>
+        Write to {first} instead
+      </Button>
+    );
   }
   return (
     <div className={styles.reply}>
@@ -167,8 +175,6 @@ export function Inbox() {
           {open.body.map((line) => (
             <p key={line}>{line}</p>
           ))}
-        </div>
-        <About message={open} />
         <Reactions
           key={`r-${open.id}`}
           label={`Reactions to ${open.subject}`}
@@ -178,6 +184,8 @@ export function Inbox() {
           ]}
           defaultValue={open.likes ? [{ id: "like", count: open.likes, reacted: false }] : []}
         />
+        </div>
+        <About message={open} />
         <Reply key={open.id} to={open.from} secondary={open.about?.show === "request" && !open.answer} />
       </article>
     </div>
