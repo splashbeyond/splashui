@@ -107,9 +107,9 @@ function PlanSwim({ plan, onPlanChange }: { plan: Plan; onPlanChange: (plan: Pla
 }
 
 /** One clock for every tide below it. */
-function Hours({ className }: { className?: string }) {
+export function Hours({ className }: { className?: string }) {
   return (
-      <div className={`${styles.axis} ${className}`} aria-hidden="true">
+      <div className={[styles.axis, className].filter(Boolean).join(" ")} aria-hidden="true">
         {[6, 9, 12, 15, 18, 21].map((hour) => (
           <span key={hour} style={{ insetInlineStart: `${((hour - 5) / 18) * 100}%` }}>
             {clock(hour)}
@@ -161,7 +161,6 @@ function Row({ swim, loading = false }: { swim: Swim; loading?: boolean }) {
           </Skeleton>
         </span>
       </span>
-      <span className={styles.mark}><TideMark rung day={swim.day} time={loading ? undefined : swim.time} /></span>
       <span className={styles.left}>
         <Skeleton loading={loading}>{swim.going.includes(me) ? "You’re in" : left > 0 ? `${left} left` : "Full"}</Skeleton>
       </span>
@@ -206,7 +205,7 @@ export function Swims() {
       ) : (
         <div className={styles.board} aria-busy={state === "loading"}>
           <div className={styles.controls}>
-            <Input aria-label="Search swims" type="search" startIcon={<Search />} placeholder="Name, place or lead" value={query} onChange={(event) => setQuery(event.target.value)} />
+            <Input aria-label="Search swims" type="search" startIcon={<Search />} placeholder="Search swims" value={query} onChange={(event) => setQuery(event.target.value)} />
             <Toggle variant="outline" pressed={beginners} onPressedChange={setBeginners}>
               Beginners
             </Toggle>
@@ -220,6 +219,9 @@ export function Swims() {
           {days.map((day) => (
             <section key={day} className={styles.day}>
               <h2>{dayName(day)}</h2>
+              <div className={styles.mark}>
+                <TideMark rung day={day} time={state === "loading" ? undefined : shown.filter((swim) => swim.day === day).map((swim) => swim.time)} />
+              </div>
               <ul>
                 {shown.filter((swim) => swim.day === day).map((swim) => (
                   <li key={swim.id}>

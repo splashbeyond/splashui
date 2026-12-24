@@ -9,7 +9,7 @@ import { Chart } from "./swim-detail";
 import styles from "./landing.module.css";
 
 const visit = [
-  ["9:40", "Find the blue hut", "Near the end of the pier. Idris leads first swims and has a spare float for you."],
+  ["9:40", "Find the blue hut", "Near the end of the pier. Idris leads the swim and has a spare float for you."],
   ["10:00", "Watch the ladder", "We show you how to get in, how to breathe through the first minute, and how to say you’ve had enough."],
   ["10:10", "Get in", "To the hut and back, never out of reach of the rail. Most people last eight minutes."],
   ["10:20", "Get warm", "Dry, dressed, then tea. You keep cooling for ten minutes after you get out."],
@@ -65,7 +65,7 @@ export function Landing() {
         </div>
 
         <section className={styles.visit}>
-          <h2>This Sunday’s first swim takes an hour</h2>
+          <h2>The beginners’ swim takes an hour</h2>
           <ol>
             {visit.map(([at, what, detail]) => (
               <li key={at}>
@@ -111,8 +111,8 @@ export function Landing() {
         <div className={styles.factsInner}>
           <div className={styles.find}>
             <h2>The blue hut, north pier</h2>
-            <Chart swim={swims.find((swim) => swim.id === "first-swim")!} />
-            <p>Walk out along the pier from the town end. The hut is near the far end, just before the ladder.</p>
+            <Chart swim={swims.find((swim) => swim.id === "first-swim")!} close />
+            <p>Walk out along the pier from the town end. The hut is near the far end, just before the ladder. The beginners’ swim is 250 metres, from the ladder to the hut and back.</p>
           </div>
           <div className={styles.practical}>
           <dl>
@@ -134,7 +134,7 @@ export function Landing() {
             </div>
           </dl>
           <Button asChild size="lg">
-            <Link href="/swims/first-swim">See the next first swim</Link>
+            <Link href="/swims/first-swim">See Sunday’s beginners’ swim</Link>
           </Button>
           </div>
           <p className={styles.small}>An example site made with SplashUI. The club, its people and its tides are invented. <Link href="/evolution">See how it got here</Link></p>

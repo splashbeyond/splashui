@@ -39,6 +39,13 @@
     "title": "Round 5",
     "changed": "The week’s swims share one clock, so you can compare them down the page. The jellyfish are on the map, the turn has moved to avoid them, and Callum, who has a cold, is no longer swimming at 7:00.",
     "learned": "The craft guide asks for facts to agree across screens, and for drawings in a list to share one axis.",
+    "verdict": "H is better, by a small but clear margin. The tide, ladder line and depth staff do real work on most screens."
+  },
+  {
+    "version": 6,
+    "title": "Round 6",
+    "changed": "Each day has one tide with all of its swims on it, and phones get it too. The map by the hut is close enough to use, and the swim you joined is marked on the water.",
+    "learned": "The craft guide asks for a shared fact to be drawn once, with every item marked on it.",
     "verdict": null
   }
 ]

@@ -14,6 +14,7 @@ import { Link, pause, testState, useClub } from "../store";
 import { clock, depthAt } from "../tide";
 import { TideMark } from "../tide-view";
 import { Chart } from "./swim-detail";
+import { Hours } from "./swims";
 import styles from "./inbox.module.css";
 
 /** What a message is about, so nobody has to go and look it up before answering. */
@@ -26,7 +27,8 @@ function About({ message }: { message: Message }) {
   return (
     <div className={styles.request}>
       <Link href={`/swims/${swim.id}`} className={styles.swim}>
-        <TideMark day={swim.day} time={swim.time} />
+        <TideMark rung day={swim.day} time={swim.time} />
+        <Hours className={styles.hours} />
         <span className={styles.facts}>
           <strong>
             {swim.name}, {clock(swim.time)}
@@ -167,14 +169,10 @@ export function Inbox() {
         </div>
         <div className={styles.heading}>
           <h2>{open.subject}</h2>
-          <p className={styles.quiet}>
-            {open.from}, {open.at === "Yesterday" ? "yesterday" : open.at}
-          </p>
-        </div>
-        <div className={styles.body}>
-          {open.body.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
+          <div className={styles.sender}>
+            <p className={styles.quiet}>
+              {open.from}, {open.at === "Yesterday" ? "yesterday" : open.at}
+            </p>
         <Reactions
           key={`r-${open.id}`}
           label={`Reactions to ${open.subject}`}
@@ -184,6 +182,12 @@ export function Inbox() {
           ]}
           defaultValue={open.likes ? [{ id: "like", count: open.likes, reacted: false }] : []}
         />
+          </div>
+        </div>
+        <div className={styles.body}>
+          {open.body.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
         </div>
         <About message={open} />
         <Reply key={open.id} to={open.from} secondary={open.about?.show === "request" && !open.answer} />

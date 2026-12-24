@@ -46,24 +46,28 @@ function routeFor(swim: Swim): { start: Mark; turn: Mark; end?: Mark; line: stri
     : { start: "ladder", turn: "moved", line: "M478 306C574 214 820 232 862 300C876 362 614 380 478 318" };
 }
 
-export function Chart({ swim }: { swim: Swim }) {
+/** `close` shows only the end of the pier, for finding the hut. */
+export function Chart({ swim, close = false }: { swim: Swim; close?: boolean }) {
   const route = routeFor(swim);
-  const place = (mark: Mark) => ({ insetInlineStart: `${marks[mark].x / 10}%`, top: `${marks[mark].y / 4.6}%` });
+  const [left, top, width, height] = close ? [300, 250, 330, 151.8] : [0, 0, 1000, 460];
+  const place = (mark: Mark) => ({ insetInlineStart: `${((marks[mark].x - left) / width) * 100}%`, top: `${((marks[mark].y - top) / height) * 100}%` });
   return (
-    <figure className={styles.chart} role="img" aria-label={`Map of the route: from the ${marks[route.start].label.toLowerCase()} round the ${marks[route.turn].label.toLowerCase()}, ${swim.metres.toLocaleString("en")} metres in all.`}>
-      <svg viewBox="0 0 1000 460" aria-hidden="true">
-        {contours.map((line) => (
+    <figure className={styles.chart} data-close={close || undefined} role="img" aria-label={`Map of the route: from the ${marks[route.start].label.toLowerCase()} round the ${marks[route.turn].label.toLowerCase()}, ${swim.metres.toLocaleString("en")} metres in all.`}>
+      <svg viewBox={`${left} ${top} ${width} ${height}`} aria-hidden="true">
+        {!close && contours.map((line) => (
           <path key={line} className={styles.contour} d={line} />
         ))}
         {/* Depth at low water, in metres, set into its own line. */}
-        {([[196, 176, 1], [300, 344, 2], [412, 356, 3], [540, 150, 5], [738, 304, 8]] as const).map(([x, y, metres]) => (
+        {!close && ([[196, 176, 1], [300, 344, 2], [412, 356, 3], [540, 150, 5], [738, 304, 8]] as const).map(([x, y, metres]) => (
           <text key={x} className={styles.sounding} x={x} y={y}>
             {metres}
           </text>
         ))}
         <path className={styles.north} d="M960 28V70M950 42L960 26L970 42" />
+        {/* Rocks off the point, dry at low water. */}
+        <path className={styles.land} d="M112 66L126 58L138 66L132 78L116 80ZM146 84L154 80L160 88L150 94ZM196 262L208 258L214 268L204 276Z" />
         <path className={styles.land} d={`${coast}H0V0Z`} />
-        <path className={styles.posts} d="M160 300H440M160 324H440" />
+        <path className={styles.posts} d={close ? "M160 300H380M424 300H440M160 324H440" : "M160 300H440M160 324H440"} />
         <path className={styles.pier} d="M150 304H470V320H150ZM446 292H474V332H446Z" />
         <path className={styles.hut} d="M391 303H413V321H391Z" />
         <path className={styles.route} d={route.line} />
@@ -83,7 +87,7 @@ export function Chart({ swim }: { swim: Swim }) {
         </span>
       ))}
       <span className={styles.scale} aria-hidden="true">
-        200 m
+        {close ? "50 m" : "200 m"}
       </span>
     </figure>
   );

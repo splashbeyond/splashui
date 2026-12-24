@@ -84,6 +84,27 @@
   border-block-end: 2px solid var(--sea-ink);
 }
 
+/* The end of the pier, where the scale is 50 metres. */
+.chart[data-close] .scale {
+  width: 9.5%;
+}
+
+.chart[data-close] :is(.buoy, .start) {
+  r: 6px;
+}
+
+.chart[data-close] .route {
+  stroke-width: 2;
+}
+
+.chart[data-close] .label[data-at="below"] {
+  transform: translate(36px, -50%);
+}
+
+.chart[data-close] .label[data-at="above"] {
+  transform: translate(-50%, calc(-100% - 28px));
+}
+
 .contour {
   fill: none;
   stroke: var(--sea-line);

@@ -288,13 +288,10 @@
   justify-items: start;
 }
 
+/* The pier comes in from the edge of the page, as it does from the town. */
 .find figure {
-  outline: 1px solid var(--sea-line);
-}
-
-/* Too small to read at this size. */
-.find svg text[class*="sounding"] {
-  display: none;
+  margin-inline-start: calc(-1 * var(--splash-gutter));
+  border-radius: 0;
 }
 
 .find p {

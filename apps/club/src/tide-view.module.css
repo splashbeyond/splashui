@@ -145,6 +145,16 @@
   text-decoration: none;
 }
 
+/* Yours is ringed, so it can be found without its colour. */
+.float[data-mine] {
+  outline: 2px solid var(--float);
+  outline-offset: 2px;
+}
+
+.float[data-mine]:focus-visible {
+  outline: var(--splash-focus-width, 2px) solid var(--splash-focus);
+}
+
 /* A larger area to tap than the float you can see. */
 .float::after {
   position: absolute;

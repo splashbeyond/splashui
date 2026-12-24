@@ -100,7 +100,7 @@ export default function Page() {
             </div>
           </article>
           <article className={styles.tile}>
-            <div className={styles.corner}>
+            <div className={styles.corner} data-splashui-ignore="A4: a drawing of two nested corners">
               <i />
               <i />
               <div className={styles.key}>

@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { LADDER, NOW, clock, depthAt, heightOf, openWindows, surface } from "./tide";
-import type { Swim } from "./data";
+import { me, type Swim } from "./data";
 import { Link, useClub } from "./store";
 import styles from "./tide-view.module.css";
 
@@ -90,6 +90,7 @@ export function Tide({ day = 0, from = 5, to = 23, swims = [], time, onTimeChang
           key={swim.id}
           href={`/swims/${swim.id}`}
           className={styles.float}
+          data-mine={swim.going.includes(me) || undefined}
           data-side={side(swim.time)}
           data-edge={(swim.time - from) / (to - from) < 0.15 || undefined}
           data-past={swim.time < NOW || undefined}
@@ -97,7 +98,7 @@ export function Tide({ day = 0, from = 5, to = 23, swims = [], time, onTimeChang
         >
           <span>
             <strong>{clock(swim.time)}</strong>
-            <span className={styles.swimName}>{swim.name}</span>
+            <span className={styles.swimName}>{swim.going.includes(me) ? "You’re in" : swim.name}</span>
           </span>
         </Link>
       ))}
@@ -107,12 +108,14 @@ export function Tide({ day = 0, from = 5, to = 23, swims = [], time, onTimeChang
 }
 
 /** A small drawing of one day's tide, with a float at the time of a swim. */
-export function TideMark({ day, time, hours, rung }: { day: number; time?: number; hours?: boolean; rung?: boolean }) {
+export function TideMark({ day, time, hours, rung }: { day: number; time?: number | number[]; hours?: boolean; rung?: boolean }) {
   return (
     <span className={styles.mark} aria-hidden="true">
       <Water day={day} from={5} to={23} hours={hours} />
       {rung && <span className={styles.markRung} style={{ top: `${heightOf(LADDER)}%` }} />}
-      {time !== undefined && <i style={{ insetInlineStart: `${((time - 5) / 18) * 100}%`, top: `${heightOf(depthAt(day, time))}%` }} />}
+      {[time ?? []].flat().map((at) => (
+        <i key={at} style={{ insetInlineStart: `${((at - 5) / 18) * 100}%`, top: `${heightOf(depthAt(day, at))}%` }} />
+      ))}
     </span>
   );
 }

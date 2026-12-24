@@ -114,6 +114,10 @@
   min-height: var(--splash-control-lg);
 }
 
+.joined > button {
+  margin-inline-end: calc(-1 * var(--splash-space-4));
+}
+
 .joined p {
   display: grid;
 }

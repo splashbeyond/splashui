@@ -85,6 +85,17 @@
   gap: var(--splash-gap-attached);
 }
 
+.sender {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--splash-space-3);
+}
+
+.hours {
+  margin-block-end: 0;
+}
+
 .open > figure,
 .request {
   width: min(100%, 60ch);
@@ -96,7 +107,7 @@
 }
 
 .swim {
-  --mark-height: 96px;
+  --mark-height: 144px;
   display: grid;
   gap: var(--splash-gap-related);
   text-decoration: none;

@@ -16,8 +16,8 @@
 
 .day {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
-  gap: var(--splash-gap-grouped);
+  grid-template-columns: 144px minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--splash-gap-grouped) var(--splash-space-8);
 }
 
 .day h2 {
@@ -29,7 +29,7 @@
 .row {
   display: grid;
   row-gap: 0;
-  grid-template-columns: 56px 264px minmax(0, 1fr) 80px;
+  grid-template-columns: 56px minmax(0, 1fr) 88px;
   column-gap: var(--splash-gap-grouped);
   align-items: center;
   padding-block: var(--splash-space-3);
@@ -65,19 +65,21 @@
 }
 
 .depth {
-  color: var(--splash-muted-foreground);
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
 
-.mark,
 .row time,
 .name {
   grid-row: span 2;
 }
 
+/* One tide a day, with every swim that day on it. */
 .mark {
-  --mark-height: 48px;
+  --mark-height: 64px;
+  grid-column: 3;
+  grid-row: 1;
+  padding-block-start: var(--splash-space-3);
 }
 
 .left {
@@ -175,8 +177,11 @@
 /* splashui-ignore token-space: the widths of the columns beside it, so the hours line up with the tides */
 .weekHours { margin-inline: 160px 344px; }
 
-/* splashui-ignore token-space: the same, for the list of swims */
-.boardHours { margin-inline: 528px 96px; }
+/* The third column of a day. */
+.boardHours {
+  justify-self: end;
+  width: calc((100% - 144px - 2 * var(--splash-space-8)) * 5 / 11);
+}
 
 .axis span {
   position: absolute;
@@ -213,9 +218,12 @@
     align-items: start;
   }
 
-  /* A curve this small can't be read, so the depth says it instead. */
   .mark {
-    display: none;
+    --mark-height: 56px;
+    grid-column: 1;
+    grid-row: auto;
+    margin-inline: calc(-1 * var(--splash-gutter));
+    padding-block: 0 var(--splash-space-2);
   }
 
   .lead {
@@ -247,7 +255,7 @@
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
   }
 
   .left {

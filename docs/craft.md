@@ -45,6 +45,7 @@ Spend your boldness there and keep everything else quiet. Two big ideas compete,
 - Mark invented people and companies as examples somewhere in the project. Never invent customers, reviews or results.
 - Check the facts against each other, across screens. If a message says someone is ill, they aren’t on the list for that morning.
 - Confirm an action where it was clicked. Save the toast for things that need an undo.
+- Draw a shared fact once. Three swims on one day share one tide, with three marks on it.
 - Compare like with like: drawings in a list share one scale and one axis.
 - A route drawn at one length and labelled with another breaks trust, and so does a sunrise at the wrong hour.
 - Draw the thing itself, such as a chart of the real tide or the route of the swim, not a picture that stands for "water".
