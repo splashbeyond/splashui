@@ -7,7 +7,8 @@ const read = (file) => readFileSync(path.join(root, file), "utf8");
 const project = JSON.parse(read("project.json"));
 
 export const patterns = JSON.parse(read("mcp/patterns.json"));
-export const guides = { core: read("docs/rules.md"), craft: read("docs/craft.md") };
+export const guides = { core: read("docs/rules.md"), craft: read("docs/craft.md"), motion: read("docs/motion.md") };
+export const { version } = JSON.parse(read("package.json"));
 
 export const components = readdirSync(path.join(root, "registry/components"), { withFileTypes: true })
   .filter((entry) => entry.isDirectory())

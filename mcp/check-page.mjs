@@ -5,7 +5,7 @@ import { chromium } from "playwright-core";
 
 const axeSource = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 
-async function launch() {
+export async function launch() {
   const attempts = [{}, { channel: "chrome" }, { channel: "msedge" }];
   for (const options of attempts) {
     try {

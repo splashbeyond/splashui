@@ -26,16 +26,19 @@ export default function Page() {
         <Section
           id="server"
           title="Add the server"
-          lead="The MCP server finds components, plans screens and checks the finished page in a real browser."
+          lead="The MCP server sets up a project, makes a theme, plans screens and checks the finished page in a real browser."
         >
           <Code file="Terminal" lang="bash">claude mcp add splashui -- npx -y github:splashbeyond/splashui</Code>
           <Rows
             rows={[
+              ["start_project", "The exact steps from an empty folder to a working page"],
+              ["make_theme", "Turns a few colours into full light and dark themes"],
               ["find_component", "Finds a component by the job it does"],
               ["get_component", "Options, examples and when to use something else"],
-              ["get_rules", "How to give a site its own look, and the rules it should keep"],
+              ["get_rules", "How to give a site its own look, the rules it should keep, and motion recipes"],
               ["plan_screen", "What people see first, the gaps, the states and what to avoid"],
               ["check_screen", "Opens your page at four sizes and says what to fix"],
+              ["film_click", "Films a click, so you can judge the movement"],
             ]}
           />
         </Section>

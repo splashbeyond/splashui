@@ -28,9 +28,9 @@ const call = async (name: string, args: Record<string, unknown>) => {
 };
 const url = () => `http://127.0.0.1:${(site.address() as AddressInfo).port}/`;
 
-it("offers five tools and tells the agent the order to use them", async () => {
+it("offers eight tools and tells the agent the order to use them", async () => {
   const { tools } = await client.listTools();
-  expect(tools.map(({ name }) => name).sort()).toEqual(["check_screen", "find_component", "get_component", "get_rules", "plan_screen"]);
+  expect(tools.map(({ name }) => name).sort()).toEqual(["check_screen", "film_click", "find_component", "get_component", "get_rules", "make_theme", "plan_screen", "start_project"]);
   expect(client.getInstructions()).toContain("Work in this order");
 });
 
@@ -51,6 +51,36 @@ it("gives examples people can paste, and every structure rule", async () => {
   const rules = await call("get_rules", { topic: "structure" });
   expect(rules.text.match(/^## [A-E]\d+ /gm)).toHaveLength(41);
 });
+
+it("makes a theme that can be read, whatever the colours", async () => {
+  const plain = await call("make_theme", {});
+  expect(plain.text).toContain("--splash-accent: #000000");
+  const pale = await call("make_theme", { ground: "#fffdf5", ink: "#1b2a1f", accent: "#ffd400", meanings: [{ name: "late", hex: "#e81c30" }] });
+  expect(pale.text).toContain("The accent moved from #ffd400");
+  expect(pale.text).toContain("--colour-late: #e81c30");
+  for (const [, light, dark] of pale.text.matchAll(/: ([\d.]+) light, ([\d.]+) dark/g)) {
+    expect(Number(light)).toBeGreaterThanOrEqual(4.5);
+    expect(Number(dark)).toBeGreaterThanOrEqual(4.5);
+  }
+  expect((await call("make_theme", { ground: "#ffffff", ink: "#999999" })).isError).toBe(true);
+  expect((await call("make_theme", { ground: "#000000", ink: "#ffffff" })).text).toContain("dark_ground");
+});
+
+it("gives the steps for a new project, and fewer for one that exists", async () => {
+  const fresh = await call("start_project", { framework: "next" });
+  expect(fresh.text).toContain("create-next-app");
+  expect(fresh.text).toContain("shadcn@latest add --yes splashbeyond/splashui/button");
+  expect((await call("start_project", { framework: "vite", existing: true })).text).not.toContain("create-vite");
+});
+
+it("films a click, and notices movement that ignores reduced motion", async () => {
+  html = `<!doctype html><html lang="en"><title>Film</title><style>p{transition:transform 200ms}</style><button onclick="document.querySelector('p').style.transform='translateX(200px)'">Move it</button><p>Here</p>`;
+  const film = await call("film_click", { url: url(), click: "Move it" });
+  expect(film.text).toMatch(/kept changing for \d+ms after the click/);
+  expect(film.text).toContain("1 parts still move");
+  expect(film.content.filter(({ type }) => type === "image")).toHaveLength(1);
+  expect((await call("film_click", { url: url(), click: "Fly away" })).text).toContain('Nothing on the page is called "Fly away"');
+}, 30_000);
 
 it("asks about a screen with two jobs", async () => {
   expect((await call("plan_screen", { kind: "list", job: "Find a swim and pay for it" })).text).toContain("make two screens");

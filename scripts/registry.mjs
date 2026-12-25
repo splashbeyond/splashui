@@ -15,7 +15,7 @@ export const componentNames = readdirSync(componentsDir, { withFileTypes: true }
 export const hasStyles = (name) => existsSync(path.join(componentsDir, name, `${name}.module.css`));
 export const readContract = (name) => JSON.parse(read(`registry/components/${name}/${name}.contract.json`));
 
-const versions = JSON.parse(read("package.json")).dependencies;
+const versions = JSON.parse(read("package.json")).devDependencies;
 const peers = new Set(["react", "react-dom"]);
 const target = (file) => `@components/${project.name}/${file}`;
 const file = (name, type) => ({ path: `registry/components/${name}`, type, target: target(name) });
@@ -33,7 +33,7 @@ function item(name, address) {
     } else if (!specifier.startsWith(".")) {
       const pkg = specifier.split("/").slice(0, specifier.startsWith("@") ? 2 : 1).join("/");
       if (peers.has(pkg)) continue;
-      if (!versions[pkg]) throw new Error(`${name} imports ${pkg}, which is not in package.json dependencies`);
+      if (!versions[pkg]) throw new Error(`${name} imports ${pkg}, which is not in package.json devDependencies`);
       dependencies.add(`${pkg}@^${versions[pkg]}`);
     }
   }

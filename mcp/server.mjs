@@ -4,22 +4,75 @@ import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import * as z from "zod/v4";
 import { checkPage } from "./check-page.mjs";
 import { checkSource } from "./check-source.mjs";
-import { componentFiles, components, findComponents, guides, installCommand, patterns, ruleGroups, structureRules } from "./knowledge.mjs";
+import { filmClick } from "./film.mjs";
+import { componentFiles, components, findComponents, guides, installCommand, patterns, ruleGroups, structureRules, version } from "./knowledge.mjs";
+import { frameworks, setupGuide } from "./setup.mjs";
+import { makeTheme } from "./theme.mjs";
 
 const loop = `Work in this order. It is what makes the result look designed.
 1. Read get_rules "craft" and write down the subject, ten true details, one idea, the colours and the real words. Do this before any code.
-2. Call plan_screen for each screen.
-3. Build with SplashUI components: find_component, then get_component.
-4. Call check_screen on the running page. Fix every error. Fix each warning, or write down why it stays.
-5. Look at the pictures it returns and answer its questions honestly. Change the weakest part, then check again.
-6. Take something away. Stop when two rounds in a row change nothing that matters.`;
+2. Call start_project if SplashUI isn't set up here yet, and make_theme with the colours you chose.
+3. Call plan_screen for each screen.
+4. Build with SplashUI components: find_component, then get_component. Build the one idea first, and make it work.
+5. Call check_screen on the running page. Fix every error. Fix each warning, or write down why it stays.
+6. Look at the pictures it returns and answer its questions honestly. Change the weakest part, then check again.
+7. Read get_rules "motion". Add movement only where it explains something, then call film_click on each important click.
+8. Take something away. Stop when two rounds in a row change nothing that matters.`;
 
-const server = new McpServer({ name: "splashui", version: "0.1.0" }, { instructions: `SplashUI helps you build React sites and apps that look like someone designed them.\n\n${loop}` });
+const server = new McpServer({ name: "splashui", version }, { instructions: `SplashUI helps you build React landing pages, sites and apps that look like someone designed them. Use it whenever you make or improve a user interface in React.\n\n${loop}` });
 
 const text = (value) => ({ type: "text", text: value });
 const names = components.map(({ name }) => name);
 const bullets = (items) => items.map((item) => `- ${item}`).join("\n");
 const readOnly = { readOnlyHint: true, openWorldHint: false };
+
+const failed = (lead, error) => ({ isError: true, content: [text(`${lead} ${error.message}`)] });
+
+server.registerTool(
+  "start_project",
+  {
+    title: "Start a project",
+    description: "Gives the exact steps and files to set up SplashUI, in a new project or one you already have. You run the steps. This tool changes nothing.",
+    inputSchema: z.object({
+      framework: z.enum(Object.keys(frameworks)).default("vite").describe("vite for a single landing page or app, next for a site with many pages"),
+      existing: z.boolean().default(false).describe("True if the project already exists"),
+    }),
+    annotations: readOnly,
+  },
+  async ({ framework, existing }) => ({ content: [text(setupGuide(framework, existing))] }),
+);
+
+const hex = z.string().regex(/^#[0-9a-f]{6}$/i, "Use six digits, such as #1a1a1a");
+
+server.registerTool(
+  "make_theme",
+  {
+    title: "Make a theme",
+    description: "Turns a few colours into every colour token, in light and dark, and corrects any that would be hard to read. Take the colours from the subject. With no colours it returns plain white and black.",
+    inputSchema: z.object({
+      ground: hex.optional().describe("The page in light mode"),
+      ink: hex.optional().describe("The text in light mode"),
+      accent: hex.optional().describe("The one colour that means act, selected or focused. Leave it out and buttons use the text colour."),
+      dark_ground: hex.optional(),
+      dark_ink: hex.optional(),
+      dark_accent: hex.optional(),
+      meanings: z
+        .array(z.object({ name: z.string().regex(/^[a-z][a-z0-9-]*$/, "Use lower case letters, digits and hyphens"), hex }))
+        .max(8)
+        .optional()
+        .describe('Colours that each always mean one thing in the product, such as {"name": "urgent", "hex": "#e81c30"}'),
+    }),
+    annotations: readOnly,
+  },
+  async (colours) => {
+    try {
+      const { css, notes, measured } = makeTheme(colours);
+      return { content: [text(`Save this after foundation.css.\n\n\`\`\`css\n${css}\n\`\`\``), text(`Contrast with the page:\n${bullets(measured)}${notes.length ? `\n\nKnow this:\n${bullets(notes)}` : ""}`)] };
+    } catch (error) {
+      return failed("Couldn't make that theme.", error);
+    }
+  },
+);
 
 server.registerTool(
   "find_component",
@@ -71,9 +124,9 @@ server.registerTool(
   "get_rules",
   {
     title: "Get the design rules",
-    description: 'Returns design guidance. Start with "craft" (how to give a site its own look), then "core" (hierarchy, spacing, colour, motion). "structure" covers whole screens.',
+    description: 'Returns design guidance. Start with "craft" (how to give a site its own look), then "core" (hierarchy, spacing, colour). "structure" covers whole screens, and "motion" has working recipes for movement.',
     inputSchema: z.object({
-      topic: z.enum(["craft", "core", "structure"]),
+      topic: z.enum(["craft", "core", "structure", "motion"]),
       group: z.enum(Object.keys(ruleGroups)).optional().describe(`For structure: ${Object.entries(ruleGroups).map(([id, name]) => `${id} ${name}`).join(", ")}`),
     }),
     annotations: readOnly,
@@ -179,7 +232,46 @@ server.registerTool(
         ],
       };
     } catch (error) {
-      return { isError: true, content: [text(`Couldn't finish the check. ${error.message}`)] };
+      return failed("Couldn't finish the check.", error);
+    }
+  },
+);
+
+server.registerTool(
+  "film_click",
+  {
+    title: "Film a click",
+    description: "Clicks one thing on a running page and returns eight frames of what happened, so you can judge the movement. Leave click out to film the page opening. It really clicks, so use it only on a page you are building.",
+    inputSchema: z.object({
+      url: z.string().describe("The address of a running page"),
+      click: z.string().optional().describe("The words on the thing to click, or its aria-label"),
+      fill: z.array(z.object({ label: z.string(), value: z.string() })).max(6).optional().describe("Fields to fill in before the click, by label"),
+      phone: z.boolean().default(false),
+    }),
+    annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+  },
+  async (request) => {
+    try {
+      const { frames, lasted, stillMoving, picture } = await filmClick(request);
+      if (!frames) return { content: [text("Nothing on the page changed. If that was a click, it needs an answer people can see.")] };
+      return {
+        content: [
+          text(
+            [
+              request.click && frames < 2 ? "Nothing on the page changed. A click needs an answer people can see." : `The page kept changing for ${lasted}ms${request.click ? " after the click" : ""}, over ${frames} frames.`,
+              request.click && lasted > 750 && "That is long for an answer to a click. Shorten it, unless something is really loading.",
+              stillMoving > 0 && `With reduced motion on, ${stillMoving} parts still move. Finish them at once instead.`,
+              stillMoving === 0 && "With reduced motion on, nothing slides or grows.",
+              "Read the frames from left to right. Look at the middle ones. Is anything covered, cut off, doubled or jumping? Does the thing you clicked stay put? Can you say what the movement explains?",
+            ]
+              .filter(Boolean)
+              .join("\n"),
+          ),
+          { type: "image", data: picture.toString("base64"), mimeType: "image/jpeg" },
+        ],
+      };
+    } catch (error) {
+      return failed("Couldn't film that.", error);
     }
   },
 );

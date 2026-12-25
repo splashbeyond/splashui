@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Made the MCP server version 1, as the package `splashui`.
+- Added `start_project`, `make_theme` and `film_click` to the server, and a motion guide with working recipes.
 - Added the foundation tokens and motion presets.
 - Added `button`, `switch` and `dialog` as previews.
 - Gave every corner a continuous curve, close to Apple's, in browsers that support `corner-shape`.

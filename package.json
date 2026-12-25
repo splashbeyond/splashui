@@ -1,10 +1,40 @@
 {
-  "name": "splashui-repo",
-  "private": true,
+  "name": "splashui",
+  "version": "1.0.0",
+  "description": "An MCP server that helps AI tools build landing pages and products that look designed. Components, themes, plans, and checks in a real browser.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "ui",
+    "design",
+    "react",
+    "components",
+    "shadcn",
+    "landing-page"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/splashbeyond/splashui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/splashbeyond/splashui.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=22"
   },
+  "bin": {
+    "splashui": "mcp/server.mjs"
+  },
+  "files": [
+    "mcp",
+    "registry/components",
+    "!registry/components/**/*.test.tsx",
+    "docs/rules.md",
+    "docs/craft.md",
+    "docs/motion.md",
+    "docs/unslop",
+    "project.json"
+  ],
   "scripts": {
     "dev": "vite playground",
     "build:playground": "vite build playground",
@@ -28,18 +58,13 @@
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
     "axe-core": "4.14.1",
-    "lucide-react": "1.96.0",
-    "motion": "15.0.3",
     "playwright-core": "1.66.1",
-    "radix-ui": "1.9.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@fontsource-variable/archivo": "5.3.1",
-    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist": "5.3.1",
     "@modelcontextprotocol/client": "2.6.0",
     "@playwright/test": "1.66.1",
     "@testing-library/jest-dom": "8.0.0",
@@ -51,25 +76,17 @@
     "@vitejs/plugin-react": "6.4.0",
     "ajv": "8.20.0",
     "jsdom": "29.1.1",
+    "lucide-react": "1.96.0",
+    "motion": "15.0.3",
     "next": "16.5.3",
     "oxlint": "1.99.0",
+    "radix-ui": "1.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "shadcn": "4.24.1",
     "shiki": "4.8.2",
     "typescript": "7.1.2",
     "vite": "8.4.5",
     "vitest": "5.1.2"
-  },
-  "bin": {
-    "splashui-mcp": "mcp/server.mjs"
-  },
-  "files": [
-    "mcp",
-    "registry/components",
-    "docs/rules.md",
-    "docs/craft.md",
-    "docs/unslop",
-    "project.json"
-  ],
-  "version": "0.1.0",
-  "license": "MIT"
+  }
 }

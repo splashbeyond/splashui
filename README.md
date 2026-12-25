@@ -6,10 +6,11 @@
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-171717?style=flat-square"></a>
   <a href="#components"><img alt="36 components" src="https://img.shields.io/badge/components-36-1d4ed8?style=flat-square"></a>
   <img alt="React 19" src="https://img.shields.io/badge/React-19-171717?style=flat-square">
-  <img alt="Status: preview" src="https://img.shields.io/badge/status-preview-171717?style=flat-square">
+  <img alt="MCP server: version 1" src="https://img.shields.io/badge/MCP_server-v1-171717?style=flat-square">
 </p>
 
 <p align="center">
+  <a href="#use-with-ai"><b>Use with AI</b></a> &nbsp;·&nbsp;
   <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
   <a href="#components"><b>Components</b></a> &nbsp;·&nbsp;
   <a href="./docs/rules.md"><b>Design rules</b></a> &nbsp;·&nbsp;
@@ -28,7 +29,50 @@ React components that each do one job, use colour only when it means something, 
 - **Plain CSS modules.** Works in Next.js and Vite. Tailwind is optional.
 
 > [!NOTE]
-> SplashUI is in preview. Details may change before version 1.
+> The MCP server is version 1. The components are still in preview, so their details may change.
+
+## Use with AI
+
+Connect the SplashUI server to your AI tool, then ask for a landing page or a product screen. It gives the AI components, themes, plans and design rules. It also opens the finished page in a real browser and says what to fix.
+
+For Claude Code:
+
+```bash
+claude mcp add splashui -- npx -y github:splashbeyond/splashui
+```
+
+For Cursor, Claude Desktop and most other tools, add this to the MCP settings:
+
+```json
+{
+  "mcpServers": {
+    "splashui": { "command": "npx", "args": ["-y", "github:splashbeyond/splashui"] }
+  }
+}
+```
+
+Then ask:
+
+> Use splashui to build a landing page for my product. It does **what it does**, for **who it's for**.
+
+| Tool | What it does |
+|---|---|
+| `start_project` | The exact steps from an empty folder to a working page |
+| `make_theme` | Turns a few colours into full light and dark themes that people can read |
+| `plan_screen` | What people see first, the regions, the gaps, the states and what to avoid |
+| `find_component` | Finds a component by the job it does |
+| `get_component` | Options, examples, when to use something else, and how to install |
+| `get_rules` | How to give a site its own look, plus spacing, structure and motion recipes |
+| `check_screen` | Opens your page on desktop and phone, in light and dark, and says what to fix |
+| `film_click` | Films a click and returns the frames, so jumps and flashes can't hide |
+
+You need Node 22 or later. The two checking tools also need Chrome, Edge or Playwright's Chromium. They run on your computer and only open the address you give them. They find careless design. They can't tell you whether a page is good, so they hand back pictures and questions too.
+
+[`apps/roy`](./apps/roy) is a landing page in white, black and seven colours that each mean something. Run `npm run roy:dev` and open http://localhost:4700.
+
+[`apps/club`](./apps/club) is a whole site. Run `npm run club:dev` and open http://localhost:4600. Its [evolution page](http://localhost:4600/evolution) shows every round and what we learned.
+
+Without the server, copy [`docs/rules.md`](./docs/rules.md) into your project and point your `AGENTS.md` or `CLAUDE.md` at it.
 
 ## Showcase
 
@@ -106,40 +150,6 @@ To match your brand, change the accent tokens in `foundation.css`. For dark mode
 | Menus | `dropdown-menu` `context-menu` `user-menu` |
 | Choices | `switch` `tabs` `toggle` `toggle-group` `theme-switch` `theme-switch-rise` `theme-switch-split` |
 | Feedback | `reactions` `icon-morph` `tooltip` `spinner` `progress` `skeleton` `empty-state` `avatar` |
-
-## Use with AI
-
-The MCP server gives your AI tool the components, the design rules, a plan for each screen, and a checker that opens your page in a real browser. For Claude Code:
-
-```bash
-claude mcp add splashui -- npx -y github:splashbeyond/splashui
-```
-
-For other tools:
-
-```json
-{
-  "mcpServers": {
-    "splashui": { "command": "npx", "args": ["-y", "github:splashbeyond/splashui"] }
-  }
-}
-```
-
-| Tool | What it does |
-|---|---|
-| `find_component` | Finds a component by the job it does |
-| `get_component` | Options, examples, when to use something else, and how to install |
-| `get_rules` | How to give a site its own look, plus the spacing and structure rules |
-| `plan_screen` | What people see first, the regions, the gaps, the states and what to avoid |
-| `check_screen` | Opens your page on desktop and phone, in light and dark, and says what to fix |
-
-`check_screen` runs a browser on your computer and only opens the address you give it. It needs Chrome, Edge or Playwright's Chromium. It finds careless design. It can't tell you whether a page is good, so it hands back pictures and questions too.
-
-[`apps/roy`](./apps/roy) is a landing page in white, black and seven colours that each mean something. Run `npm run roy:dev` and open http://localhost:4700.
-
-[`apps/club`](./apps/club) is a whole site made this way. Run `npm run club:dev` and open http://localhost:4600. Its [evolution page](http://localhost:4600/evolution) shows every round and what we learned.
-
-Without the server, copy [`docs/rules.md`](./docs/rules.md) into your project and point your `AGENTS.md` or `CLAUDE.md` at it. It covers hierarchy, colour, motion and how to choose a gap.
 
 ## Run the docs
 

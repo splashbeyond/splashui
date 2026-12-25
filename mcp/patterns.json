@@ -2,12 +2,12 @@
   "landing": {
     "for": "Someone who hasn't decided yet.",
     "first": "One specific claim or a live fact, with the thing itself beside or beneath it.",
-    "regions": ["Quiet header with one button at most", "Opening with the claim, one primary action and the real product or subject", "Two to four sections that each answer one doubt, each with a different composition", "The practical facts: when, where, how much", "One closing action, then a footer"],
+    "regions": ["Quiet header with one button at most", "Opening with the claim, one primary action and the real product or subject, working, so people can try it before they sign up", "Two to four sections that each answer one doubt, each with a different composition", "The practical facts: when, where, how much", "One closing action that brings the opening idea back, then a footer"],
     "gaps": { "claim to its text": "grouped", "text to the action": "separate", "one section to the next": "section, or larger on wide screens" },
     "primary": "The one step that starts things. Repeat it at the end as a secondary button.",
     "states": ["Text still fits when the headline is twice as long", "Live facts that failed to load"],
-    "components": ["button", "tabs", "progress"],
-    "avoid": ["Three equal boxes with icons", "Invented logos, numbers or reviews", "Every section centred", "Small capitals above every heading"],
+    "components": ["button", "input", "textarea", "form-field", "tabs", "dialog", "action-button", "theme-switch"],
+    "avoid": ["Three equal boxes with icons", "Invented logos, numbers or reviews", "Every section centred", "Small capitals above every heading", "Every section fading in as you scroll", "A picture of the product where the product could be"],
     "phone": "The claim, the action and the first real detail all fit before scrolling."
   },
   "today": {

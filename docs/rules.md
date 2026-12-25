@@ -5,7 +5,7 @@ Follow these in order. Accessibility overrides all of them.
 1. **One job per screen.** One primary button in each view. The heading names the job.
 2. **Hierarchy from space.** Use space before borders, colour or bold. Never put a card in a card.
 3. **One accent.** Colour means act, selected or focused. Status colours are only for status. Reactions are the exception: a chosen heart is red and a chosen thumb is blue, because people already know them.
-4. **Motion that explains.** It shows origin, change, response or progress, in 250ms or less, with no bounce.
+4. **Motion that explains.** It shows origin, change, response or progress, in 250ms or less, with no bounce. A drawing that appears once, such as a chart, may take up to 750ms if nothing waits for it.
 5. **Every click feels intentional.** Each press gets an answer the moment it happens. The more an action matters, the more you feel it.
 
 ## Spacing
