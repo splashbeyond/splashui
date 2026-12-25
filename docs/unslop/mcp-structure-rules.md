@@ -1,8 +1,8 @@
 # SplashUI MCP: Structure & Organization Ruleset ("Unslop" rules)
 
 **Status:** In repository (`docs/unslop/mcp-structure-rules.md`). Draft ruleset for future SplashUI MCP; individual `docs/unslop/<short-name>.md` notes still need GROKBOT evidence.
-**Date:** December 24, 2026 (PT)
-**Scope:** structure, organization, flows, states and chrome subtraction for whole screens. Component-level details (colour, motion, press feel) stay in `docs/rules.md` and the component contracts. This ruleset builds on them and doesn't replace them.
+**Date:** December 25, 2026 (PT)
+**Scope:** structure, organization, flows, states, chrome subtraction, and interaction/surface contrast for whole screens. Component-level details (colour, motion, press feel) stay in `docs/rules.md` and the component contracts. This ruleset builds on them and doesn't replace them.
 
 ## 0. How to read this
 
@@ -346,11 +346,67 @@ Severity: `error` blocks, `warn` reports, `review` asks for an agent or human ju
 
 ---
 
-## F. MCP Enforcement Schema (proposal)
+## F. Interaction, motion and surfaces
+
+These rules extend [`docs/rules.md`](https://github.com/splashbeyond/splashui/blob/main/docs/rules.md) (motion ≤250ms, no bounce, reduced motion) and [`docs/motion.md`](https://github.com/splashbeyond/splashui/blob/main/docs/motion.md) recipes. They are **our proposal** where not marked **Repo rule**.
+
+### F1. Nest rounded corners concentrically
+- **Imperative:** When a rounded outer surface wraps a rounded inner one, outer radius = inner radius + padding between them, so curves stay continuous. Pair radii with `corner-shape: var(--splash-corner)` as in the repo building rules.
+- **Slop:** A 16px card around a 12px inset panel, so the inner curve looks pinched or floats.
+- **Craft:** Compute the outer from the inner and gap, or pick one scale step outward per nesting level from `--splash-radius-*` tokens.
+- **MCP check:** `rendered`: nested rounded boxes where outer radius < inner radius + padding (within 1px) → `warn`. `agent`: nested chrome without a stated radius pair → `review`.
+- **Sources:** Repo building rule on `corner-shape`, https://github.com/splashbeyond/splashui/blob/main/docs/rules.md · @the_luckforest on continuous nested corners, https://x.com/the_luckforest/status/2136038606888481261
+
+### F2. Use tabular figures on every live number
+- **Imperative:** Counters, prices, timestamps, tallies and numeric columns use `font-variant-numeric: tabular-nums` so digits do not shift layout when values update. Combine with reserved width where labels change (see D6).
+- **Slop:** A live count or price that wobbles horizontally as digits tick; column totals that never line up.
+- **Craft:** Tabular nums on every numeric cell and stat; one number format per screen; width reserved for the widest plausible value where needed.
+- **MCP check:** `rendered`: visible text matching currency or multi-digit counts without `tabular-nums` → `warn`. `source`: numeric UI strings in components without the token class → `review`.
+- **Sources:** B1, D1, D6 in this ruleset · Emil: tabular-nums on price columns, https://emilkowal.ski/ui/agents-with-taste · @the_luckforest on stable numeric UI, https://x.com/the_luckforest/status/2136515902065525065
+
+### F3. Give hover submenus a safe triangle
+- **Imperative:** Hover-opened submenus stay open while the pointer moves diagonally from the parent item toward the panel. Use a safe-triangle (or equivalent pointer buffer), not a narrow corridor or instant close on leaving the parent row.
+- **Slop:** A flyout that closes when the cursor cuts across to a sibling item; accidental closes blocking the next click.
+- **Craft:** Pointer-events buffer from trigger to submenu during the crossing; submenu opens with origin at the trigger edge; keyboard and touch use click or explicit open, not hover-only.
+- **MCP check:** `flow`: from a parent item, move pointer diagonally into the submenu without closing → if it closes → `error`. Hover-only submenu with no keyboard path → `error` (accessibility).
+- **Sources:** @MONABLIZUIUX / @seanaiux on submenu pointer tolerance, https://x.com/MONABLIZUIUX/status/2136218994075980176 · Repo rule 5 "Every click feels intentional", https://github.com/splashbeyond/splashui/blob/main/docs/rules.md
+
+### F4. Slide the active indicator between nav items
+- **Imperative:** Tab bars and vertical sidebar lists move a high-contrast active indicator smoothly from the previous item to the next, in ≤250ms with no bounce. Under `prefers-reduced-motion`, jump the indicator instantly with no slide.
+- **Slop:** Active state that only swaps background per row with no motion, or a bounce spring on the pill.
+- **Craft:** One shared highlight layer behind rows (`layoutId` or equivalent), solid high-contrast pill, duration from `--splash-duration-*`, `MotionConfig reducedMotion="user"` (see `docs/motion.md`).
+- **MCP check:** `flow`+`film_click`: tab or nav change with no visible indicator movement when reduced motion is off → `review`. Duration over 250ms or spring easing → `warn`. Indicator still animating when reduced motion is on → `error`.
+- **Sources:** `docs/motion.md` "The highlight slides to what you chose", https://github.com/splashbeyond/splashui/blob/main/docs/motion.md · @the_luckforest on sliding selection chrome, https://x.com/the_luckforest/status/2136038606888481261
+
+### F5. Collapse removals, nudge invalid input, sync reactions optimistically
+- **Imperative:** Deleting a list row fades it out, then collapses height smoothly (≤250ms, no bounce; instant collapse under reduced motion). Invalid codes or PIN fields may use a brief horizontal shake (disabled under reduced motion). High-frequency toggles such as reactions update the UI at once, then reconcile with the server.
+- **Slop:** Rows that vanish without feedback; errors that only turn text red; reaction counts that wait on the network before moving.
+- **Craft:** `opacity` then `height`/`grid-template-rows` or layout animation; shake under 200ms on `aria-invalid`; optimistic state with quiet rollback on failure (SplashUI `reactions`, `toast`).
+- **MCP check:** `flow`: remove list item with no height change over 2 frames when motion allowed → `review`. `source`: shake keyframes without `@media (prefers-reduced-motion: reduce)` override → `warn`.
+- **Sources:** Repo motion cap and intentional click, https://github.com/splashbeyond/splashui/blob/main/docs/rules.md · @the_luckforest on delete/collapse and micro-feedback, https://x.com/the_luckforest/status/2136515902065525065
+
+### F6. Keep translucency on secondary chrome only
+- **Imperative:** If blur or translucency is used, confine frosted panels to secondary chrome (sidebar, flyout, tool dock). Keep the main workspace canvas solid and opaque. Active nav uses a solid high-contrast pill, not blurred glass. Never place unblurred transparent text over photography where contrast fails.
+- **Slop:** Full-page glass over a hero photo; unreadable labels on a blurred background; "clear glass" body text on imagery.
+- **Craft:** `backdrop-filter` only on nav shells and overlays; main uses `--splash-background`; photography sits beside or below copy, not under it at low contrast.
+- **MCP check:** `rendered`: `main` or primary workspace with `backdrop-filter` or background alpha below roughly 0.92 on opaque themes → `warn`. Text over image with contrast below 4.5:1 → `error`.
+- **Sources:** Repo hierarchy and one accent, https://github.com/splashbeyond/splashui/blob/main/docs/rules.md · @MONABLIZUIUX on restrained frosted side chrome vs solid workspace, https://x.com/MONABLIZUIUX/status/2136218994075980176
+
+### F7. Skip scramble text, staggered entrances and UI sound effects
+- **Imperative:** Do not use decorative text-decode or scramble animations, slow staggered section entrances (for example 200ms delays stacking across the page), or gratuitous click or hover sounds. Motion must explain origin, change or progress, not decorate loading.
+- **Slop:** Headlines that "decode" from random characters; five sections fading up 0.2s apart on first paint; synthetic clicks on every button.
+- **Craft:** Content is visible at first paint; only the element that changed moves; silence unless sound is the product (media player).
+- **Exception:** SplashUI already rejects scroll-driven section fades in `docs/motion.md`.
+- **MCP check:** `source`: `animation-delay` stagger chains on page sections → `warn`. Libraries or classes named for text scramble/decode → `review`. `agent`: any motion on first paint that is not a one-time drawing (rule 4) → `review`.
+- **Sources:** Repo rule 4 and `docs/motion.md` "Never fade in every section on scroll", https://github.com/splashbeyond/splashui/blob/main/docs/rules.md · @the_luckforest on skipping decorative motion tropes, https://x.com/the_luckforest/status/2136515902065525065
+
+---
+
+## J. MCP Enforcement Schema (proposal)
 
 This is **our proposal**, modelled on SplashUI's contracts and checker, Emil Kowalski's approach of packaging taste as strict rules with a "why", and Strict Themes' rendered checks.
 
-### F1. Resources (read-only, for agents to load)
+### J1. Resources (read-only, for agents to load)
 | URI | Content |
 |---|---|
 | `splashui://rules/structure` | This ruleset as JSON: `id, group, rule, slop, craft, check, severity, evidence, sources, exceptions` |
@@ -359,7 +415,7 @@ This is **our proposal**, modelled on SplashUI's contracts and checker, Emil Kow
 | `splashui://tokens` | `--splash-*` spacing, type, radius and duration tokens from `foundation.css` |
 | `splashui://patterns/{screen}` | Reference layouts for list, detail, settings, form and empty screens (to be designed) |
 
-### F2. Tools
+### J2. Tools
 | Tool | Input | Output |
 |---|---|---|
 | `get_structure_rules(group?, severity?)` | optional filters | Rules with slop/craft pairs and checks |
@@ -372,11 +428,11 @@ This is **our proposal**, modelled on SplashUI's contracts and checker, Emil Kow
 | `audit_data_extremes(url)` | fixtures | Worst-case, empty, one, huge data results (D7) |
 | `critique_and_delete(url)` | screen | Candidate deletions: helper text, eyebrows, badges on normal states, decorative chrome (E4, E5, E9) |
 
-### F3. Prompts
+### J3. Prompts
 - `build_screen`: load core rules + structure rules + relevant contracts, plan landmarks and gaps, build, then run audits.
 - `unslop_review`: run all audits, return findings as a table with **Before | After | Why** columns (the review format Emil's skill uses), ordered by severity.
 
-### F4. Finding format
+### J4. Finding format
 ```json
 {
   "rule": "C1",
@@ -390,7 +446,7 @@ This is **our proposal**, modelled on SplashUI's contracts and checker, Emil Kow
 }
 ```
 
-### F5. Pre-flight sequence for a coding agent
+### J5. Pre-flight sequence for a coding agent
 1. **Plan:** state the screen's one job and primary action (A1). Pick landmarks (A2).
 2. **Structure:** assign a relationship to every gap (A7, B8); group controls (B2).
 3. **Overlays:** run `choose_overlay` for every overlay (C1–C4).
@@ -400,19 +456,19 @@ This is **our proposal**, modelled on SplashUI's contracts and checker, Emil Kow
 7. **Subtract:** `critique_and_delete`, then re-audit (E9).
 8. **Report:** findings table, deletion log, and anything not tested. Never claim a check that wasn't run (AGENTS.md).
 
-### F6. Severity and exceptions
+### J6. Severity and exceptions
 - `error`: accessibility failures, nested modals, nested cards, layout shift on interactive elements, off-token sizes.
 - `warn`: likely slop that can be intentional.
 - `review`: judgement calls (centred text, equal card grids, copy specificity).
 - Exceptions use the existing pattern: `splashui-ignore <rule-id>: <reason>` on the line above. An exception without a reason doesn't count. This matches GROKBOT.md: slop is "a default nobody chose".
 
-### F7. Limits of automated checks
+### J7. Limits of automated checks
 - Strict Themes report that their checker can't judge centring or copy, and that passing makes a page consistent, not good. SplashUI should say the same: automated checks remove defaults; `agent` and `human` review decide taste.
 - Rendered checks need a running app. Without one, the MCP should label findings as inferred from source.
 
 ---
 
-## G. Mapping to GROKBOT.md's `docs/unslop/` deliverable
+## K. Mapping to GROKBOT.md's `docs/unslop/` deliverable
 
 GROKBOT.md asks for ten strong notes covering at least five of eight topics, ranked in `docs/unslop/README.md` by impact per effort. Candidate mapping (ranking is our proposal, not measured):
 
@@ -430,14 +486,19 @@ GROKBOT.md asks for ten strong notes covering at least five of eight topics, ran
 | 10 | Plain, specific copy and real content | E6, E8 | 6 Words; 7 Real content |
 | 11 | Whole row clickable; consistent list anatomy | B5, B6 | 5 Feel |
 | 12 | Align on one left edge; left-align text | A2, A8, B1 | 2 Spacing and layout |
+| 13 | Slide the active nav indicator | F4 | 5 Feel |
+| 14 | Tabular live numbers | F2 | 5 Feel; 8 Unhappy paths |
+| 15 | Safe hover path to submenus | F3 | 5 Feel |
+| 16 | Restrained frosted chrome | F6 | 4 Colour; 1 Hierarchy |
+| 17 | Concentric corner radii | F1 | 2 Spacing and layout |
 
-Topics covered: 1, 2, 4, 5, 6, 7, 8. **Not covered: 3 Type**, except E7 (type sizes on the scale). Type needs its own research.
+Topics covered: 1, 2, 4, 5, 6, 7, 8. **Not covered: 3 Type**, except E7 (type sizes on the scale). Type needs its own research. Category **F** adds interaction and surface-contrast guidance aligned with `docs/motion.md`.
 
 Each note still needs a real before-and-after example that meets GROKBOT.md's evidence rules.
 
 ---
 
-## H. Where sources disagree with SplashUI (for the maintainers)
+## L. Where sources disagree with SplashUI (for the maintainers)
 
 - **Spacing scale:** Hobday suggests basing the default gap on body line-height. 4-point scales such as 4, 8, 12, 16, 24, 32 (common advice; not tied to a verified source here) include 12 and 24. SplashUI's relationship gaps double (4/8/16/32/64). Keep SplashUI's; 12px exists in `--splash-space-3` for gaps between tap targets.
 - **Motion duration:** Emil's skill allows modals and drawers up to 500ms in one place. SplashUI caps motion at 250ms (Dialog contract max 240ms). Keep SplashUI's.
@@ -445,7 +506,7 @@ Each note still needs a real before-and-after example that meets GROKBOT.md's ev
 - **Springs:** Emil allows subtle bounce for drag and playful interactions. SplashUI says no bounce. Keep SplashUI's.
 - **Left borders:** gokhan says row borders are fine; only card and rounded-element left stripes are the target. E1 follows that.
 
-## I. Sources opened in this run
+## M. Sources opened in this run
 
 All returned HTTP 200 on December 24, 2026, except where noted. X posts were read through the X API.
 
@@ -456,5 +517,7 @@ All returned HTTP 200 on December 24, 2026, except where noted. X posts were rea
 **Designers and engineers:** https://raw.githubusercontent.com/emilkowalski/skills/main/skills/emil-design-eng/SKILL.md · https://raw.githubusercontent.com/emilkowalski/skills/main/skills/fix-layout-shift/SKILL.md · https://raw.githubusercontent.com/emilkowalski/skills/main/skills/fix-layout-shift/CATALOG.md · https://raw.githubusercontent.com/emilkowalski/skills/main/skills/break-ui/SKILL.md · https://emilkowal.ski/ui/agents-with-taste · https://anthonyhobday.com/sideprojects/quickstart/visualdesign.html · https://rauno.me/craft/interaction-design · https://www.figma.com/blog/karri-saarinens-10-rules-for-crafting-products-that-stand-out/ · https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md
 
 **Research and guidance:** https://www.nngroup.com/articles/modal-nonmodal-dialog/ · https://www.nngroup.com/articles/progressive-disclosure/ · https://www.nngroup.com/articles/empty-state-interface-design/ · https://carbondesignsystem.com/patterns/empty-states-pattern · https://web.dev/articles/optimize-cls · https://strictthemes.com/guides/ai-slop-ui-tells/ · https://mowgli.ai/blog/why-ai-built-apps-look-the-same · https://memorisely.com/blog/how-to-stop-ai-slop-in-your-ui · https://github.com/yuwen-lu/unslop-ui · https://www.tremoloo.com/blog/visual-hierarchy-refactoring-ui-tactics (secondary summary of Refactoring UI; the book itself wasn't read)
+
+**Interaction and surfaces (category F, December 25, 2026):** https://x.com/the_luckforest/status/2136038606888481261 · https://x.com/the_luckforest/status/2136515902065525065 · https://x.com/MONABLIZUIUX/status/2136218994075980176 (post text read via X API; ideas paraphrased in SplashUI voice, not quoted verbatim).
 
 **Not verified:** https://uxdesign.cc/how-to-de-slopify-your-designs-4c40c57c1dc9 returned 403, so it isn't used. No primary source by Derek Briggs or Paco Coursey with structure rules was found and read, so neither is cited for any rule.

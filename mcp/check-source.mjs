@@ -26,6 +26,8 @@ const lineRules = [
   { id: "focus", severity: "error", files: /css$/, test: (line, next, before) => /outline:\s*(?:none|0)\b/.test(line) && !/:focus-visible|outline/.test(next) && !/:focus\b(?!-visible)|\[tabindex/.test(before), what: "Removes the focus ring.", fix: "Keep a visible :focus-visible style." },
   { id: "E2", severity: "error", files: /(tsx|jsx|html|vue|svelte|astro)$/, test: (line) => /\p{Extended_Pictographic}/u.test(line.replace(/[©®™]/g, "")), what: "An emoji used as an icon.", fix: "Use words, or one line icon set." },
   { id: "E8", severity: "error", files: /(tsx|jsx|html|vue|svelte|astro)$/, test: (line) => /lorem ipsum|\bfoo bar\b|john doe|jane doe|acme\b/i.test(line), what: "Filler content.", fix: "Write the real words, or a plausible example." },
+  { id: "F7", severity: "warn", files: /css$/, test: (line) => /animation-delay:\s*(?:0?\.[2-9]\d*|1\.\d+)s/.test(line), what: "A slow staggered entrance delay.", fix: "Show content at once, or move only what the interaction explains." },
+  { id: "F7", severity: "review", files: /(tsx|jsx|ts|js)$/, test: (line) => /textscramble|scrambletext|decode.*text/i.test(line), what: "Decorative text scramble.", fix: "Use plain copy at first paint." },
 ];
 
 const ignored = (line, id) => new RegExp(`splashui-ignore ${id}: \\S`).test(line ?? "");

@@ -124,7 +124,7 @@ server.registerTool(
   "get_rules",
   {
     title: "Get the design rules",
-    description: 'Returns design guidance. Start with "craft" (how to give a site its own look), then "core" (hierarchy, spacing, colour). "structure" covers whole screens, and "motion" has working recipes for movement.',
+    description: 'Returns design guidance. Start with "craft" (how to give a site its own look), then "core" (hierarchy, spacing, colour). "structure" covers whole screens (groups A–F, including interaction and surfaces), and "motion" has working recipes for movement.',
     inputSchema: z.object({
       topic: z.enum(["craft", "core", "structure", "motion"]),
       group: z.enum(Object.keys(ruleGroups)).optional().describe(`For structure: ${Object.entries(ruleGroups).map(([id, name]) => `${id} ${name}`).join(", ")}`),
