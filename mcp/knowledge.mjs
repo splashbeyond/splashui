@@ -32,10 +32,10 @@ export function componentFiles(name) {
 
 /** The structure rules stay in one Markdown file that people can read. This turns it into data. */
 export const structureRules = read("docs/unslop/mcp-structure-rules.md")
-  .split(/^### (?=[A-E]\d+\. )/m)
+  .split(/^### (?=[A-F]\d+\. )/m)
   .slice(1)
   .map((block) => {
-    const [, id, title] = /^([A-E]\d+)\. (.+)/.exec(block);
+    const [, id, title] = /^([A-F]\d+)\. (.+)/.exec(block);
     const part = (name) => new RegExp(`\\*\\*${name}:\\*\\*\\s*([\\s\\S]*?)(?=\\n- \\*\\*|\\n\\n---|\\n#|$)`).exec(block)?.[1].trim();
     return { id, title: title.trim(), rule: part("Imperative"), slop: part("Slop"), craft: part("Craft"), exception: part("Exception") };
   });
@@ -46,6 +46,7 @@ export const ruleGroups = {
   C: "Flows, navigation and overlays",
   D: "States and stability",
   E: "Taking things away",
+  F: "Interaction, motion and surfaces",
 };
 
 const common = new Set("a an and for from in into is it of on one or that the their this to when with something show give let people thing some".split(" "));

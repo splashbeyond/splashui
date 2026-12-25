@@ -9,6 +9,7 @@ Movement explains something: where a thing came from, what your click did, or wh
 - An answer to a click starts at once and takes 240ms or less for each step.
 - A drawing that appears once, such as a chart, may take up to 750ms. Nothing waits for it.
 - Never fade in every section on scroll. It is the clearest sign of a generated page. The words are there from the start.
+- Do not stack slow staggered entrances, scramble or decode headlines for show, or play synthetic clicks on every control. If sound is not the product, stay silent.
 - No bounce, no parallax, and nothing that loops for decoration.
 
 Use the tokens: `--splash-duration-fast` (120ms), `--splash-duration-standard` (180ms), `--splash-duration-slow` (240ms), `--splash-ease-out` for things arriving and `--splash-ease-in-out` for things travelling. In JavaScript, use `motionTokens`.
@@ -70,6 +71,36 @@ To compare one band in a stacked chart, move it to the bottom and turn the other
 ### A number rolls
 
 New digits come from below when the value rises and from above when it falls. Clear the old number in 80ms, or the two blur together.
+
+### A row leaves before its space collapses
+
+Fade the row out, then shrink its height in one step at most 240ms. Under reduced motion, remove it in one frame with no fade.
+
+```css
+.row[data-leaving] {
+  opacity: 0;
+  transition: opacity var(--splash-duration-standard) var(--splash-ease-out);
+}
+.row[data-leaving] .shell {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size var(--splash-duration-slow) var(--splash-ease-in-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .row[data-leaving],
+  .row[data-leaving] .shell {
+    transition: none;
+  }
+}
+```
+
+### A wrong code shakes once
+
+On `aria-invalid`, nudge horizontal for under 200ms, once. Disable the keyframes under reduced motion.
+
+### Concentric corners
+
+When a rounded panel wraps a rounded inset, outer radius = inner radius + padding. Keep `corner-shape: var(--splash-corner)` on both.
 
 ### A row opens in place on a phone
 

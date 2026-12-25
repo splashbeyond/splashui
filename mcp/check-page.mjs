@@ -179,6 +179,13 @@ function measure({ phone }) {
   reportAll("E8", "error", texts.filter((element) => /lorem ipsum|\[(?:name|x|placeholder|your [^\]]+)\]/i.test(ownText(element))), "Filler text.", "Write the real words.");
   reportAll("hidden-content", "warn", inMain.filter((element) => Number(style.get(element).opacity) < 0.05 && ownText(element).length > 3 && !element.closest("[aria-hidden]")), "Text that can't be seen until something animates it in.", "Show it from the start.");
 
+  const looksNumeric = (text) => /[$€£]\s*\d+/.test(text) || /\d{4,}/.test(text) || /^\s*[\d,.]+\s*$/.test(text);
+  reportAll("F2", "warn", texts.filter((element) => looksNumeric(ownText(element)) && !style.get(element).fontVariantNumeric.includes("tabular")), "A number without tabular figures.", "Add font-variant-numeric: tabular-nums so digits don't shift.");
+  const mainCss = style.get(main);
+  if (mainCss.backdropFilter !== "none") {
+    report("F6", "warn", main, "The main workspace uses backdrop blur.", "Keep frosted glass on secondary chrome; make the canvas solid.");
+  }
+
   // Legibility. Compares the lines of text themselves, not the boxes around them.
   const seenPart = (element, box) => {
     // Text past a line limit, a cut-off end or a scrolling edge has a place, but nobody sees it.
