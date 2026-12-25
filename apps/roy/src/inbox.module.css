@@ -19,6 +19,27 @@
   cursor: pointer;
 }
 
+/* The one you chose. It slides from the last one. */
+.window .highlight {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: color-mix(in srgb, var(--splash-foreground) 12%, var(--splash-background));
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.opens {
+  overflow: hidden;
+}
+
 .window button:focus-visible {
   outline-offset: -2px;
 }
@@ -39,6 +60,7 @@
 }
 
 .window .filters button {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--splash-gap-related);
@@ -50,13 +72,23 @@
 }
 
 .window .filters button[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--splash-foreground) 12%, var(--splash-background));
   color: var(--splash-foreground);
 }
 
 .filters span {
   margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
+}
+
+/* The highlight slides behind every row, so it never covers a name. */
+.list ul,
+.filters {
+  position: relative;
+  isolation: isolate;
+}
+
+.list ul {
+  overflow-anchor: none;
 }
 
 .list {
@@ -86,11 +118,13 @@
   inset-inline-start: 0;
   width: 4px;
   background: var(--colour);
+  transform-origin: left;
+  transition: transform var(--splash-duration-standard) var(--splash-ease-out);
   content: "";
 }
 
-.window .list li > button[aria-current] {
-  background: color-mix(in srgb, var(--splash-foreground) 12%, var(--splash-background));
+.list li > button[aria-current]::before {
+  transform: scaleX(2.5);
 }
 
 .from {
@@ -106,13 +140,17 @@
   font-variant-numeric: tabular-nums;
 }
 
+.at[data-answered] {
+  animation: appear var(--splash-duration-standard) var(--splash-ease-out);
+}
+
 .subject {
   grid-column: 1 / -1;
 }
 
 @media (hover: hover) {
-  .window .list li > button:hover,
-  .window .filters button:hover {
+  .window .list li > button:not([aria-current]):hover,
+  .window .filters button:not([aria-pressed="true"]):hover {
     background: color-mix(in srgb, var(--splash-foreground) 8%, var(--splash-background));
     color: var(--splash-foreground);
   }

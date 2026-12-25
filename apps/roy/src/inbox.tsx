@@ -1,4 +1,6 @@
 import { useState, useSyncExternalStore, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
+import { AnimatePresence, motion } from "motion/react";
 import { ActionButton } from "@/components/splashui/action-button/action-button";
 import { Button } from "@/components/splashui/button/button";
 import { Textarea } from "@/components/splashui/textarea/textarea";
@@ -27,16 +29,31 @@ export function Inbox() {
   const [openId, setOpenId] = useState(mail[0]!.id);
   const [sent, setSent] = useState<string[]>([]);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
+  /** Which way you moved through the list: the message comes from there. 0 until you do. */
+  const [way, setWay] = useState(0);
   const shown = mail.filter((item) => !filter || item.label === filter);
   const open = mail.find((item) => item.id === openId)!;
 
+  function show(id: string) {
+    const place = (of: string) => mail.findIndex((item) => item.id === of);
+    if (id !== openId) setWay(place(id) > place(openId) ? 1 : -1);
+    setOpenId(id);
+  }
+
+  /** On a phone the message above closes as this one opens. The row you tapped stays under your thumb. */
+  function tap(row: HTMLElement, id: string) {
+    const before = row.getBoundingClientRect().top;
+    flushSync(() => show(id));
+    if (narrow) scrollBy({ top: row.getBoundingClientRect().top - before, behavior: "instant" });
+  }
+
   function choose(id: LabelId | null) {
     setFilter(id);
-    if (id) setOpenId(mail.find((item) => item.label === id)!.id);
+    if (id) show(mail.find((item) => item.label === id)!.id);
   }
 
   const thread = (
-    <article className={styles.thread} style={colour(open.label)}>
+    <motion.article key={open.id} className={styles.thread} style={colour(open.label)} initial={way && !narrow ? { opacity: 0, y: way * 16 } : false} animate={{ opacity: 1, y: 0 }}>
       <header>
         <h3>{open.subject}</h3>
         <p>
@@ -52,7 +69,7 @@ export function Inbox() {
       </p>
       <div className={styles.reply}>
         {sent.includes(open.id) ? (
-          <>
+          <motion.div className={styles.reply} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
             <p>{drafts[open.id] ?? open.draft}</p>
             <div className={styles.done}>
               <strong>Sent to {open.from.split(" ")[0]}</strong>
@@ -60,7 +77,7 @@ export function Inbox() {
                 Undo
               </Button>
             </div>
-          </>
+          </motion.div>
         ) : (
           <>
             <Textarea
@@ -84,17 +101,19 @@ export function Inbox() {
         )}
       </div>
       <p className={styles.before}>{open.before}</p>
-    </article>
+    </motion.article>
   );
 
   return (
     <div className={styles.window}>
       <div className={styles.filters} role="group" aria-label="Show">
         <button type="button" aria-pressed={!filter} onClick={() => choose(null)}>
+          {!filter && <motion.b layoutId="filter" className={styles.highlight} />}
           All <span>{mail.length}</span>
         </button>
         {labels.map(({ id, name }) => (
           <button key={id} type="button" aria-pressed={filter === id} style={colour(id)} onClick={() => choose(filter === id ? null : id)}>
+            {filter === id && <motion.b layoutId="filter" className={styles.highlight} />}
             <i /> {name}
           </button>
         ))}
@@ -103,16 +122,23 @@ export function Inbox() {
       <div className={styles.list}>
         <p>Sorted by label</p>
         <ul>
+        <AnimatePresence initial={false} mode="popLayout">
         {shown.map((item) => (
-          <li key={item.id}>
-            <button type="button" aria-current={item.id === openId || undefined} style={colour(item.label)} onClick={() => setOpenId(item.id)}>
+          <motion.li key={item.id} layout={narrow ? false : "position"} layoutDependency={filter} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <button type="button" aria-current={item.id === openId || undefined} style={colour(item.label)} onClick={(event) => tap(event.currentTarget, item.id)}>
+              {item.id === openId && <motion.b layoutId={narrow ? undefined : "message"} className={styles.highlight} />}
               <span className={styles.from}>{item.from}</span>
-              <span className={styles.at}>{sent.includes(item.id) ? "Answered" : item.at}</span>
+              <span className={styles.at} data-answered={sent.includes(item.id) || undefined}>{sent.includes(item.id) ? "Answered" : item.at}</span>
               <span className={styles.subject}>{item.subject}</span>
             </button>
-            {narrow && item.id === openId && thread}
-          </li>
+            {narrow && item.id === openId && (
+              <motion.div className={styles.opens} initial={way ? { height: 0 } : false} animate={{ height: "auto" }}>
+                {thread}
+              </motion.div>
+            )}
+          </motion.li>
         ))}
+        </AnimatePresence>
         </ul>
       </div>
 

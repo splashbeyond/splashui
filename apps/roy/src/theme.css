@@ -17,6 +17,23 @@
   --splash-text-sm: 0.875rem;
   --splash-text-display: clamp(3rem, 10.4vw, 12rem);
   --splash-text-display-line: 0.96;
+
+  /* Answers to a click use the library's own times, 240ms at most. Only a drawing that appears once may take longer. */
+  --draw: 720ms;
+  --step: 30ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --draw: 0ms;
+    --step: 0ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 :root,

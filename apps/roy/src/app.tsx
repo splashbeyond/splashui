@@ -1,13 +1,16 @@
 import { useState } from "react";
 import { CircleAlert } from "lucide-react";
+import { AnimatePresence, motion, MotionConfig, useReducedMotion } from "motion/react";
 import { Button } from "@/components/splashui/button/button";
 import { Dialog, DialogClose, DialogContent } from "@/components/splashui/dialog/dialog";
 import { FormField } from "@/components/splashui/form-field/form-field";
 import { Input } from "@/components/splashui/input/input";
 import { ThemeRevealButton, useTheme } from "@/components/splashui/theme-switch/theme-switch";
+import { motionTokens } from "@/components/splashui/motion-tokens";
 import { labels, plans, week } from "./data";
 import { Inbox } from "./inbox";
 import { Spectrum } from "./spectrum";
+import { useSeen } from "./use-seen";
 import styles from "./app.module.css";
 import { Week, totals } from "./week";
 
@@ -70,8 +73,16 @@ function Start({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boo
   );
 }
 
+/** A dearer price rolls in from below, a cheaper one from above. */
+const roll = {
+  enter: (up: number) => ({ opacity: 0, y: `${up * 40}%` }),
+  rest: { opacity: 1, y: "0%" },
+  leave: (up: number) => ({ opacity: 0, y: `${up * -40}%`, transition: { duration: motionTokens.duration.instant } }),
+};
+
 function Pricing() {
   const [step, setStep] = useState(2);
+  const [up, setUp] = useState(1);
   const { messages, price } = plans[step]!;
   const amount = messages.toLocaleString("en");
   return (
@@ -79,7 +90,13 @@ function Pricing() {
       <h2>Pay for messages, not seats</h2>
       <div className={styles.choice}>
         <p className={styles.price} aria-live="polite">
-          <strong>{price ? `$${price}` : "Free"}</strong>
+          <strong>
+            <AnimatePresence initial={false} custom={up} mode="popLayout">
+              <motion.span key={price} custom={up} variants={roll} initial="enter" animate="rest" exit="leave">
+                {price ? `$${price}` : "Free"}
+              </motion.span>
+            </AnimatePresence>
+          </strong>
           <span>
             {price ? "a month, for up to " : "for up to "}
             {amount} messages{price ? "" : " a month"}
@@ -93,7 +110,11 @@ function Pricing() {
           max={plans.length - 1}
           value={step}
           style={{ "--filled": `${(step / (plans.length - 1)) * 100}%` } as React.CSSProperties}
-          onChange={(event) => setStep(Number(event.target.value))}
+          onChange={(event) => {
+            const next = Number(event.target.value);
+            setUp(next > step ? 1 : -1);
+            setStep(next);
+          }}
         />
         <div className={styles.ends} aria-hidden="true">
           <span>500</span>
@@ -126,10 +147,17 @@ export function App() {
   const [theme, setTheme] = useTheme("roy-theme");
   const dark = theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
   const [starting, setStarting] = useState(false);
-  const start = () => setStarting(true);
+  /** A fresh form each time it opens. It keeps its key while it closes, so it can close smoothly. */
+  const [visit, setVisit] = useState(0);
+  const start = () => {
+    setVisit((count) => count + 1);
+    setStarting(true);
+  };
+  const [close, seen] = useSeen<HTMLElement>();
+  const still = useReducedMotion();
 
   return (
-    <>
+    <MotionConfig reducedMotion="user" transition={still ? { duration: 0 } : { duration: motionTokens.duration.slow, ease: motionTokens.ease.out }}>
       <header className={styles.header}>
         <a href="#top" className={styles.brand}>
           <i /> Roy
@@ -171,7 +199,7 @@ export function App() {
 
         <Pricing />
 
-        <section className={styles.close}>
+        <section ref={close} data-seen={seen} className={styles.close}>
           <div className={styles.ask}>
             <h2>Give Roy your next Monday</h2>
             <p>Last Monday brought {totals[0]} messages. Nobody sorted them by hand.</p>
@@ -186,8 +214,8 @@ export function App() {
           </svg>
           <i aria-hidden="true" />
           <ul>
-            {labels.map(({ id, name, colour }) => (
-              <li key={id} style={{ borderColor: colour }}>
+            {labels.map(({ id, name, colour }, row) => (
+              <li key={id} style={{ borderColor: colour, "--row": row } as React.CSSProperties}>
                 <strong>{week[id][0]}</strong> {name}
               </li>
             ))}
@@ -199,7 +227,7 @@ export function App() {
         <p>Roy is an example product, made with SplashUI. The sorting above matches words in your browser and sends nothing.</p>
         <a href="https://github.com/splashbeyond/splashui">SplashUI on GitHub</a>
       </footer>
-      <Start key={String(starting)} open={starting} onOpenChange={setStarting} />
-    </>
+      <Start key={visit} open={starting} onOpenChange={setStarting} />
+    </MotionConfig>
   );
 }

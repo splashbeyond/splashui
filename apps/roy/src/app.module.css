@@ -38,6 +38,7 @@
   min-height: var(--splash-tap-area);
   color: var(--splash-muted-foreground);
   text-decoration: none;
+  transition: color var(--splash-duration-fast) var(--splash-ease-out);
 }
 
 @media (hover: hover) {
@@ -152,6 +153,14 @@
   line-height: var(--splash-text-display-line);
 }
 
+.price strong {
+  position: relative;
+}
+
+.price strong span {
+  display: inline-block;
+}
+
 .choice input {
   width: 100%;
   height: var(--splash-tap-area);
@@ -229,6 +238,8 @@
   width: 100%;
   height: 336px;
   overflow: visible;
+  clip-path: inset(-4px 0 -4px 0);
+  transition: clip-path var(--draw) var(--splash-ease-in-out);
 }
 
 .close path {
@@ -238,6 +249,7 @@
 }
 
 .close i {
+  z-index: 1;
   grid-area: 1 / 2;
   width: 28px;
   height: 28px;
@@ -260,6 +272,12 @@
   border-block-end: 2px solid;
   /* The line ends level with the middle of its stroke. */
   transform: translateY(1px);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--splash-duration-slow) var(--splash-ease-out) calc(var(--draw) * 0.8 + var(--row) * var(--step));
+}
+
+.close[data-seen="waiting"] :is(svg, li) {
+  clip-path: inset(-4px 100% -4px 0);
 }
 
 .close strong {

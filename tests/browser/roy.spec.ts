@@ -42,6 +42,25 @@ test("starting free catches a bad email, and admits it is an example", async ({ 
   await expect(page.getByText("nothing was sent or saved")).toBeVisible();
 });
 
+test("on a phone, the message you tap stays where you tapped it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const row = page.getByRole("button", { name: /Marcus Bell/ });
+  await row.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+  const before = (await row.boundingBox())!.y;
+  await row.click();
+  await expect(page.getByLabel(/Reply to Marcus Bell/)).toBeVisible();
+  await page.waitForTimeout(400);
+  expect(Math.abs((await row.boundingBox())!.y - before)).toBeLessThan(3);
+});
+
+test("with reduced motion, every drawing is finished from the start", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator('[data-seen="waiting"]')).toHaveCount(0);
+  expect(await page.evaluate(() => document.getAnimations().filter((one) => one.playState === "running").length)).toBe(0);
+});
+
 for (const colorScheme of ["light", "dark"] as const) {
   test(`is accessible and fits a small phone, ${colorScheme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });

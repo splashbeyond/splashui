@@ -63,6 +63,7 @@
 }
 
 .into {
+  position: relative;
   align-self: start;
   height: var(--thin);
   margin-block-start: calc(3.5 * var(--row-height) - 1px);
@@ -70,9 +71,18 @@
 }
 
 .fan {
+  --undrawn: inset(-12px 100% -12px 0);
+  --drawn: inset(-12px 0 -12px 0);
+  position: relative;
+  height: calc(7 * var(--row-height));
+}
+
+.fan svg {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: calc(7 * var(--row-height));
+  height: 100%;
   overflow: visible;
 }
 
@@ -86,14 +96,96 @@
   vector-effect: non-scaling-stroke;
 }
 
-.fan .chosen {
-  stroke-width: var(--thick);
-  animation: arrive var(--splash-duration-slow) var(--splash-ease-in-out);
+/* In order: the message goes in, Roy reads it, the colour runs out, its label fills. */
+.spectrum {
+  --out: 140ms;
+  --fill: 320ms;
 }
 
-@keyframes arrive {
+.spectrum[data-picked] {
+  --out: 0ms;
+  --fill: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spectrum,
+  .spectrum[data-picked] {
+    --out: 0ms;
+    --fill: 0ms;
+  }
+}
+
+.fan .thick {
+  clip-path: var(--undrawn);
+  transition: clip-path var(--splash-duration-standard) var(--splash-ease-out);
+}
+
+.fan .thick path {
+  stroke-width: var(--thick);
+}
+
+.fan .thick[data-chosen] {
+  clip-path: var(--drawn);
+  transition: clip-path var(--splash-duration-slow) var(--splash-ease-in-out) var(--out);
+}
+
+.into i {
+  position: absolute;
+  inset-block-start: calc((var(--thin) - var(--thick)) / 2);
+  inset-inline: 0;
+  height: var(--thick);
+  background: var(--splash-foreground);
+  clip-path: inset(0 100% 0 0);
+  animation: enter var(--splash-duration-slow) var(--splash-ease-in-out);
+}
+
+@keyframes enter {
+  50% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+.roy[data-reading] {
+  animation: read var(--splash-duration-slow) var(--splash-ease-out) calc(var(--out) / 2);
+}
+
+@keyframes read {
+  40% {
+    transform: scale(1.36);
+  }
+}
+
+@keyframes appear {
   from {
-    stroke-width: var(--thin);
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Once, when the page opens. */
+.fan .all {
+  animation: draw var(--draw) var(--splash-ease-in-out) backwards;
+}
+
+.spectrum[data-opening] .thick[data-chosen] {
+  animation: draw var(--splash-duration-slow) var(--splash-ease-in-out) var(--draw) backwards;
+}
+
+@keyframes draw {
+  from {
+    clip-path: var(--undrawn);
+  }
+  to {
+    clip-path: var(--drawn);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
   }
 }
 
@@ -122,17 +214,35 @@
   padding-inline: var(--splash-space-2) var(--splash-gutter);
 }
 
+.labels li::before,
 .labels li::after {
   position: absolute;
   inset-block-end: -1px;
   inset-inline: 0;
   height: var(--thin);
   background: var(--colour);
+  transform-origin: left;
   content: "";
 }
 
-.labels li[data-chosen]::after {
+.labels li::after {
+  animation: grow var(--splash-duration-slow) var(--splash-ease-out) calc(var(--draw) * 0.8 + var(--row) * var(--step)) backwards;
+}
+
+/* The chosen label's line fills from the side the colour arrives on. */
+.labels li::before {
   height: var(--thick);
+  transform: scaleX(0);
+  transition: transform var(--splash-duration-fast) var(--splash-ease-out);
+}
+
+.labels li[data-chosen]::before {
+  transform: none;
+  transition: transform var(--splash-duration-slow) var(--splash-ease-out) var(--fill);
+}
+
+.spectrum[data-opening] li[data-chosen]::before {
+  animation: grow var(--splash-duration-slow) var(--splash-ease-out) calc(var(--draw) * 1.25) backwards;
 }
 
 .name {
@@ -145,6 +255,7 @@
   color: var(--splash-muted-foreground);
   font-size: var(--splash-text-lg);
   line-height: var(--splash-text-lg-line);
+  transition: color var(--splash-duration-slow) var(--splash-ease-out);
 }
 
 .labels li[data-chosen] .goes {
@@ -153,6 +264,7 @@
 
 .labels button {
   justify-self: start;
+  animation: appear var(--splash-duration-standard) var(--splash-ease-out) calc(var(--out) + var(--row) * var(--step)) backwards;
 }
 
 .note {
@@ -205,6 +317,8 @@
   }
 
   .down {
+    --undrawn: inset(0 -12px 100% -12px);
+    --drawn: inset(0 -12px 0 -12px);
     display: block;
     grid-column: 1;
     height: 352px;
@@ -226,6 +340,25 @@
     width: var(--thin);
     height: 28px;
     margin: 0;
+  }
+
+  .into i {
+    inset-block: 0;
+    inset-inline: calc((var(--thin) - var(--thick)) / 2);
+    height: auto;
+    animation-name: enter-down;
+  }
+
+  @keyframes enter-down {
+    0% {
+      clip-path: inset(0 0 100% 0);
+    }
+    50% {
+      clip-path: inset(0);
+    }
+    100% {
+      clip-path: inset(100% 0 0 0);
+    }
   }
 
   .labels {

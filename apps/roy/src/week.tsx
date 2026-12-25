@@ -1,5 +1,7 @@
 import { useState, type CSSProperties } from "react";
+import { motion } from "motion/react";
 import { days, labels, week, type LabelId } from "./data";
+import { useSeen } from "./use-seen";
 import styles from "./week.module.css";
 
 /** What each day brought, all labels together. */
@@ -11,7 +13,7 @@ const TURN = 3.2;
 
 /** The top or bottom of a band. Each day is level, because each number is a whole day. */
 function edge(values: number[], back = false) {
-  const y = values.map((value) => 100 - (value / TOP) * 100);
+  const y = values.map((value) => Number((100 - (value / TOP) * 100).toFixed(3)));
   if (!back) {
     return y.map((at, day) => (day === 0 ? `M0 ${at}` : `H${x(day)}C${x(day) + TURN / 2} ${y[day - 1]} ${x(day) + TURN / 2} ${at} ${x(day) + TURN} ${at}`)).join("") + "H100";
   }
@@ -24,14 +26,17 @@ function edge(values: number[], back = false) {
 /** Every message of one week, stacked in the order Roy sorts them. */
 export function Week() {
   const [only, setOnly] = useState<LabelId | null>(null);
+  const [chart, seen] = useSeen<HTMLDivElement>();
+  // The one you choose drops to the bottom, where its shape is easy to read.
+  const pile = only ? [...labels.filter(({ id }) => id !== only), labels.find(({ id }) => id === only)!] : labels;
   return (
     <div className={styles.week} data-only={only ?? undefined}>
-      <div className={styles.chart} role="img" aria-label="Messages by day and label. Bugs rise from 24 on Tuesday to 58 on Wednesday, after version 4.2.">
+      <div ref={chart} data-seen={seen} className={styles.chart} role="img" aria-label="Messages by day and label. Bugs rise from 24 on Tuesday to 58 on Wednesday, after version 4.2.">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {labels.map(({ id, colour }, index) => {
-            const under = days.map((_, day) => labels.slice(index + 1).reduce((sum, other) => sum + week[other.id][day]!, 0));
+          {labels.map(({ id, colour }) => {
+            const under = days.map((_, day) => pile.slice(pile.findIndex((other) => other.id === id) + 1).reduce((sum, other) => sum + week[other.id][day]!, 0));
             const over = under.map((value, day) => value + week[id][day]!);
-            return <path key={id} data-faded={(only && only !== id) || undefined} style={{ fill: colour }} d={`${edge(over)}${edge(under, true)}Z`} />;
+            return <motion.path key={id} data-faded={(only && only !== id) || undefined} style={{ fill: colour }} initial={false} animate={{ d: `${edge(over)}${edge(under, true)}Z` }} />;
           })}
         </svg>
         <p className={styles.release} style={{ insetInlineStart: `${x(2)}%` }}>

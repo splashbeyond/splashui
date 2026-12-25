@@ -76,5 +76,6 @@ Look at real screenshots at desktop and phone size, light and dark. Then ask:
 4. What would you delete first? Delete it, then ask again.
 5. Which part would you show someone? If there isn't one, the idea isn't working yet.
 6. Which part looks finished only because the text is tidy? Try a long name and an empty list.
+7. What happens between the stills? Film each click and look at it frame by frame. A finished page can hide a highlight that covers names as it slides, or a tapped row that jumps off a phone screen.
 
 Passing the checker means the site is careful. It doesn't mean it is good. That part is yours.
