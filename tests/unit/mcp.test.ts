@@ -49,7 +49,8 @@ it("gives examples people can paste, and every structure rule", async () => {
   expect(button.text).toContain('from "@/components/splashui/button/button"');
   expect(button.text).toContain("export type ButtonProps");
   const rules = await call("get_rules", { topic: "structure" });
-  expect(rules.text.match(/^## [A-E]\d+ /gm)).toHaveLength(41);
+  expect(rules.text.match(/^## [A-E]\d+ /gm)).toHaveLength(46);
+  expect(rules.text.match(/^## J\d+ /gm)).toHaveLength(2);
 });
 
 it("makes a theme that can be read, whatever the colours", async () => {

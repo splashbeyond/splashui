@@ -133,18 +133,22 @@ Then write `docs/unslop/README.md`. Rank the changes by how much difference they
 
 ## Agent handoff (December 24, 2026)
 
-### What this PR added
+### What the December 24 pass added
 
-- [`docs/unslop/mcp-structure-rules.md`](./docs/unslop/mcp-structure-rules.md): a draft **structure and organization** ruleset for a future SplashUI MCP — **41 rules** across five categories:
-  - **A** Page and screen structure (9)
-  - **B** Information organization and grouping (8)
-  - **C** Flows, navigation and overlays (8)
-  - **D** State architecture and layout stability (7)
-  - **E** Surface and chrome subtraction (9)
-- The same file also includes **F** MCP enforcement schema (resources, tools, prompts, finding format, pre-flight sequence), **G** mapping to the eight GROKBOT research topics, **H** where external sources disagree with SplashUI (SplashUI wins), and **I** verified source links.
+- [`docs/unslop/mcp-structure-rules.md`](./docs/unslop/mcp-structure-rules.md): a draft **structure and organization** ruleset for a future SplashUI MCP — initially **41 rules** across five categories (**A–E**), plus **F–I** (MCP schema, GROKBOT topic mapping, maintainer disagreements, bibliography).
 - [`docs/unslop/README.md`](./docs/unslop/README.md): index, proposed ranking for future per-topic notes, and how this folder ties back to this brief.
 
-This pass did **not** add the ten per-change notes (`docs/unslop/<short-name>.md`) with real before/after evidence. Those remain the next research deliverable per the template above.
+The ten per-change notes (`docs/unslop/<short-name>.md`) with real before/after evidence were **not** part of that pass. They remain the next research deliverable per the template above.
+
+### Agent handoff (December 25, 2026) — part 2 rules
+
+Integrated vetted lessons from [@gkurttech part 2](https://x.com/gkurttech/status/2136422260567314558) and paraphrased guidance from [gwevans/skills](https://github.com/gwevans/skills) (`deslop-ui`; no license — ideas restated in SplashUI’s voice with source links, not copied). No third-party skill installers were run.
+
+- **Ruleset size:** **46** screen rules in **A–E**, plus **2** process rules in **J** (**48** numbered rules total). New IDs: **B9–B10**, **D8**, **E10–E11**, **J1–J2**. Several existing rules were tightened (B3, B5, C6, D1, E2–E4, E6–E7, E9).
+- **Themes:** no emoji/sparkle filler or fake live indicators; no decorative gradients or glows; slim overlay scrollbars; action-named buttons; fewer type sizes and no weight bump on selection; plain customer language; ordinary punctuation; layout instead of `·` / `|` strings; row affordance before hover; “Show more”; URL-backed tabs/filters; brand logos; straight-segment charts with visible isolated points; sketch ~3 options before large redesigns; delete zombie code with removed UI; **J2** records that rules are judgement aids for autopilot AI output, not absolutes.
+- [`docs/unslop/README.md`](./docs/unslop/README.md): updated counts, part 2 summary, and backlog rows 13–16.
+
+Still **not** done: evidence notes with working before/after links; MCP implementation of section F; promoting rules into `docs/rules.md` or the checker without maintainer review.
 
 ### Alignment with `docs/rules.md` and `AGENTS.md`
 
@@ -155,8 +159,8 @@ This pass did **not** add the ten per-change notes (`docs/unslop/<short-name>.md
 
 ### What the next agent should do
 
-1. **Evidence notes:** For the ranked backlog in [`docs/unslop/README.md`](./docs/unslop/README.md), write up to ten `docs/unslop/<short-name>.md` files using the template in this brief — each with working before/after links, not guidance-only sources.
-2. **Type research:** Topic 3 (type) is barely covered beyond token scale (rule E7). Research hierarchy through size, weight and measure with the same evidence bar.
+1. **Evidence notes:** For the ranked backlog in [`docs/unslop/README.md`](./docs/unslop/README.md), write up to ten `docs/unslop/<short-name>.md` files using the template in this brief — each with working before/after links, not guidance-only sources. Good first candidates after part 2: `subtract-chrome-and-copy`, `scrollbars-and-shareable-filters`, `plain-copy-real-content`.
+2. **Type research:** Topic 3 (type) is stronger after E7 and D1 but still needs measured before/after examples for hierarchy through size, weight and measure.
 3. **Screenshots and examples:** Gather live before/after redesign screenshots or archive pairs where links alone are not enough for maintainers to judge.
 4. **MCP server:** Implement section F (resources, `audit_*` tools, rendered/flow checks against a running app) in a separate effort; nothing in this PR registers MCP tools yet.
 5. **Optional:** Promote individual rules into `docs/rules.md` or component contracts only after maintainers accept them and, where needed, checker support exists.

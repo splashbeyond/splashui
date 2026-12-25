@@ -23,7 +23,7 @@
 
 **Honesty note.** GROKBOT.md asks for *real before-and-after changes* with before and after links. The sources below are guidance, skills and essays, **not** before-and-after redesign write-ups (the one exception is Strict Themes' own made-up demo page, which they say is "nobody's real site"). So every rule here is a candidate for a `docs/unslop/` note. It still needs a real before-and-after example before it counts under the brief's evidence rules.
 
-**gokhan's video.** I read the post text and replies through the X API, but I couldn't watch the video itself. The 10 points come from the task brief and from replies that list them (for example https://x.com/grok/status/2136089349393449167). Two clarifications from gokhan's replies are used below: borders on rows are fine, and the slop is the left border on cards or rounded elements (https://x.com/gkurttech/status/2136107670340083953). He also says something counts as slop when it is overused (https://x.com/gkurttech/status/2136028494228574225), which matches GROKBOT.md's "a default nobody chose".
+**gokhan's posts (parts 1 and 2).** Part 1 points come from the quoted post and thread replies. Part 2 (https://x.com/gkurttech/status/2136422260567314558) was cross-checked against a public slides deck and paraphrased community skill text at https://github.com/gwevans/skills (`deslop-ui`); neither was copied verbatim into this file. Two clarifications from gokhan's replies still apply: borders on rows are fine, and the slop is the left border on cards or rounded elements (https://x.com/gkurttech/status/2136107670340083953). He also says something counts as slop when it is overused (https://x.com/gkurttech/status/2136028494228574225), which matches GROKBOT.md's "a default nobody chose". In a later reply he warns that these rules are judgment aids for unchecked AI output, not absolutes (https://x.com/gkurttech/status/2136450147450065205); rule J3 reflects that.
 
 ### Rule format
 
@@ -117,11 +117,11 @@ Severity: `error` blocks, `warn` reports, `review` asks for an agent or human ju
 - **Sources:** Hobday grouping: grouped elements appear related and must be further from unrelated ones, https://anthonyhobday.com/sideprojects/quickstart/visualdesign.html · Repo spacing relationships, https://github.com/splashbeyond/splashui/blob/main/docs/rules.md · NN/g progressive disclosure suggests chunking advanced features "into groups that make sense", https://www.nngroup.com/articles/progressive-disclosure/
 
 ### B3. Show the common things first; disclose advanced ones one level down
-- **Imperative:** Put what people use often on the main surface. Move rare or advanced options behind one clearly labelled control. Don't go beyond two disclosure levels.
-- **Slop:** A form showing 20 fields, 14 of them rarely used. Or nested "Advanced › More › Expert" accordions.
-- **Craft:** Core fields visible. One "Advanced" disclosure. Rare actions in a menu on the item.
-- **MCP check:** `agent`: disclosure depth > 2 → `warn`. Disclosure trigger without a label that says what it reveals → `warn`.
-- **Sources:** NN/g: progressive disclosure defers advanced or rarely used features; designs beyond 2 levels "typically have low usability"; label the control so it sets expectations, https://www.nngroup.com/articles/progressive-disclosure/
+- **Imperative:** Put what people use often on the main surface. Move rare or advanced options behind one clearly labelled control. Don't go beyond two disclosure levels. For long lists, show a short summary first and cap the rest behind an explicit "Show more" (or equivalent), not an endless scroll of defaults.
+- **Slop:** A form showing 20 fields, 14 of them rarely used. Or nested "Advanced › More › Expert" accordions. A feed that renders 50 identical rows on first paint.
+- **Craft:** Core fields visible. One "Advanced" disclosure. Rare actions in a menu on the item. The first screenful answers the question; more loads only when asked.
+- **MCP check:** `agent`: disclosure depth > 2 → `warn`. Disclosure trigger without a label that says what it reveals → `warn`. List with no truncation or "Show more" when item count exceeds a reasonable first screen (our proposal: 12–20 rows depending on row height) → `review`.
+- **Sources:** NN/g: progressive disclosure defers advanced or rarely used features; designs beyond 2 levels "typically have low usability"; label the control so it sets expectations, https://www.nngroup.com/articles/progressive-disclosure/ · gokhan part 2 point 17 and companion deslop-ui guidance on summaries and capped lists (paraphrased), https://x.com/gkurttech/status/2136422260567314558 · https://github.com/gwevans/skills
 
 ### B4. Badges are for exceptions only
 - **Imperative:** A badge marks something unusual that needs attention. Normal states are plain text or nothing. Counts and meta are quiet text, not pills.
@@ -131,11 +131,11 @@ Severity: `error` blocks, `warn` reports, `review` asks for an agent or human ju
 - **Sources:** gokhan's point 6 "Badges are for exceptions", https://x.com/gkurttech/status/2136014514784989589 · Damir: badges like PRO / New / Beta go away unless needed, then are quiet text; counts and meta become quiet text, https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md · Repo rule 3 "Status colours are only for status", https://github.com/splashbeyond/splashui/blob/main/docs/rules.md
 
 ### B5. Make the whole row the click target
-- **Imperative:** If a list or table row opens something, the whole row is clickable and shows hover, focus and pressed feedback. Don't rely on a small link or icon at the end.
-- **Slop:** Rows where only the title text or a tiny chevron is clickable.
-- **Craft:** One link stretched over the row (or a row-level handler), with inner buttons stopping propagation. Keep text selectable.
-- **MCP check:** `flow`: click the row at a point away from its title and inner controls; if navigation or selection doesn't happen → `error`. Row has no hover/focus style → `warn`.
-- **Sources:** gokhan's point 8 "Make the full row clickable", https://x.com/gkurttech/status/2136014514784989589 · gokhan's reply on ignoring clicks after a drag or text selection, https://x.com/gkurttech/status/2136106790941266215 · Repo rule 5 "Every click feels intentional", https://github.com/splashbeyond/splashui/blob/main/docs/rules.md
+- **Imperative:** If a list or table row opens something, the whole row is clickable and shows hover, focus and pressed feedback. Give a cue before hover (cursor, chevron, or quiet affordance) so people know the row acts as one control. Don't rely on a small link or icon at the end alone.
+- **Slop:** Rows where only the title text or a tiny chevron is clickable. Rows that look like static text until you happen to hover.
+- **Craft:** One link stretched over the row (or a row-level handler), with inner buttons stopping propagation. Keep text selectable. Affordance visible in the default state, not only on hover.
+- **MCP check:** `flow`: click the row at a point away from its title and inner controls; if navigation or selection doesn't happen → `error`. Row has no hover/focus style → `warn`. No default-state affordance on a row that navigates → `review`.
+- **Sources:** gokhan's point 8 "Make the full row clickable", https://x.com/gkurttech/status/2136014514784989589 · gokhan's reply on ignoring clicks after a drag or text selection, https://x.com/gkurttech/status/2136106790941266215 · Repo rule 5 "Every click feels intentional", https://github.com/splashbeyond/splashui/blob/main/docs/rules.md · Companion deslop-ui guidance on row affordance before hover (paraphrased), https://github.com/gwevans/skills
 
 ### B6. Give lists and tables a consistent anatomy
 - **Imperative:** Every row in a list has the same height, gap and column order. Header, hovered, selected, in-use and keyboard-focused rows each look different. Numbers right-align.
@@ -157,6 +157,20 @@ Severity: `error` blocks, `warn` reports, `review` asks for an agent or human ju
 - **Craft:** Label + hint 4px apart; 16px to the next field.
 - **MCP check:** `rendered`: distance from label to its control ≥ distance from label to the previous control → `error`.
 - **Sources:** Repo spacing table, https://github.com/splashbeyond/splashui/blob/main/docs/rules.md · Hobday: nested groups closer than parent groups, https://anthonyhobday.com/sideprojects/quickstart/visualdesign.html
+
+### B9. Show logos for brands and integrations, not plain text alone
+- **Imperative:** When the UI names another product, payment method, or integration people recognize, show its logo (with accessible alt text) beside or instead of a bare wordmark. Reserve plain text for names without a stable mark or when space truly forbids it.
+- **Slop:** A row of integrations listed as "Stripe · PayPal · Shopify" in body text only.
+- **Craft:** Recognizable marks at one consistent height, aligned in a column or row, with a text label only when the mark alone would be ambiguous.
+- **MCP check:** `agent`+`rendered`: integration or partner list with three or more named brands and zero `<img>` or SVG marks → `review`. Logo without accessible name → `error` (accessibility).
+- **Sources:** Companion deslop-ui consistency guidance on logos for brands and dependencies (paraphrased), https://github.com/gwevans/skills · Repo rule 3: colour only for meaning; logos carry identity without inventing accent chrome
+
+### B10. Draw time-series charts with straight segments and visible lone points
+- **Imperative:** Line charts use straight segments between points and square or plain marks, not decorative curves or sparkline filler. Always render isolated points so a single reading isn't invisible.
+- **Slop:** Smooth "dashboard" curves with no point markers; a one-day spike that disappears into the stroke.
+- **Craft:** Straight joins, modest square marks, axis and labels that match the app's type scale. Colour only encodes the series or threshold, per repo accent rules.
+- **MCP check:** `rendered`+`agent`: line chart path uses only curves without point marks on sparse data → `review`. Chart with one data point and no visible mark → `warn`.
+- **Sources:** Companion deslop-ui chart guidance (paraphrased), https://github.com/gwevans/skills · Repo tokens and weights 400/500 only, https://github.com/splashbeyond/splashui/blob/main/docs/rules.md
 
 ---
 
@@ -203,11 +217,11 @@ Severity: `error` blocks, `warn` reports, `review` asks for an agent or human ju
 - **Sources:** Emil Kowalski: popovers scale from their trigger, modals stay centred, https://raw.githubusercontent.com/emilkowalski/skills/main/skills/emil-design-eng/SKILL.md · Emil's layout-shift catalog, overlays and scrollbars, https://raw.githubusercontent.com/emilkowalski/skills/main/skills/fix-layout-shift/CATALOG.md · Dialog contract motion "from the centre", https://github.com/splashbeyond/splashui/blob/main/registry/components/dialog/dialog.contract.json
 
 ### C6. Preserve scroll position and context
-- **Imperative:** Going back to a list returns to the same scroll position and filters. Don't insert new items above what someone is reading. Closing an overlay returns focus to its trigger.
-- **Slop:** Back from a detail page lands at the top of the list; new items push the reading position down.
-- **Craft:** Keep list state in the URL or cache. Show a "new items" pill and insert on click. Restore focus on close.
-- **MCP check:** `flow`: scroll a list, open an item, go back; scroll offset differs by more than a few px → `warn`. Focus not returned to the trigger after closing a dialog → `error` (accessibility).
-- **Sources:** Emil's layout-shift catalog, scroll position section, https://raw.githubusercontent.com/emilkowalski/skills/main/skills/fix-layout-shift/CATALOG.md · Rauno Freiberg on scroll landmarks for keeping reading position, https://rauno.me/craft/interaction-design · Dialog contract keyboard: "Escape: Close and return to the trigger", https://github.com/splashbeyond/splashui/blob/main/registry/components/dialog/dialog.contract.json
+- **Imperative:** Going back to a list returns to the same scroll position and filters. Encode tabs, filters and sort in the URL (or equivalent shareable state) so a view survives refresh and can be sent to someone else. Don't insert new items above what someone is reading. Closing an overlay returns focus to its trigger.
+- **Slop:** Back from a detail page lands at the top of the list; new items push the reading position down. Filter chips that reset on reload because nothing was persisted.
+- **Craft:** Keep list state in the URL or cache. Show a "new items" pill and insert on click. Restore focus on close. Query params or route segments reflect the active tab and filters.
+- **MCP check:** `flow`: scroll a list, open an item, go back; scroll offset differs by more than a few px → `warn`. Focus not returned to the trigger after closing a dialog → `error` (accessibility). Change tab or filter, reload; state lost with no intentional default → `warn`.
+- **Sources:** Emil's layout-shift catalog, scroll position section, https://raw.githubusercontent.com/emilkowalski/skills/main/skills/fix-layout-shift/CATALOG.md · Rauno Freiberg on scroll landmarks for keeping reading position, https://rauno.me/craft/interaction-design · Dialog contract keyboard: "Escape: Close and return to the trigger", https://github.com/splashbeyond/splashui/blob/main/registry/components/dialog/dialog.contract.json · Companion deslop-ui guidance on URL-backed tabs and filters (paraphrased), https://github.com/gwevans/skills
 
 ### C7. Follow conventions people already know from real apps
 - **Imperative:** Use standard placements and behaviours: navigation on the left or top, search where lists are, Escape closes overlays, destructive actions confirmed, settings under the account menu. Study real products before inventing a pattern.
@@ -228,11 +242,11 @@ Severity: `error` blocks, `warn` reports, `review` asks for an agent or human ju
 ## D. State Architecture & Layout Stability
 
 ### D1. Nothing moves unless the user moved it
-- **Imperative:** Reserve space so content doesn't jump when fonts, images or data arrive, or after interactions. Fix the cause (reserved space, set dimensions, matched fallback fonts, tabular numbers), never hide it with a fade or delay.
-- **Slop:** A banner loads above a button and pushes it down; "Copied!" resizes its button; an error message pushes Submit down.
-- **Craft:** Reserved slots, fixed-size buttons, space reserved for error lines.
+- **Imperative:** Reserve space so content doesn't jump when fonts, images or data arrive, or after interactions. Fix the cause (reserved space, set dimensions, matched fallback fonts, tabular numbers), never hide it with a fade or delay. Selected and hovered rows use colour or background, not a weight bump, so labels don't reflow.
+- **Slop:** A banner loads above a button and pushes it down; "Copied!" resizes its button; an error message pushes Submit down. A list row that goes from 400 to 500 weight when selected and shifts its neighbours.
+- **Craft:** Reserved slots, fixed-size buttons, space reserved for error lines. Selection states that fit inside the same metrics as the default state (repo weights 400 and 500 only).
 - **MCP check:** `flow`: load every route on Slow 4G with cache disabled at 390px and 1440px, then run main flows; record layout-shift entries. Any shift not caused by a user action → `error` if it moves an interactive element, else `warn`.
-- **Sources:** gokhan's point 7 "No layout shift", https://x.com/gkurttech/status/2136014514784989589 · Emil Kowalski's layout-shift prompt and skill, https://x.com/emilkowalski/status/2127799873571336547 and https://raw.githubusercontent.com/emilkowalski/skills/main/skills/fix-layout-shift/SKILL.md · web.dev: reserve space for dynamic content, set image dimensions, https://web.dev/articles/optimize-cls · Rauno Freiberg: "I will not cause layout shift.", https://x.com/raunofreiberg/status/2125641835003654572
+- **Sources:** gokhan's point 7 "No layout shift", https://x.com/gkurttech/status/2136014514784989589 · Emil Kowalski's layout-shift prompt and skill, https://x.com/emilkowalski/status/2127799873571336547 and https://raw.githubusercontent.com/emilkowalski/skills/main/skills/fix-layout-shift/SKILL.md · web.dev: reserve space for dynamic content, set image dimensions, https://web.dev/articles/optimize-cls · Rauno Freiberg: "I will not cause layout shift.", https://x.com/raunofreiberg/status/2125641835003654572 · Companion deslop-ui: don't change font weight on selection (paraphrased), https://github.com/gwevans/skills
 
 ### D2. Use one skeleton, matched to the content's geometry
 - **Imperative:** One skeleton pattern across the app, built from the real component in a loading state, the same size as the content it stands in for: same row count, padding, gaps and line-height.
@@ -276,6 +290,13 @@ Severity: `error` blocks, `warn` reports, `review` asks for an agent or human ju
 - **MCP check:** `flow`: render with a plausible worst-case fixture, empty, one item and 1,000 rows at 320px and desktop; horizontal overflow or unreachable controls → `error`.
 - **Sources:** Emil Kowalski's break-ui skill, https://raw.githubusercontent.com/emilkowalski/skills/main/skills/break-ui/SKILL.md · Emil: truncate with `text-overflow: ellipsis`, https://emilkowal.ski/ui/agents-with-taste · Memorisely: check states and long content, where slop hides, https://memorisely.com/blog/how-to-stop-ai-slop-in-your-ui · Repo: support screens 320px wide, https://github.com/splashbeyond/splashui/blob/main/docs/rules.md
 
+### D8. Use slim, overlaying scrollbars
+- **Imperative:** Scrollbars should be thin, sit above content where the platform allows, and not steal horizontal width from the layout. Compensate page scroll lock when a modal opens so the bar appearing doesn't shove the whole page sideways (see C5).
+- **Slop:** A wide system scrollbar that reserves a gutter and makes centred dialogs look off; content jumping when overflow toggles.
+- **Craft:** `scrollbar-gutter: stable` or equivalent on `html`, thin thumb styling on scroll containers, overlay behavior on supporting platforms. No coloured gradient thumbs.
+- **MCP check:** `flow`: toggle overflow on main content; record horizontal shift of a centred landmark → `warn` if > 1px. `rendered`: scrollbar track wider than our proposal (10px) on custom-styled regions → `review`.
+- **Sources:** gokhan part 2 point 15 on slim floating scrollbars, https://x.com/gkurttech/status/2136422260567314558 · Emil's layout-shift catalog, overlays and scrollbars, https://raw.githubusercontent.com/emilkowalski/skills/main/skills/fix-layout-shift/CATALOG.md · C5 in this ruleset
+
 ---
 
 ## E. Surface & Chrome Subtraction
@@ -289,25 +310,25 @@ Severity: `error` blocks, `warn` reports, `review` asks for an agent or human ju
 - **Sources:** gokhan's point 1 and replies, https://x.com/gkurttech/status/2136014514784989589 and https://x.com/gkurttech/status/2136107670340083953
 
 ### E2. No tinted icon boxes, and no icons that add nothing
-- **Imperative:** Don't put icons in tinted rounded squares as filler. Use icons only where they label an action or aid understanding, from one set, one size and stroke, in the text's colour.
-- **Slop:** Three feature cards, each with an icon in a pastel square.
-- **Craft:** Text does the work. If an icon helps, it's a plain line icon.
-- **MCP check:** `rendered`+`source`: icon whose parent is a small rounded box with a tinted background → `warn`. Emoji used as an icon → `error`.
-- **Sources:** GROKBOT.md suspect "Three equal feature boxes, each with an icon in a tinted square", https://github.com/splashbeyond/splashui/blob/main/GROKBOT.md · yuwen-lu unslop-ui "Icon-in-rounded-square filler", https://github.com/yuwen-lu/unslop-ui · Mowgli tell 7, https://mowgli.ai/blog/why-ai-built-apps-look-the-same · Damir icon rules, https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md · Hobday: don't use only icons unless there's no space, https://anthonyhobday.com/sideprojects/quickstart/visualdesign.html
+- **Imperative:** Don't put icons in tinted rounded squares as filler. Don't use emoji as UI icons; they render differently on every platform and never match your set. Never use sparkle or "magic" icons as generic decoration. Use icons only where they label an action or aid understanding, from one set, one size and stroke, in the text's colour.
+- **Slop:** Three feature cards, each with an icon in a pastel square. A toolbar of emoji "icons". An "AI insights" row with a sparkle glyph and no specific meaning.
+- **Craft:** Text does the work. If an icon helps, it's a plain line icon from the project set.
+- **MCP check:** `rendered`+`source`: icon whose parent is a small rounded box with a tinted background → `warn`. Emoji used as an icon → `error`. Sparkle or wand icon with no action tied to generation → `review`.
+- **Sources:** GROKBOT.md suspect "Three equal feature boxes, each with an icon in a tinted square", https://github.com/splashbeyond/splashui/blob/main/GROKBOT.md · yuwen-lu unslop-ui "Icon-in-rounded-square filler", https://github.com/yuwen-lu/unslop-ui · Mowgli tell 7, https://mowgli.ai/blog/why-ai-built-apps-look-the-same · Damir icon rules, https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md · Hobday: don't use only icons unless there's no space, https://anthonyhobday.com/sideprojects/quickstart/visualdesign.html · gokhan part 2 point 12 on emoji as icons, https://x.com/gkurttech/status/2136422260567314558 · Companion deslop-ui sparkle-icon guidance (paraphrased), https://github.com/gwevans/skills
 
 ### E3. Remove decorative dividers, shadows, glows and containers
-- **Imperative:** A line, shadow or box stays only if it separates or explains something that space can't. Containers around groups are subtle; the content is the focus.
-- **Slop:** Dividers between every row plus card borders plus shadows; glowing coloured shadows under buttons.
-- **Craft:** Space does the grouping. Hairline borders only where needed. Neutral, small shadows, or none.
-- **MCP check:** `rendered`: shadow with coloured chroma → `warn`. Divider between every pair of siblings inside a group that already uses gaps → `review`.
-- **Sources:** Repo rule 2, https://github.com/splashbeyond/splashui/blob/main/docs/rules.md · Hobday: containers around groups should be subtle, https://anthonyhobday.com/sideprojects/quickstart/visualdesign.html · Strict Themes glow detection, https://strictthemes.com/guides/ai-slop-ui-tells/ · Refactoring UI: group with space, not boxes, https://www.tremoloo.com/blog/visual-hierarchy-refactoring-ui-tactics
+- **Imperative:** A line, shadow or box stays only if it separates or explains something that space can't. Containers around groups are subtle; the content is the focus. No purple or multi-stop **gradients** as atmosphere. No **glow** shadows or pulsing **live** dots unless something is actually updating in real time right now.
+- **Slop:** Dividers between every row plus card borders plus shadows; glowing coloured shadows under buttons. A hero with a purple gradient and a card whose shadow blooms in brand colour. A green pulsing dot on every row in a call log.
+- **Craft:** Space does the grouping. Hairline borders only where needed. Neutral, small shadows, or none. Flat surfaces and plain fills. Live indicators only on rows that are truly active.
+- **MCP check:** `rendered`: shadow with coloured chroma → `warn`. Divider between every pair of siblings inside a group that already uses gaps → `review`. `background-image` linear-gradient on large surfaces without data-visualization role → `review`. Pulsing dot with no live data binding → `warn`.
+- **Sources:** Repo rule 2, https://github.com/splashbeyond/splashui/blob/main/docs/rules.md · Hobday: containers around groups should be subtle, https://anthonyhobday.com/sideprojects/quickstart/visualdesign.html · Strict Themes glow detection, https://strictthemes.com/guides/ai-slop-ui-tells/ · Refactoring UI: group with space, not boxes, https://www.tremoloo.com/blog/visual-hierarchy-refactoring-ui-tactics · gokhan part 2 points 11 and 13, https://x.com/gkurttech/status/2136422260567314558 · GROKBOT.md suspect gradient heroes, https://github.com/splashbeyond/splashui/blob/main/GROKBOT.md
 
 ### E4. Delete helper text that repeats the label
-- **Imperative:** Remove subtitles, hints and descriptions that restate the heading or label. Keep helper text only when it adds a constraint or a consequence.
-- **Slop:** "Settings" with "Manage your settings below"; a label "Email" with hint "Enter your email".
-- **Craft:** Label only. Hint only for format, limits or consequences.
-- **MCP check:** `agent`: for each hint or subtitle, answer "what does this tell the user that the label doesn't?" Nothing → `warn`.
-- **Sources:** gokhan's point 2 "Delete extra text", https://x.com/gkurttech/status/2136014514784989589 · Karri Saarinen on an AI redesign: "it also added this subcopy (which is useless)", https://x.com/karrisaarinen/status/2125455832586633480 · Reply to gokhan listing "eyebrows, unnecessary details", https://x.com/shehzadakbar/status/2136144808754200946
+- **Imperative:** Remove subtitles, hints and descriptions that restate the heading or label. Each field gets one visible label; extra explanation belongs in a tooltip or accessible description, not a permanent sublabel. Show each fact once per screen. Keep permanent helper text only when it adds a constraint, a consequence, or an error (errors stay inline per D5).
+- **Slop:** "Settings" with "Manage your settings below"; a label "Email" with hint "Enter your email". The same policy repeated in a subtitle, a callout and a footer note.
+- **Craft:** Label only on the surface. Hint only for format, limits or consequences. Secondary detail behind a tooltip trigger when it helps power users.
+- **MCP check:** `agent`: for each hint or subtitle, answer "what does this tell the user that the label doesn't?" Nothing → `warn`. Duplicate fact in two visible text blocks on the same view → `review`.
+- **Sources:** gokhan's point 2 "Delete extra text", https://x.com/gkurttech/status/2136014514784989589 · Karri Saarinen on an AI redesign: "it also added this subcopy (which is useless)", https://x.com/karrisaarinen/status/2125455832586633480 · Reply to gokhan listing "eyebrows, unnecessary details", https://x.com/shehzadakbar/status/2136144808754200946 · Companion deslop-ui guidance on one label per input and tooltips (paraphrased), https://github.com/gwevans/skills
 
 ### E5. Delete eyebrows and template chrome
 - **Imperative:** Remove small uppercase labels above headings, "01 / 02 / 03" numbering on things that aren't sequences, and decorative arrows on buttons.
@@ -317,18 +338,18 @@ Severity: `error` blocks, `warn` reports, `review` asks for an agent or human ju
 - **Sources:** Mowgli tells 9 and 10, https://mowgli.ai/blog/why-ai-built-apps-look-the-same · Reply to gokhan: "You forgot the 'don't invent font sizes' and 'delete the eyebrows'", https://x.com/zelimir__/status/2136140188816384012 · Damir: sentence case, no uppercase tracked labels, https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md
 
 ### E6. Write plain, specific, functional copy
-- **Imperative:** Labels and buttons say exactly what happens, in the product's own words. No hype words, no exclamation marks, no generic "Get started today".
-- **Slop:** "Supercharge your workflow", "Unlock your potential", "Search anything...".
-- **Craft:** "Send invoice", "Import 3 clients", "Search".
-- **MCP check:** `source`: word list (supercharge, seamless, unlock, magic, revolutionize, AI-powered) and "!" in UI strings → `warn`. `agent` template check: would the copy still fit another product? → `review`.
-- **Sources:** gokhan's point 4 "Write plain copy", https://x.com/gkurttech/status/2136014514784989589 · Damir copy rules, https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md · Memorisely "Write real copy", https://memorisely.com/blog/how-to-stop-ai-slop-in-your-ui · Mowgli tell 14, https://mowgli.ai/blog/why-ai-built-apps-look-the-same
+- **Imperative:** Labels and buttons say exactly what happens, in words your user already uses for the job. No hype, no exclamation marks, no generic "Get started today". No "quality, not quantity" contrast lines. Don't leak implementation jargon (API, webhook, middleware) unless the product is for developers and that term is the job.
+- **Slop:** "Supercharge your workflow", "Unlock your potential", "Search anything...". Buttons labelled Submit, OK or Confirm. Headlines like "Speed, not shortcuts".
+- **Craft:** "Send invoice", "Import 3 clients", "Search". "Create project", "Delete draft", "Save billing".
+- **MCP check:** `source`: word list (supercharge, seamless, unlock, magic, revolutionize, AI-powered) and "!" in UI strings → `warn`. Primary button text in {Submit, OK, Confirm, Continue} without an object → `warn`. `agent` template check: would the copy still fit another product? → `review`. Contrast framing "X, not Y" in headings → `review`.
+- **Sources:** gokhan's point 4 "Write plain copy" and part 2 point 16 on button labels, https://x.com/gkurttech/status/2136014514784989589 and https://x.com/gkurttech/status/2136422260567314558 · Damir copy rules, https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md · Memorisely "Write real copy", https://memorisely.com/blog/how-to-stop-ai-slop-in-your-ui · Mowgli tell 14, https://mowgli.ai/blog/why-ai-built-apps-look-the-same · Companion deslop-ui jargon and phrasing guidance (paraphrased), https://github.com/gwevans/skills
 
 ### E7. Use only the type sizes on the scale
-- **Imperative:** Every font size comes from the SplashUI type tokens (`--splash-text-sm/base/lg/xl`). Don't invent sizes.
-- **Slop:** 13, 14, 15, 16 and 17px on one screen.
-- **Craft:** A few sizes with clear steps.
-- **MCP check:** `rendered`: computed font-size not in the token set → `error`.
-- **Sources:** Reply to gokhan "don't invent font sizes", https://x.com/zelimir__/status/2136140188816384012 · Strict Themes tell 7 "Text sizes that nearly match", https://strictthemes.com/guides/ai-slop-ui-tells/ · SplashUI foundation tokens, https://github.com/splashbeyond/splashui/blob/main/registry/components/foundation.css
+- **Imperative:** Every font size comes from the SplashUI type tokens (`--splash-text-sm/base/lg/xl`). Don't invent sizes. Use as few distinct sizes as the hierarchy allows on one screen (gokhan's part 2 asks for three where seven appeared). Hierarchy comes from size and spacing before weight; never add a new weight on selection (see D1).
+- **Slop:** 13, 14, 15, 16 and 17px on one screen. A settings card with six stepped sizes for labels that could share two.
+- **Craft:** A few sizes with clear steps. Weight 400 for body, 500 for headings and emphasis only, per repo.
+- **MCP check:** `rendered`: computed font-size not in the token set → `error`. More than four distinct font sizes in one main landmark → `review` (threshold is our proposal).
+- **Sources:** Reply to gokhan "don't invent font sizes", https://x.com/zelimir__/status/2136140188816384012 · gokhan part 2 point 17, https://x.com/gkurttech/status/2136422260567314558 · Strict Themes tell 7 "Text sizes that nearly match", https://strictthemes.com/guides/ai-slop-ui-tells/ · SplashUI foundation tokens, https://github.com/splashbeyond/splashui/blob/main/registry/components/foundation.css
 
 ### E8. Use real content, never invented proof
 - **Imperative:** Use real or plausible product data in app screens. Never invent customer counts, testimonials, logos or metrics.
@@ -338,11 +359,25 @@ Severity: `error` blocks, `warn` reports, `review` asks for an agent or human ju
 - **Sources:** GROKBOT.md suspect "Invented numbers, logos and testimonials", https://github.com/splashbeyond/splashui/blob/main/GROKBOT.md · Damir: never fill proof with made-up numbers, https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md
 
 ### E9. Run a critique-and-delete pass before finishing
-- **Imperative:** After building, review the screen, remove what the job doesn't need, then review again and remove more. Remove before adding; fix hierarchy next.
-- **Slop:** Shipping the first generated draft with every default left in.
-- **Craft:** A deliberate subtraction pass, reported as a before/after list.
-- **MCP check:** `agent`: the agent must return a deletion log (what it removed and why) with its final screen. Missing log → `review`.
-- **Sources:** gokhan's point 5 "Critique it, then delete more", https://x.com/gkurttech/status/2136014514784989589 · AGENTS.md "Remove anything the job doesn't need", https://github.com/splashbeyond/splashui/blob/main/AGENTS.md · Memorisely "Remove before you add", https://memorisely.com/blog/how-to-stop-ai-slop-in-your-ui · Karri Saarinen: "The simplest way to increase quality is to reduce scope", https://www.figma.com/blog/karri-saarinens-10-rules-for-crafting-products-that-stand-out/
+- **Imperative:** After building, review the screen, remove what the job doesn't need, then review again and remove more. Remove before adding; fix hierarchy next. When you delete UI, delete the wiring too: unused state, handlers, routes and fixtures that only served the removed piece.
+- **Slop:** Shipping the first generated draft with every default left in. A panel removed from JSX but its fetch and reducer still running.
+- **Craft:** A deliberate subtraction pass, reported as a before/after list, plus a short cleanup note for code removed with the UI.
+- **MCP check:** `agent`: the agent must return a deletion log (what it removed and why) with its final screen. Missing log → `review`. `source`: obvious zombie imports or dead routes after a large UI deletion → `review`.
+- **Sources:** gokhan's point 5 "Critique it, then delete more", https://x.com/gkurttech/status/2136014514784989589 · AGENTS.md "Remove anything the job doesn't need", https://github.com/splashbeyond/splashui/blob/main/AGENTS.md · Memorisely "Remove before you add", https://memorisely.com/blog/how-to-stop-ai-slop-in-your-ui · Karri Saarinen: "The simplest way to increase quality is to reduce scope", https://www.figma.com/blog/karri-saarinens-10-rules-for-crafting-products-that-stand-out/ · Companion deslop-ui cleanup guidance (paraphrased), https://github.com/gwevans/skills
+
+### E10. Write UI copy with ordinary punctuation
+- **Imperative:** Use the punctuation people type every day. Don't decorate headings with pilcrows, section signs, or long ornamental dashes to sound editorial.
+- **Slop:** "¶ Overview", "§ Billing", taglines stitched with em dashes for drama.
+- **Craft:** Straight quotes and apostrophes where your font supports them. Hyphens for ranges. Save em dashes for rare clarifications inside a sentence, not as layout glue.
+- **MCP check:** `source`: UI strings matching pilcrow, section sign, or triple-dash ornament patterns → `review`.
+- **Sources:** gokhan part 2 point 18, https://x.com/gkurttech/status/2136422260567314558 · Companion deslop-ui copy guidance (paraphrased), https://github.com/gwevans/skills
+
+### E11. Don't chain labels with separator characters
+- **Imperative:** If two pieces of metadata belong together, put them in a layout (stack, row, table column) instead of a single string with middle dots, pipes or slashes between words.
+- **Slop:** `Billing · Paid · Dec 12` as one line of body text because it was easy to concatenate.
+- **Craft:** Two quiet text nodes with a relationship gap, or two columns, so wrapping and screen readers stay predictable.
+- **MCP check:** `source`: UI string matching `\s[·|/]\s` between words in user-visible copy → `review` (allow inside URLs, code and literal machine IDs).
+- **Sources:** Companion deslop-ui separator guidance (paraphrased), https://github.com/gwevans/skills · Repo spacing: groups use gaps, not punctuation, https://github.com/splashbeyond/splashui/blob/main/docs/rules.md
 
 ---
 
@@ -366,8 +401,8 @@ This is **our proposal**, modelled on SplashUI's contracts and checker, Emil Kow
 | `choose_overlay(task)` | task description: needs page visible? destructive? steps? small controls? confirmation after the fact? | `dialog` / `drawer` / `popover` / `toast` / `route`, with the contract's reason (implements C2–C4) |
 | `choose_gap(relationship)` | `attached` / `related` / `grouped` / `separate` / `section` | Token and px (implements A7, B8) |
 | `plan_screen(job, content)` | the screen's one job and its content | Landmarks, primary action, groups with relationships, states to cover |
-| `audit_source(paths)` | files | Static findings: nested Dialogs, raw spacing, off-scale sizes, hype copy, emoji icons |
-| `audit_rendered(url, widths=[320,390,1440], themes=[light,dark])` | running app | Rendered findings: left edges, nested cards, gap relationships, primary-button count, centred text, coloured left borders, tinted icon boxes |
+| `audit_source(paths)` | files | Static findings: nested Dialogs, raw spacing, off-scale sizes, hype copy, emoji icons, sparkle filler, separator-joined strings, generic Submit/OK labels |
+| `audit_rendered(url, widths=[320,390,1440], themes=[light,dark])` | running app | Rendered findings: left edges, nested cards, gap relationships, primary-button count, centred text, coloured left borders, tinted icon boxes, decorative gradients, fake live dots, scrollbar gutter shift |
 | `audit_flows(url, flows)` | scripted flows | Nested modals, layout shift on load and after interaction, skeleton mismatch, filter collapse, error pushing submit, focus return, back-scroll restore |
 | `audit_data_extremes(url)` | fixtures | Worst-case, empty, one, huge data results (D7) |
 | `critique_and_delete(url)` | screen | Candidate deletions: helper text, eyebrows, badges on normal states, decorative chrome (E4, E5, E9) |
@@ -425,13 +460,17 @@ GROKBOT.md asks for ten strong notes covering at least five of eight topics, ran
 | 5 | One skeleton matched to the content | D2, D3 | 8 Unhappy paths |
 | 6 | Never nest modals; pick the overlay by the job | C1, C2, C3 | 2 Spacing and layout (structure) |
 | 7 | Design empty and error states on purpose | D4, D5 | 8 Unhappy paths |
-| 8 | Delete helper text, eyebrows and decorative chrome | E1, E2, E4, E5 | 6 Words; 4 Colour |
+| 8 | Delete helper text, eyebrows and decorative chrome | E1, E2, E3, E4, E5, E10, E11 | 6 Words; 4 Colour |
 | 9 | Badges are for exceptions | B4 | 4 Colour |
 | 10 | Plain, specific copy and real content | E6, E8 | 6 Words; 7 Real content |
 | 11 | Whole row clickable; consistent list anatomy | B5, B6 | 5 Feel |
 | 12 | Align on one left edge; left-align text | A2, A8, B1 | 2 Spacing and layout |
+| 13 | Slim scrollbars; URL-backed filters | D8, C6 | 2 Spacing and layout; 5 Feel |
+| 14 | Show more and integration logos | B3, B9 | 7 Real content; 6 Words |
+| 15 | Charts that read honestly | B10 | 7 Real content |
+| 16 | Sketch before big redesigns | J1, J2 | 1 Hierarchy (process) |
 
-Topics covered: 1, 2, 4, 5, 6, 7, 8. **Not covered: 3 Type**, except E7 (type sizes on the scale). Type needs its own research.
+Topics covered: 1, 2, 4, 5, 6, 7, 8. **Type (topic 3)** is stronger after part 2 via E7 (fewer sizes, no weight bump on selection) and D1, but still needs dedicated before/after research beyond token scale.
 
 Each note still needs a real before-and-after example that meets GROKBOT.md's evidence rules.
 
@@ -451,10 +490,32 @@ All returned HTTP 200 on December 24, 2026, except where noted. X posts were rea
 
 **Repo:** https://github.com/splashbeyond/splashui/blob/main/GROKBOT.md · https://github.com/splashbeyond/splashui/blob/main/docs/rules.md · https://github.com/splashbeyond/splashui/blob/main/AGENTS.md · https://github.com/splashbeyond/splashui/blob/main/registry/components/dialog/dialog.contract.json · https://github.com/splashbeyond/splashui/blob/main/registry/components/foundation.css · https://github.com/splashbeyond/splashui/blob/main/scripts/check-registry.mjs
 
-**X:** https://x.com/gkurttech/status/2136014514784989589 · https://x.com/gkurttech/status/2136107670340083953 · https://x.com/gkurttech/status/2136028494228574225 · https://x.com/gkurttech/status/2136106790941266215 · https://x.com/emilkowalski/status/2127799873571336547 · https://x.com/raunofreiberg/status/2125641835003654572 · https://x.com/karrisaarinen/status/2125455832586633480 · https://x.com/zelimir__/status/2136140188816384012 · https://x.com/shehzadakbar/status/2136144808754200946
+**X:** https://x.com/gkurttech/status/2136014514784989589 · https://x.com/gkurttech/status/2136422260567314558 · https://x.com/gkurttech/status/2136450147450065205 · https://x.com/gkurttech/status/2136107670340083953 · https://x.com/gkurttech/status/2136028494228574225 · https://x.com/gkurttech/status/2136106790941266215 · https://x.com/emilkowalski/status/2127799873571336547 · https://x.com/raunofreiberg/status/2125641835003654572 · https://x.com/karrisaarinen/status/2125455832586633480 · https://x.com/zelimir__/status/2136140188816384012 · https://x.com/shehzadakbar/status/2136144808754200946
+
+**Community skills (paraphrased in SplashUI voice, not copied):** https://github.com/gwevans/skills (`deslop-ui` SKILL.md, no license; ideas credited in rules added December 25, 2026)
 
 **Designers and engineers:** https://raw.githubusercontent.com/emilkowalski/skills/main/skills/emil-design-eng/SKILL.md · https://raw.githubusercontent.com/emilkowalski/skills/main/skills/fix-layout-shift/SKILL.md · https://raw.githubusercontent.com/emilkowalski/skills/main/skills/fix-layout-shift/CATALOG.md · https://raw.githubusercontent.com/emilkowalski/skills/main/skills/break-ui/SKILL.md · https://emilkowal.ski/ui/agents-with-taste · https://anthonyhobday.com/sideprojects/quickstart/visualdesign.html · https://rauno.me/craft/interaction-design · https://www.figma.com/blog/karri-saarinens-10-rules-for-crafting-products-that-stand-out/ · https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md
 
 **Research and guidance:** https://www.nngroup.com/articles/modal-nonmodal-dialog/ · https://www.nngroup.com/articles/progressive-disclosure/ · https://www.nngroup.com/articles/empty-state-interface-design/ · https://carbondesignsystem.com/patterns/empty-states-pattern · https://web.dev/articles/optimize-cls · https://strictthemes.com/guides/ai-slop-ui-tells/ · https://mowgli.ai/blog/why-ai-built-apps-look-the-same · https://memorisely.com/blog/how-to-stop-ai-slop-in-your-ui · https://github.com/yuwen-lu/unslop-ui · https://www.tremoloo.com/blog/visual-hierarchy-refactoring-ui-tactics (secondary summary of Refactoring UI; the book itself wasn't read)
 
 **Not verified:** https://uxdesign.cc/how-to-de-slopify-your-designs-4c40c57c1dc9 returned 403, so it isn't used. No primary source by Derek Briggs or Paco Coursey with structure rules was found and read, so neither is cited for any rule.
+
+---
+
+## J. Process and judgement
+
+These rules support deliberate taste. They don't replace it.
+
+### J1. Explore a few real layouts before a large redesign
+- **Imperative:** Before rebuilding a whole screen or flow, sketch about three structurally different options (paper, Figma, or similar) and wait for a choice before writing production UI.
+- **Slop:** Rebuilding the same centred three-card template with different adjectives.
+- **Craft:** Options that differ in hierarchy (list-first vs detail-first), not only in colour.
+- **MCP check:** `human`/`agent`: for multi-route redesigns, confirm alternatives were considered. No evidence → `review`.
+- **Sources:** Companion deslop-ui process guidance (paraphrased), https://github.com/gwevans/skills
+
+### J2. Treat rules as defaults, not blind law
+- **Imperative:** Apply these checks when AI output shipped without a human pass. When the product intention needs a gradient hero, a promotional badge, or a pulsing live indicator, document why with `splashui-ignore` or an equivalent note. The UI should carry the developer's intention, not the model's habits.
+- **Slop:** Stripping a justified live indicator because a linter said "no pulsing dots" without reading the feature.
+- **Craft:** Exceptions are rare, named, and tied to a user-visible reason. Promotional and upsell surfaces may use more colour when that is the job (companion skill's explicit exception, paraphrased here).
+- **MCP check:** `agent`: any `splashui-ignore` without a one-sentence user-visible reason → `warn`. Severity stays `review` for judgement rules unless accessibility is at stake (F6).
+- **Sources:** gokhan on not following rules blindly, https://x.com/gkurttech/status/2136450147450065205 · GROKBOT.md "When to break this rule" in the note template · F6 exceptions in this ruleset
